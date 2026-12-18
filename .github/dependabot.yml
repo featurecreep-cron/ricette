@@ -55,6 +55,10 @@ updates:
     cooldown:
       default-days: 7
     labels: ["dependencies", "docker"]
+    # The Python version is chosen in pyproject.toml and moved by hand; only patch images come here.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: "docker-compose"
     directories: ["/", "/deploy/proxies/*"]

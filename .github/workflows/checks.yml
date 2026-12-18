@@ -9,7 +9,8 @@ name: checks
 
 on:
   pull_request:
-    branches: [develop]
+    # main too: its rule requires all-checks, so a release pull request must be able to report it.
+    branches: [develop, main]
 
 permissions:
   contents: read
@@ -23,8 +24,7 @@ env:
   PYTHON_VERSION: "3.14"
   NODE_VERSION: "26"
   POSTGRES_VERSION: "18"
-  # Installed for the job only until they are locked dev dependencies.
-  PYTEST_COV_VERSION: "7.1.0"
+  # Run for the job only until it is a locked dev dependency.
   DIFF_COVER_VERSION: "12.0.0"
   CHANGED_LINES_COVERED: "90"
 
@@ -73,7 +73,6 @@ jobs:
       - name: Install the locked Python environment
         run: |
           uv sync --frozen --python "$PYTHON_VERSION"
-          uv pip install --python .venv "pytest-cov==$PYTEST_COV_VERSION"
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -83,10 +82,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Install the locked browser environment
         working-directory: frontend
-        run: |
-          npm ci
-          # The coverage reporter must match the installed vitest exactly.
-          npm install --no-save "@vitest/coverage-v8@$(node -p "require('./node_modules/vitest/package.json').version")"
+        run: npm ci
 
       # The start-up tests run initdb and pg_ctl themselves, so the server programs are needed,
       # not only a running server.
@@ -115,16 +111,14 @@ jobs:
         run: python manage.py makemigrations --check --dry-run
 
       # The test database is built from the migrations, so they are tested too.
+      # .coveragerc and frontend/vite.config.ts say what is measured and hold the floor for all
+      # lines (90%), so a run here and a run on a developer's machine agree.
       - name: Server tests
-        run: python -m pytest --cov=ricette --cov-report=xml:coverage-server.xml --cov-report=term
+        run: python -m pytest --cov --cov-report=xml:coverage-server.xml --cov-report=term
 
       - name: Browser tests
         working-directory: frontend
-        run: >
-          node_modules/.bin/vitest run --configLoader runner --coverage
-          --coverage.provider=v8 --coverage.reporter=lcov --coverage.reporter=text
-          --coverage.include='src/**' --coverage.exclude='src/api/generated.ts'
-          --coverage.exclude='src/**/*.test.*' --coverage.exclude='src/system/**'
+        run: node_modules/.bin/vitest run --configLoader runner --coverage
 
       - name: Generated API client is up to date
         run: scripts/verify api-client

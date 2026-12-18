@@ -1,0 +1,47 @@
+# Queues a pull request into develop to merge by itself once its required checks pass.
+#
+#   The owner's pull requests   when one is marked ready. Marking it ready is the approval.
+#   Dependabot's                patch and minor updates, when opened. Major updates wait.
+#
+# This only queues the merge. GitHub still waits for the required check on develop, so the
+# branch rule that requires all-checks must exist before this file is added. Without that rule
+# the pull request would merge at once.
+#
+# pull_request, not pull_request_target: nothing here checks out or runs the pull request's
+# code, and a pull request from a fork gets a read-only token, so it cannot queue itself.
+name: merge when ready
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [develop]
+
+permissions:
+  contents: read
+
+jobs:
+  queue:
+    name: queue the merge
+    if: >-
+      github.event.pull_request.draft == false
+      && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Read what Dependabot is updating
+        id: update
+        if: github.event.pull_request.user.login == 'dependabot[bot]'
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      - name: Queue the merge
+        if: >-
+          github.event.pull_request.user.login == github.repository_owner
+          || (github.event.pull_request.user.login == 'dependabot[bot]'
+              && steps.update.outputs.update-type != 'version-update:semver-major')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr merge --auto --squash "$URL"
