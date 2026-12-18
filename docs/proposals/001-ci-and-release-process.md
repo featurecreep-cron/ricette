@@ -50,7 +50,7 @@ Dependabot raises dependency vulnerabilities, so there is no separate audit. Git
 |---|---|---|
 | Lint, format, types, all tests | yes | yes |
 | Changed lines run by a test | yes, under 90% | no |
-| Overall line coverage | no | yes, under the floor |
+| Overall line coverage, server and browser app | yes, under 90% | yes, under 90% |
 | Upgrade with data, backup and restore | no | yes |
 | All four proxies, image build | only when touched | yes |
 | Breaking API change | no | yes, unless the release is marked as breaking |
@@ -65,10 +65,43 @@ Mutation testing stays out of both gates because it is slow and its results vary
 - A release runs weekly. It is skipped when `develop` has no change since the last release, or only document changes.
 - When every release gate passes, `develop` is merged into `main`, tagged with a semantic version, and its image is published.
 - When a gate fails, nothing is released and an issue says why.
-- `develop` gets a dated pre-release each night it has changed, such as `0.4.0-dev.20261217`: the next version, then the date.
+- `develop` gets a dated pre-release each night it has changed, such as `0.0.4-dev.20261217`: the next version, then the date.
 - Images are published to GitHub's container registry. A release image carries its version and `latest`. A pre-release image carries its dated version and `develop`.
 
-The release has to work out the next version without anyone typing it. Suggested rule, not yet agreed: the title of each pull request starts with `fix:`, `feat:` or `feat!:`, and the release takes the largest change since the last one, so a patch, a minor or a major version. A check on the pull request refuses a title without one of these.
+### How the next version is chosen
+
+Nobody types a version. The release reads the titles of the pull requests merged since the last release and takes the largest change among them.
+
+| A title that starts with | Means |
+|---|---|
+| `feat!:`, or any prefix ending in `!:` | a breaking change |
+| `feat:` | a feature |
+| anything else | a fix |
+
+A scope in brackets is allowed, as in `feat(recipes):`.
+
+The first release is `0.0.1`, because ricette does not do anything useful yet.
+
+While the version is below `1.0.0`:
+
+| Largest change since the last release | Example |
+|---|---|
+| a fix or a feature | `0.3.2` becomes `0.3.3` |
+| a breaking change | `0.3.2` becomes `0.4.0` |
+
+No title can take the version to `1.0.0`. The owner makes that release by hand, by tagging it, when ricette is ready to promise stability.
+
+From `1.0.0` on, the usual meaning applies: a fix raises the last number, a feature the middle one, a breaking change the first.
+
+The version is worked out by the `PaulHatch/semantic-version` action with its `enable_prerelease_mode` setting on. Its default patterns already read titles this way. It was chosen over a script of our own because it needs no code here. Two other tools were set aside: release-please and semantic-release each want to open or own the release themselves, which the weekly release already does.
+
+Three things follow from how the action works:
+
+- It only sees tags on commits that `develop` contains. So the release tag goes on the commit of `develop` that was released, not on the merge commit that `main` gets. The image is built from that same commit.
+- A squash merge must use the pull request's title as its message. The repository setting for that is "Pull request title" as the default squash message.
+- Nothing checks titles yet. A title with no prefix counts as a fix, which is the safe reading. A check that asks for a prefix can be added if titles drift.
+
+Not yet proved: that the action reads this repository, which stores its history with SHA-256 names. It runs the ordinary `git` program, and its code does not assume a length, so it should. The first run will show it.
 
 ## Issues opened by scheduled runs
 
@@ -106,9 +139,6 @@ Each condition has one issue. It is updated while the condition lasts and closed
 
 Each tool above is a new dependency for the owner to install.
 
-## Still to decide
-
-- How the release picks the next version (the suggested rule is under "Releases and versions").
 
 ## Order of building
 
