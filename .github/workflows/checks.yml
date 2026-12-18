@@ -1,0 +1,194 @@
+# The checks a pull request into develop must pass. They run on drafts too, so the result is
+# there before the pull request is marked ready.
+#
+# Only the last job, all-checks, is a required check. The workflow has no path filter, because
+# GitHub would leave a required check pending for ever on a pull request the filter skipped.
+# The changes job decides what the pull request touches, and the other jobs are skipped when
+# it touches nothing they test.
+name: checks
+
+on:
+  pull_request:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  # A newer push to a pull request replaces its running checks.
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.14"
+  NODE_VERSION: "26"
+  POSTGRES_VERSION: "18"
+  # Installed for the job only until they are locked dev dependencies.
+  PYTEST_COV_VERSION: "7.1.0"
+  DIFF_COVER_VERSION: "12.0.0"
+  CHANGED_LINES_COVERED: "90"
+
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.decide.outputs.code }}
+      docker: ${{ steps.decide.outputs.docker }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: What does this pull request touch?
+        id: decide
+        run: |
+          # The checkout is the merge commit, so HEAD^1 is the base branch.
+          changed=$(git diff --name-only HEAD^1 HEAD)
+          echo "$changed"
+          # Documents alone need no tests. Anything else does, and so does a change to a workflow.
+          code=$(echo "$changed" | grep -v -E '^docs/|\.md$|^LICENSE$' || true)
+          docker=$(echo "$changed" | grep -E '^(Dockerfile|\.dockerignore|compose\.yaml|pyproject\.toml|uv\.lock)$|^deploy/|^tests/system/|^tests/live\.py$|^frontend/package(-lock)?\.json$|^ricette/(management/|startup\.py|settings\.py|public_url\.py|proxy\.py|secret_key\.py|wsgi\.py)|^\.github/workflows/checks\.yml$' || true)
+          if [ -n "$code" ]; then echo "code=true"; else echo "code=false"; fi | tee -a "$GITHUB_OUTPUT"
+          if [ -n "$docker" ]; then echo "docker=true"; else echo "docker=false"; fi | tee -a "$GITHUB_OUTPUT"
+
+  test:
+    name: types, tests and coverage
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUBLIC_URL: https://ricette.example/
+      SECRET_KEY: checks-only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history: changed-line coverage compares with the base branch.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install the locked Python environment
+        run: |
+          uv sync --frozen --python "$PYTHON_VERSION"
+          uv pip install --python .venv "pytest-cov==$PYTEST_COV_VERSION"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install the locked browser environment
+        working-directory: frontend
+        run: |
+          npm ci
+          # The coverage reporter must match the installed vitest exactly.
+          npm install --no-save "@vitest/coverage-v8@$(node -p "require('./node_modules/vitest/package.json').version")"
+
+      # The start-up tests run initdb and pg_ctl themselves, so the server programs are needed,
+      # not only a running server.
+      - name: Install PostgreSQL ${{ env.POSTGRES_VERSION }} and start a throwaway server
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends "postgresql-$POSTGRES_VERSION"
+          pg="/usr/lib/postgresql/$POSTGRES_VERSION/bin"
+          "$pg/initdb" -D "$RUNNER_TEMP/pg" -U ricette -A trust --no-sync
+          "$pg/pg_ctl" -D "$RUNNER_TEMP/pg" -l "$RUNNER_TEMP/pg.log" -w \
+            -o "-p 5599 -k $RUNNER_TEMP -c listen_addresses=127.0.0.1 -c fsync=off" start
+          "$pg/createdb" -h 127.0.0.1 -p 5599 -U ricette ricette
+          echo "$pg" >> "$GITHUB_PATH"
+          echo "DATABASE_URL=postgresql://ricette@127.0.0.1:5599/ricette" >> "$GITHUB_ENV"
+
+      # Lint and format checks go here once ruff, ESLint and Prettier are installed and configured.
+
+      - name: Python types (mypy)
+        run: scripts/verify mypy
+      - name: TypeScript types (tsc)
+        run: scripts/verify tsc
+      - name: No model change is missing its migration
+        run: python manage.py makemigrations --check --dry-run
+
+      # The test database is built from the migrations, so they are tested too.
+      - name: Server tests
+        run: python -m pytest --cov=ricette --cov-report=xml:coverage-server.xml --cov-report=term
+
+      - name: Browser tests
+        working-directory: frontend
+        run: >
+          node_modules/.bin/vitest run --configLoader runner --coverage
+          --coverage.provider=v8 --coverage.reporter=lcov --coverage.reporter=text
+          --coverage.include='src/**' --coverage.exclude='src/api/generated.ts'
+          --coverage.exclude='src/**/*.test.*' --coverage.exclude='src/system/**'
+
+      - name: Generated API client is up to date
+        run: scripts/verify api-client
+
+      # Tests for the lines a pull request changes are mandatory. Tests and migrations are left
+      # out so their own changed lines cannot dilute the figure.
+      - name: Changed server lines are tested
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          status=0
+          uvx --from "diff-cover==$DIFF_COVER_VERSION" diff-cover coverage-server.xml \
+            --compare-branch="origin/$BASE_REF" --fail-under="$CHANGED_LINES_COVERED" \
+            --exclude "**/migrations/**" --format markdown:changed-server.md || status=$?
+          cat changed-server.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      # lcov paths are relative to frontend/ and git's to the repository root. Without the prefix
+      # diff-cover matches nothing and passes.
+      - name: Changed browser lines are tested
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          sed 's#^SF:#SF:frontend/#' frontend/coverage/lcov.info > lcov-repo-root.info
+          status=0
+          uvx --from "diff-cover==$DIFF_COVER_VERSION" diff-cover lcov-repo-root.info \
+            --compare-branch="origin/$BASE_REF" --fail-under="$CHANGED_LINES_COVERED" \
+            --format markdown:changed-browser.md || status=$?
+          cat changed-browser.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+  docker:
+    name: image and Docker tests
+    needs: changes
+    if: needs.changes.outputs.docker == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install the locked Python environment
+        run: uv sync --frozen --python "$PYTHON_VERSION"
+      # One proxy on a pull request. The weekly run covers all four.
+      - name: Build the image and run the Docker tests with Caddy
+        run: uv run --frozen pytest -m docker -v -k "not (traefik or nginx)"
+
+  all-checks:
+    name: all-checks
+    # Runs even when a job above failed or was skipped. A skipped job counts as passed for a
+    # required check, so without this job a failed changes job would let everything through.
+    if: always()
+    needs: [changes, test, docker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed or was skipped on purpose
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          TEST: ${{ needs.test.result }}
+          DOCKER: ${{ needs.docker.result }}
+        run: |
+          echo "changes=$CHANGES test=$TEST docker=$DOCKER"
+          [ "$CHANGES" = "success" ] || exit 1
+          for result in "$TEST" "$DOCKER"; do
+            [ "$result" = "success" ] || [ "$result" = "skipped" ] || exit 1
+          done

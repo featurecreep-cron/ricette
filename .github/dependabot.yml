@@ -1,0 +1,66 @@
+# Updates go to develop. Each waits a few days after its release before it is proposed, and
+# patch and minor updates are grouped so they arrive as one pull request per ecosystem.
+version: 2
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    groups:
+      python-patches:
+        update-types: ["patch"]
+      python-minors:
+        update-types: ["minor"]
+    labels: ["dependencies", "python"]
+
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    groups:
+      npm-patches:
+        update-types: ["patch"]
+      npm-minors:
+        update-types: ["minor"]
+    labels: ["dependencies", "javascript"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["patch", "minor"]
+    labels: ["dependencies", "github_actions"]
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels: ["dependencies", "docker"]
+
+  - package-ecosystem: "docker-compose"
+    directories: ["/", "/deploy/proxies/*"]
+    target-branch: "develop"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels: ["dependencies", "docker"]
