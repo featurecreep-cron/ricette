@@ -53,7 +53,7 @@ Dependabot raises dependency vulnerabilities, so there is no separate audit. Git
 | Overall line coverage, server and browser app | yes, under 90% | yes, under 90% |
 | Upgrade with data, backup and restore | no | yes |
 | All four proxies, image build | only when touched | yes |
-| Breaking API change | no | yes, unless a title merged since the last release marks a breaking change |
+| Breaking API change | no | yes, unless a title merged since the last release marks a breaking change (how a title marks one is still open) |
 | Mutation score | no | no |
 
 The overall floor is 90%. It only moves up.
@@ -70,9 +70,9 @@ Mutation testing stays out of both gates because it is slow and its results vary
 
 ### How the next version is chosen
 
-Nobody types a version. The release reads the titles of the pull requests merged since the last release and takes the largest change among them.
+Nobody types a version. The release reads the commits made on `develop` since the last release. Each is a squashed pull request and carries its title. The release takes the largest change among them.
 
-The prefixes in this table are suggested and not yet agreed; they are the first open point under "Still to decide".
+The prefixes in this table are suggested and not yet agreed; they are an open point under "Still to decide".
 
 | A title that starts with | Means |
 |---|---|
@@ -95,7 +95,7 @@ No title can take the version to `1.0.0`.
 
 From `1.0.0` on, the usual meaning applies: a fix raises the last number, a feature the middle one, a breaking change the first.
 
-The version is worked out by the `PaulHatch/semantic-version` action with its `enable_prerelease_mode` setting on, and with its patterns set so that only the start of a title counts. It was chosen over a script of our own because it needs no code here. Two other tools were set aside. release-please opens its own release pull request, which the weekly merge makes unnecessary. semantic-release publishes the release itself, which the weekly release already does.
+Suggested, not yet agreed: the version is worked out by the `PaulHatch/semantic-version` action with its `enable_prerelease_mode` setting on, and with its patterns set so that only the start of a title counts. It is suggested over a script of our own because it needs no code here. It is a new dependency: a third-party action, pinned to an exact commit like the others. Two other tools were set aside. release-please opens its own release pull request, which the weekly merge makes unnecessary. semantic-release publishes the release itself, which the weekly release already does.
 
 Two things the action needs:
 
@@ -142,10 +142,19 @@ Each condition has one issue. It is updated while the condition lasts and closed
 
 Each tool above is a new dependency for the owner to install.
 
+## Decided on 2026-12-18
+
+| Question | Answer |
+|---|---|
+| First release | `0.0.1` |
+| Below `1.0.0` | A fix or a feature raises the last number, a breaking change the middle one |
+| What works the version out | An existing tool, not a script of ours |
+
 ## Still to decide
 
 Each has a suggestion, which is not yet agreed.
 
+- Which existing tool works the version out. Suggested: the `PaulHatch/semantic-version` action, for the reasons under "How the next version is chosen".
 - Which title prefixes mark a feature and a breaking change. Suggested: `feat:` for a feature and a prefix ending in `!:` for a breaking change, as in the table under "How the next version is chosen". This is the Conventional Commits form, and Dependabot's titles would count as fixes.
 - How `1.0.0` is reached, since no title can do it. Suggested: the owner tags that release by hand when ricette is ready to promise stability.
 - Where the release tag goes. The merge into `main` makes a commit that `develop` does not contain, and the action would never see a tag put there. Suggested: tag the commit of `develop` that was released, and build the image from it. The other ways are to move `main` forward without a merge commit, so both branches hold the same commits, or to merge `main` back into `develop` after each release.
