@@ -97,7 +97,7 @@ The version is worked out by the `PaulHatch/semantic-version` action with its `e
 
 Two things the action needs:
 
-- It reads the commits on `develop`, not the pull requests. A squash merge must therefore use the pull request's title as its message: the repository's default squash message is set to "Pull request title".
+- It reads the commits on `develop`, not the pull requests. A squash merge must therefore use the pull request's title as its message: the owner sets the repository's default squash message to "Pull request title".
 - It only sees release tags on commits that `develop` contains. Where the tag goes is one of the open points below.
 
 Nightly pre-releases are names on images only. They are not tags in the repository, so the action never sees them.
