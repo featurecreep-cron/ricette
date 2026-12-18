@@ -70,7 +70,7 @@ Mutation testing stays out of both gates because it is slow and its results vary
 
 ### How the next version is chosen
 
-Nobody types a version. The release reads the commits made on `develop` since the last release. Each is a squashed pull request and carries its title. The release takes the largest change among them.
+Nobody types a version. The release reads the commits made on `develop` since the last release. Each is a squashed pull request and carries its title. The release takes the largest change among them. Reading titles this way follows from using an existing tool: all three that were considered read commit messages.
 
 The prefixes in this table are suggested and not yet agreed; they are an open point under "Still to decide".
 
@@ -146,7 +146,7 @@ Each tool above is a new dependency for the owner to install.
 
 | Question | Answer |
 |---|---|
-| First release | `0.0.1` |
+| First release | `0.0.1`, unless a breaking title is merged before it |
 | Below `1.0.0` | A fix or a feature raises the last number, a breaking change the middle one |
 | What works the version out | An existing tool, not a script of ours |
 
