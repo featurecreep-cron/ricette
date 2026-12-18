@@ -4,7 +4,7 @@ version = "0.0.0"
 description = "Self-hosted recipe and household food management"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "django>=6.0,<6.1",
+    "django>=6.0,<6.2",
     "django-ninja>=1.4,<2",
     "whitenoise>=6.8,<7",
     "gunicorn>=23,<24",
