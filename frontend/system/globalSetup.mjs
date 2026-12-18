@@ -6,7 +6,7 @@ import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 
 const REPO = fileURLToPath(new URL("../..", import.meta.url));
-const INSTALLS = ["accounts", "members"];
+const INSTALLS = ["accounts", "members", "reissue"];
 
 export default async function setup({ provide }) {
   const server = spawn("python", ["-m", "tests.browser_server", ...INSTALLS], {

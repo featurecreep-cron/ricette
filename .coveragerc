@@ -1,0 +1,12 @@
+# Coverage is measured in the test process and in every process the tests start: the start
+# command, gunicorn after it replaces that command, and the scripts run as separate programs.
+[run]
+source = ricette
+relative_files = true
+patch = subprocess, execv
+sigterm = true
+
+[report]
+fail_under = 90
+show_missing = true
+skip_covered = true
