@@ -1,0 +1,10 @@
+{
+	# Replace with your own site address and drop `tls internal` to get a public certificate.
+	skip_install_trust
+}
+
+https://localhost {
+	tls internal
+	# Forward the sub-path unchanged; Caddy sets X-Forwarded-For, -Proto and -Host itself.
+	reverse_proxy {$RICETTE_PREFIX}* app:8000
+}

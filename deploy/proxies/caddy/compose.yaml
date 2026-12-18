@@ -1,0 +1,25 @@
+# Paths are relative to the repository root, the Compose project directory.
+services:
+  app:
+    ports: !reset []
+    environment:
+      TRUSTED_PROXIES: ${PROXY_ADDRESS:-172.31.250.10}
+  proxy:
+    image: caddy:2
+    environment:
+      RICETTE_PREFIX: ${RICETTE_PREFIX:-/}
+    volumes:
+      - ./deploy/proxies/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - "${PROXY_HTTPS_PORT:-443}:443"
+    networks:
+      default:
+        ipv4_address: ${PROXY_ADDRESS:-172.31.250.10}
+    depends_on:
+      - app
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${PROXY_SUBNET:-172.31.250.0/24}

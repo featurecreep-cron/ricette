@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Regenerates the browser app's typed API client from the server's OpenAPI definition with orval
+# (frontend/orval.config.ts). Usage: scripts/generate-api-client [OUTPUT]
+# (default frontend/src/api/generated.ts)
+set -euo pipefail
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+output="$(realpath -m "${1:-$repo/frontend/src/api/generated.ts}")"
+work="$(mktemp -d)"
+# orval writes the mutator's import relative to the generated file, so it generates next to
+# src/api/fetcher.ts and the result is moved to OUTPUT afterwards.
+staged="$(mktemp "$repo/frontend/src/api/.generated-XXXXXX.ts")"
+trap 'rm -rf "$work" "$staged"' EXIT
+
+export PUBLIC_URL="${PUBLIC_URL:-http://localhost/}" SECRET_KEY="${SECRET_KEY:-api-client-generation}"
+python "$repo/manage.py" export_openapi "$work/openapi.json"
+(
+  cd "$repo/frontend"
+  RICETTE_OPENAPI="$work/openapi.json" RICETTE_API_CLIENT="$staged" \
+    node_modules/.bin/orval --config orval.config.ts >&2
+)
+cp "$staged" "$output"
