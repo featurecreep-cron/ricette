@@ -1,0 +1,19 @@
+# The nginx image substitutes ${RICETTE_PREFIX} from the environment at start-up.
+server {
+    listen 443 ssl;
+    server_name _;
+
+    ssl_certificate     /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+
+    client_max_body_size 32m;
+
+    # Forward the sub-path unchanged: no URI after the upstream address.
+    location ${RICETTE_PREFIX} {
+        proxy_pass http://app:8000;
+        proxy_set_header Host              $http_host;
+        proxy_set_header X-Forwarded-Host  $http_host;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

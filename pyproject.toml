@@ -1,0 +1,47 @@
+[project]
+name = "ricette"
+version = "0.0.0"
+description = "Self-hosted recipe and household food management"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "django>=6.0,<6.1",
+    "django-ninja>=1.4,<2",
+    "whitenoise>=6.8,<7",
+    "gunicorn>=23,<24",
+    "psycopg[binary]>=3.2,<4",
+    "django-allauth>=65.9,<66",
+    "argon2-cffi>=23.1,<26",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.15",
+    "django-stubs[compatible-mypy]>=5.2",
+    "pytest>=8.3",
+    "pytest-django>=4.10",
+]
+
+[tool.uv]
+package = false
+
+[tool.mypy]
+strict = true
+python_version = "3.14"
+plugins = ["mypy_django_plugin.main", "pydantic.mypy"]
+files = ["ricette", "tests", "manage.py"]
+
+# django-allauth ships no type information.
+[[tool.mypy.overrides]]
+module = ["allauth.*"]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "ricette.settings"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+testpaths = ["tests"]
+markers = [
+    "docker: needs a Docker engine with Compose; proves the image, compose.yaml and the reference proxy configs",
+]
+addopts = "-m 'not docker'"

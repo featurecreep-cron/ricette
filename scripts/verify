@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# The verification gate, everything except the docker-marked system tests (those run in
+# .github/workflows/system-tests.yml on the self-hosted runner).
+# Usage: scripts/verify [STEP...]   steps: mypy tsc server-tests browser-tests api-client
+set -euo pipefail
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$repo"
+# mypy's Django plugin and the OpenAPI export load the settings, which need these.
+export PUBLIC_URL="${PUBLIC_URL:-https://ricette.example/}" SECRET_KEY="${SECRET_KEY:-verification-only}"
+
+step() {
+  case "$1" in
+    mypy) mypy ;;
+    tsc) (cd frontend && node_modules/.bin/tsc --noEmit) ;;
+    server-tests) python -m pytest -m "not docker" ;;
+    browser-tests) (cd frontend && node_modules/.bin/vitest run --configLoader runner) ;;
+    api-client) scripts/check-api-client ;;
+    *) echo "verify: unknown step $1" >&2; return 2 ;;
+  esac
+}
+
+steps=("$@")
+[[ ${#steps[@]} -gt 0 ]] || steps=(mypy tsc server-tests browser-tests api-client)
+for s in "${steps[@]}"; do
+  echo "== verify: $s" >&2
+  step "$s"
+done

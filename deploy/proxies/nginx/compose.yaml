@@ -1,0 +1,26 @@
+# Paths are relative to the repository root, the Compose project directory.
+services:
+  app:
+    ports: !reset []
+    environment:
+      TRUSTED_PROXIES: ${PROXY_ADDRESS:-172.31.250.10}
+  proxy:
+    image: nginx:1
+    environment:
+      RICETTE_PREFIX: ${RICETTE_PREFIX:-/}
+    volumes:
+      - ./deploy/proxies/nginx/ricette.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${PROXY_CERT_DIR:?set PROXY_CERT_DIR to a directory with fullchain.pem and privkey.pem}:/etc/nginx/certs:ro
+    ports:
+      - "${PROXY_HTTPS_PORT:-443}:443"
+    networks:
+      default:
+        ipv4_address: ${PROXY_ADDRESS:-172.31.250.10}
+    depends_on:
+      - app
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${PROXY_SUBNET:-172.31.250.0/24}

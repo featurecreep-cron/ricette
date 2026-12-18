@@ -1,0 +1,33 @@
+# Paths are relative to the repository root, the Compose project directory.
+services:
+  app:
+    ports: !reset []
+    environment:
+      TRUSTED_PROXIES: ${PROXY_ADDRESS:-172.31.250.10}
+  proxy:
+    image: jc21/nginx-proxy-manager:2
+    environment:
+      INITIAL_ADMIN_EMAIL: ${NPM_ADMIN_EMAIL:-admin@example.com}
+      INITIAL_ADMIN_PASSWORD: ${NPM_ADMIN_PASSWORD:?set NPM_ADMIN_PASSWORD}
+    volumes:
+      - npm-data:/data
+      - npm-letsencrypt:/etc/letsencrypt
+    ports:
+      - "${PROXY_HTTPS_PORT:-443}:443"
+      # The admin UI; keep it off the public interface.
+      - "127.0.0.1::81"
+    networks:
+      default:
+        ipv4_address: ${PROXY_ADDRESS:-172.31.250.10}
+    depends_on:
+      - app
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${PROXY_SUBNET:-172.31.250.0/24}
+
+volumes:
+  npm-data:
+  npm-letsencrypt:

@@ -1,0 +1,15 @@
+# Traefik dynamic configuration (file provider). Traefik sets X-Forwarded-For, -Proto and
+# -Host itself and passes the path unchanged. Without a certresolver it serves its default
+# self-signed certificate; add one (e.g. Let's Encrypt) for a real deployment.
+http:
+  routers:
+    ricette:
+      entryPoints: [websecure]
+      rule: 'PathPrefix(`{{ env "RICETTE_PREFIX" }}`)'
+      service: ricette
+      tls: {}
+  services:
+    ricette:
+      loadBalancer:
+        servers:
+          - url: http://app:8000

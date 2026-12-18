@@ -1,0 +1,51 @@
+# ricette under Docker Compose: the app image and PostgreSQL.
+#
+#   PUBLIC_URL=https://example.org/ricette/ POSTGRES_PASSWORD=... docker compose up -d
+#
+# PUBLIC_URL is the address users reach ricette at, including any sub-path; everything the
+# app derives about its own address comes from it. Behind a reverse proxy, set
+# TRUSTED_PROXIES to the proxy's address so its X-Forwarded-* headers are believed (see
+# deploy/proxies/). The app serves plain HTTP on container port 8000.
+#
+# The app generates its secret key on first start into the app-data volume and reuses it; set
+# SECRET_KEY only to supply your own. DIAGNOSTICS_ENABLED=true turns on <PUBLIC_URL>diagnostics/,
+# which is unreachable otherwise.
+services:
+  app:
+    image: ${RICETTE_IMAGE:-ricette:local}
+    build: .
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:?set PUBLIC_URL to the address users reach ricette at}
+      SECRET_KEY: ${SECRET_KEY:-}
+      DATABASE_URL: postgresql://ricette:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/ricette
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+      DB_WAIT_TIMEOUT: ${DB_WAIT_TIMEOUT:-60}
+      REGISTRATION_OPEN: ${REGISTRATION_OPEN:-}
+      DIAGNOSTICS_ENABLED: ${DIAGNOSTICS_ENABLED:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+    volumes:
+      - app-data:/app/data
+    ports:
+      - "${RICETTE_PORT:-8000}:8000"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ricette
+      POSTGRES_DB: ricette
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - db-data:/var/lib/postgresql
+    restart: unless-stopped
+
+volumes:
+  app-data:
+  db-data:

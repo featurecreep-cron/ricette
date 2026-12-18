@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Fails when the generated browser API client does not match the OpenAPI definition the
+# server currently produces. Usage: scripts/check-api-client [CLIENT]
+# (default frontend/src/api/generated.ts)
+set -euo pipefail
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+client="${1:-$repo/frontend/src/api/generated.ts}"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+if [[ ! -f "$client" ]]; then
+  echo "check-api-client: $client does not exist; run scripts/generate-api-client" >&2
+  exit 1
+fi
+"$repo/scripts/generate-api-client" "$work/generated.ts"
+if ! diff -u "$client" "$work/generated.ts" >&2; then
+  echo "check-api-client: $client is out of date with the OpenAPI definition; run scripts/generate-api-client" >&2
+  exit 1
+fi

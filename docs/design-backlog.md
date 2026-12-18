@@ -1,0 +1,71 @@
+# Design backlog
+
+Questions that need a decision before the work that depends on them. New items start as Proposed. Only the owner marks an item Ready or changes the order. The first Ready item is designed next.
+
+## How units work
+- Status: Proposed
+- Kind: design
+- Trigger: recipes need ingredient lines, and no unit design is agreed.
+- Question: what is a unit, where is each kind kept, and what does an ingredient line store?
+- The design must answer:
+  - which kinds exist: measures (g, cup), packages (can), pieces (clove), vague amounts (pinch), a household's own, and none ("2 eggs")
+  - who can add, rename, hide, merge or delete each kind, and what happens to recipes that use it
+  - names, plurals and short forms when members of one household use different languages
+  - same word, different size: US and imperial pint, cup and fluid ounce
+  - how typed or imported text is matched to a unit, and what happens when nothing matches
+  - what converts to what, and what is shown when nothing does
+  - what an export holds, so another install can read it
+- Proof: run the design against the owner's 15,278 real ingredient lines and report how many it can't hold, with examples.
+- Options: at least two worked designs, each shown storing the same ten hard lines.
+
+## Where an install keeps its data
+- Status: Proposed
+- Kind: design
+- Trigger: the code keeps the database and the secret key in Docker volumes. Nothing says how to back up, restore or move an install.
+- Question: what does an install store, where, and how is it backed up, restored, moved and upgraded?
+- The design must answer:
+  - what is stored: the database, the secret key, and later recipe photos and backups
+  - where each lives by default, and how the person running the install changes it
+  - which user owns the files, and what happens when the host's permissions don't match
+  - how to take a backup that is safe while ricette runs. Copying a running database's files is not.
+  - how to restore, and how to move to another server
+  - what happens on a ricette upgrade, a failed migration and a PostgreSQL major version
+  - which hosts are supported: plain Linux, a NAS, Docker Desktop, network drives
+- Proof: a Docker test that installs, adds data, backs up, destroys everything, restores and finds the data.
+- Options:
+  - everything in folders beside compose.yaml: visible, but invites unsafe copies of the live database, and database files are fragile on some NAS and Docker Desktop setups
+  - everything in Docker volumes, as today: sturdy, but hidden, and nothing makes backups
+  - the database in a Docker volume, with photos, the key and scheduled backups in a visible folder
+
+## One list of boot settings, the same everywhere
+- Status: Proposed
+- Kind: design
+- Trigger: setting up a test database. The password, the database address and the SSL option were heading for three different places.
+- Question: which settings does ricette need before it can start, and how are they supplied?
+- The owner's direction: settings are the same for a local run, Docker and CI. One list, the same names, read from the environment by the one settings module. A `.env` file at the project root supplies them locally and under Docker Compose, CI sets the same names, and a committed `.env.example` lists them without values. Everything else is set in the app.
+- Still to decide: the list itself, whether ricette loads the file or leaves that to the tool that starts it, and what happens when a setting is missing or unknown.
+
+## DATABASE_URL drops its options
+- Status: Proposed
+- Kind: finding
+- Trigger: connecting to a PostgreSQL server that requires SSL. `_database_from_url` in ricette/settings.py reads the host, port, user, password and name, and ignores everything after `?`.
+- Question: which connection options may an install set in the address? Someone whose database requires SSL would write `?sslmode=require`, and ricette would drop it without a word.
+- Options: honour `sslmode` and the other libpq options and refuse one ricette does not know, or accept a fixed short list. Part of the boot-settings item above.
+
+## Settings that should move into the app
+- Status: Proposed
+- Kind: design
+- Trigger: the owner decided that settings live in the app unless needed at boot. Today registration and the diagnostics page are switched by environment variables.
+- Question: who may change an install's settings, and on which screen? No administrator role exists yet.
+
+## One person, several households
+- Status: Proposed
+- Kind: design
+- Trigger: the owner decided that a person can belong to several households, that households on one install are separate, and that the database enforces it. The code allows one household per person and checks the boundary in each endpoint.
+- Question: how do membership and the boundary work in the model, and how does a person switch household?
+
+## Deleting an account
+- Status: Proposed
+- Kind: design
+- Trigger: the owner decided that a person can delete their account and that their recipes stay with the household. The password-reset log blocks deleting the people it names.
+- Question: what happens to an owner's household, to authorship shown on recipes, and to the log?
