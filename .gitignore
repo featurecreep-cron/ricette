@@ -8,3 +8,8 @@ __pycache__/
 /data/
 /reference/
 .env
+
+# Coverage data and reports
+.coverage
+.coverage.*
+/frontend/coverage/

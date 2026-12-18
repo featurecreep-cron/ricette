@@ -8,6 +8,14 @@ export default defineConfig({
   plugins: [react()],
   build: { outDir: "dist", emptyOutDir: true },
   test: {
+    // Only read when a run asks for coverage. Generated code and the tests themselves are left out.
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "lcov"],
+      include: ["src/**"],
+      exclude: ["src/api/generated.ts", "src/**/*.test.*", "src/system/**"],
+      thresholds: { lines: 90 },
+    },
     projects: [
       {
         extends: true,
