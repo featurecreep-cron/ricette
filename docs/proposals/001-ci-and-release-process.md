@@ -1,6 +1,6 @@
 # 001: CI and release process
 
-Proposed 2026-12-17 and agreed by the owner the same day, except where marked. The version rule under "How the next version is chosen" was agreed on 2026-12-18. Workflow files for steps 1, 2, 4 and part of 6 are drafted and have not run.
+Proposed 2026-12-17 and agreed by the owner the same day, except where marked. On 2026-12-18 the owner agreed the first version, the rule below `1.0.0`, and the use of an existing tool to work the version out. Steps 1, 2 and 4 are in place and have run. The first weekly check of step 6 is in the repository and has not run yet.
 
 Checks run on pull requests, every check always reports, and changed lines must be tested.
 
@@ -72,6 +72,8 @@ Mutation testing stays out of both gates because it is slow and its results vary
 
 Nobody types a version. The release reads the titles of the pull requests merged since the last release and takes the largest change among them.
 
+The prefixes in this table are suggested and not yet agreed; they are the first open point under "Still to decide".
+
 | A title that starts with | Means |
 |---|---|
 | `feat!:`, or any prefix ending in `!:` | a breaking change |
@@ -80,7 +82,7 @@ Nobody types a version. The release reads the titles of the pull requests merged
 
 A scope in brackets is allowed, as in `feat(recipes):`. Only the start of the title counts.
 
-The first release is `0.0.1`, because ricette does not do anything useful yet.
+The first release is `0.0.1`, because ricette does not do anything useful yet. That holds as long as no breaking title is merged before it.
 
 While the version is below `1.0.0`:
 
@@ -93,12 +95,12 @@ No title can take the version to `1.0.0`.
 
 From `1.0.0` on, the usual meaning applies: a fix raises the last number, a feature the middle one, a breaking change the first.
 
-The version is worked out by the `PaulHatch/semantic-version` action with its `enable_prerelease_mode` setting on, and with its patterns set so that only the start of a title counts. It was chosen over a script of our own because it needs no code here. Two other tools were set aside. release-please opens its own release pull request, and semantic-release publishes the release itself. The weekly release already does both jobs.
+The version is worked out by the `PaulHatch/semantic-version` action with its `enable_prerelease_mode` setting on, and with its patterns set so that only the start of a title counts. It was chosen over a script of our own because it needs no code here. Two other tools were set aside. release-please opens its own release pull request, which the weekly merge makes unnecessary. semantic-release publishes the release itself, which the weekly release already does.
 
 Two things the action needs:
 
 - It reads the commits on `develop`, not the pull requests. A squash merge must therefore use the pull request's title as its message: the owner sets the repository's default squash message to "Pull request title".
-- It only sees release tags on commits that `develop` contains. Where the tag goes is one of the open points below.
+- It only sees release tags on commits that `develop` contains. Where the tag goes is one of the open points below. A release tag is the version with a `v` in front, such as `v0.0.1`; the action ignores any other form.
 
 Nightly pre-releases are names on images only. They are not tags in the repository, so the action never sees them.
 
@@ -144,6 +146,7 @@ Each tool above is a new dependency for the owner to install.
 
 Each has a suggestion, which is not yet agreed.
 
+- Which title prefixes mark a feature and a breaking change. Suggested: `feat:` for a feature and a prefix ending in `!:` for a breaking change, as in the table under "How the next version is chosen". This is the Conventional Commits form, and Dependabot's titles would count as fixes.
 - How `1.0.0` is reached, since no title can do it. Suggested: the owner tags that release by hand when ricette is ready to promise stability.
 - Where the release tag goes. The merge into `main` makes a commit that `develop` does not contain, and the action would never see a tag put there. Suggested: tag the commit of `develop` that was released, and build the image from it. The other ways are to move `main` forward without a merge commit, so both branches hold the same commits, or to merge `main` back into `develop` after each release.
 - Whether a check refuses a pull request title with no prefix. Suggested: no check for now, because a title with no prefix counts as a fix, which is the safe reading. Add the check if titles drift.
