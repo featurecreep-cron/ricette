@@ -1,6 +1,6 @@
 # 001: CI and release process
 
-Proposed 2026-12-17 and agreed by the owner the same day, except where marked. On 2026-12-18 the owner agreed the first version, the rule below `1.0.0`, and the use of an existing tool to work the version out. Steps 1, 2 and 4 are in place and have run. The first weekly check of step 6 is in the repository and has not run yet.
+Proposed 2026-12-17 and agreed by the owner the same day, except where marked. On 2026-12-18 the owner agreed how versions are chosen; the table "Decided on 2026-12-18" lists each point. Steps 1, 2 and 4 are in place and have run. The first weekly check of step 6 is in the repository and has not run yet.
 
 Checks run on pull requests, every check always reports, and changed lines must be tested.
 
@@ -17,7 +17,7 @@ Checks run on pull requests, every check always reports, and changed lines must 
 | `develop` | feature and fix branches, Dependabot updates | pull request, squashed |
 | `main` | `develop` | scheduled release, merged without squashing |
 
-Squashing `develop` into `main` would make the two branches drift apart, so a release is a merge or a fast-forward.
+Squashing `develop` into `main` would make the two branches drift apart, so a release is a merge.
 
 ## Pull requests into develop
 
@@ -53,7 +53,7 @@ Dependabot raises dependency vulnerabilities, so there is no separate audit. Git
 | Overall line coverage, server and browser app | yes, under 90% | yes, under 90% |
 | Upgrade with data, backup and restore | no | yes |
 | All four proxies, image build | only when touched | yes |
-| Breaking API change | no | yes, unless a title merged since the last release marks a breaking change (how a title marks one is still open) |
+| Breaking API change | no | yes, unless a title merged since the last release marks a breaking change |
 | Mutation score | no | no |
 
 The overall floor is 90%. It only moves up.
@@ -63,16 +63,14 @@ Mutation testing stays out of both gates because it is slow and its results vary
 ## Releases and versions
 
 - A release runs weekly. It is skipped when `develop` has no change since the last release, or only document changes.
-- When every release gate passes, `develop` is merged into `main`, the release is tagged with a semantic version, and its image is published.
+- When every release gate passes, `develop` is merged into `main`. The version is then worked out on `main`, the merge is tagged with it, and the image is built from that tag and published.
 - When a gate fails, nothing is released and an issue says why.
-- `develop` gets a dated pre-release each night it has changed, such as `0.0.4-dev.20261217`: the next version, then the date.
+- `develop` gets a dated pre-release each night it has changed, such as `0.0.3-dev.20261217`: the current version, which is the last release, then the date. Before the first release the version part is `0.0.0`.
 - Images are published to GitHub's container registry. A release image carries its version and `latest`. A pre-release image carries its dated version and `develop`.
 
 ### How the next version is chosen
 
-Nobody types a version. The release reads the commits made on `develop` since the last release. Each is a squashed pull request and carries its title. The release takes the largest change among them. Reading titles this way follows from using an existing tool: all three that were considered read commit messages.
-
-The prefixes in this table are suggested and not yet agreed; they are an open point under "Still to decide".
+Nobody types a version. After the merge, the release reads the commits that `main` has gained since the last release. Each is a squashed pull request and carries its title. The release takes the largest change among them.
 
 | A title that starts with | Means |
 |---|---|
@@ -80,9 +78,9 @@ The prefixes in this table are suggested and not yet agreed; they are an open po
 | `feat:` | a feature |
 | anything else | a fix |
 
-A scope in brackets is allowed, as in `feat(recipes):`. Only the start of the title counts.
+A scope in brackets is allowed, as in `feat(recipes):`. Only the start of the title counts. Dependabot's titles count as fixes.
 
-The first release is `0.0.1`, because ricette does not do anything useful yet. That holds as long as no breaking title is merged before it.
+The first release is `0.0.1`, because ricette does not do anything useful yet.
 
 While the version is below `1.0.0`:
 
@@ -91,18 +89,34 @@ While the version is below `1.0.0`:
 | a fix or a feature | `0.3.2` becomes `0.3.3` |
 | a breaking change | `0.3.2` becomes `0.4.0` |
 
-No title can take the version to `1.0.0`.
+No title can take the version to `1.0.0`. The owner tags that release by hand, as `v1.0.0`, when ricette is ready to promise stability.
 
 From `1.0.0` on, the usual meaning applies: a fix raises the last number, a feature the middle one, a breaking change the first.
 
-Suggested, not yet agreed: the version is worked out by the `PaulHatch/semantic-version` action with its `enable_prerelease_mode` setting on, and with its patterns set so that only the start of a title counts. It is suggested over a script of our own because it needs no code here. It is a new dependency: a third-party action, pinned to an exact commit like the others. Two other tools were set aside. release-please opens its own release pull request, which the weekly merge makes unnecessary. semantic-release publishes the release itself, which the weekly release already does.
+Nothing checks pull request titles for now. Below `1.0.0` a fix and a feature give the same version, so only `!:` matters, and a breaking change without it is caught by the API comparison at release. A check can be added at `1.0.0`.
 
-Two things the action needs:
+### The tool, and the order of a release
 
-- It reads the commits on `develop`, not the pull requests. A squash merge must therefore use the pull request's title as its message: the owner sets the repository's default squash message to "Pull request title".
-- It only sees release tags on commits that `develop` contains. Where the tag goes is one of the open points below. A release tag is the version with a `v` in front, such as `v0.0.1`; the action ignores any other form.
+The `PaulHatch/semantic-version` action works the version out, with its `enable_prerelease_mode` setting on and its patterns set so that only the start of a title counts. It needs no code here. It is a new dependency: a third-party action, pinned to an exact commit like the others. Two other tools were set aside. release-please opens its own release pull request, which the weekly merge makes unnecessary. semantic-release publishes the release itself, which the weekly release already does.
 
-Nightly pre-releases are names on images only. They are not tags in the repository, so the action never sees them.
+A release goes in this order:
+
+1. The release gates run on `develop`.
+2. `develop` is merged into `main` through a pull request. Its title carries no version.
+3. The action runs on `main` and gives the version.
+4. The merge commit on `main` is tagged, as the version with a `v` in front, such as `v0.0.1`. The action ignores a tag of any other form.
+5. The image is built from the tag and published.
+
+The version is worked out after the merge because the action looks back from where it runs for the last tag. Every release tag is in the history of `main`, and none is in the history of `develop`.
+
+Two steps happen before the merge and cannot ask the action:
+
+- The API comparison needs to know whether a breaking change is waiting. It reads the titles of the commits that `develop` has and `main` does not, which are exactly what the release would carry.
+- The nightly image takes the last release tag on `main` and adds the date.
+
+One setting is the owner's to make: the repository's default squash message, set to "Pull request title". The action reads commits, and with GitHub's own default a pull request of one commit is merged under that commit's message.
+
+One edge: if a breaking title is merged before the first release, the action gives `0.1.0`, not `0.0.1`. None is in the history on 2026-12-18.
 
 Not yet proved: that the action reads this repository, which stores its history with SHA-256 names. It runs the ordinary `git` program, and its code does not assume a length, so it should. The first run will show it.
 
@@ -146,19 +160,14 @@ Each tool above is a new dependency for the owner to install.
 
 | Question | Answer |
 |---|---|
-| First release | `0.0.1`, unless a breaking title is merged before it |
+| First release | `0.0.1` |
 | Below `1.0.0` | A fix or a feature raises the last number, a breaking change the middle one |
-| What works the version out | An existing tool, not a script of ours |
-
-## Still to decide
-
-Each has a suggestion, which is not yet agreed.
-
-- Which existing tool works the version out. Suggested: the `PaulHatch/semantic-version` action, for the reasons under "How the next version is chosen".
-- Which title prefixes mark a feature and a breaking change. Suggested: `feat:` for a feature and a prefix ending in `!:` for a breaking change, as in the table under "How the next version is chosen". This is the Conventional Commits form, and Dependabot's titles would count as fixes.
-- How `1.0.0` is reached, since no title can do it. Suggested: the owner tags that release by hand when ricette is ready to promise stability.
-- Where the release tag goes. The merge into `main` makes a commit that `develop` does not contain, and the action would never see a tag put there. Suggested: tag the commit of `develop` that was released, and build the image from it. The other ways are to move `main` forward without a merge commit, so both branches hold the same commits, or to merge `main` back into `develop` after each release.
-- Whether a check refuses a pull request title with no prefix. Suggested: no check for now, because a title with no prefix counts as a fix, which is the safe reading. Add the check if titles drift.
+| What works the version out | The `PaulHatch/semantic-version` action, not a script of ours |
+| Title prefixes | `feat:` for a feature, a prefix ending in `!:` for a breaking change, anything else a fix |
+| How `1.0.0` is reached | The owner tags it by hand |
+| A check on pull request titles | None for now |
+| Where the release tag goes | On `main`, after the merge, as other projects do |
+| Nightly versions | The current version and a date |
 
 ## Order of building
 
