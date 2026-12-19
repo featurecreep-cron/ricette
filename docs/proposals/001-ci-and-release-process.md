@@ -89,7 +89,7 @@ While the version is below `1.0.0`:
 | a fix or a feature | `0.3.2` becomes `0.3.3` |
 | a breaking change | `0.3.2` becomes `0.4.0` |
 
-No title can take the version to `1.0.0`. The owner tags that release by hand, as `v1.0.0`, when ricette is ready to promise stability.
+No title can take the version to `1.0.0`. How that release is made is left until ricette is near it. The two ways seen so far are a release run by hand with the version forced, and a change to this rule. It is not tagged by hand, because a tag made by hand gets no image.
 
 From `1.0.0` on, the usual meaning applies: a fix raises the last number, a feature the middle one, a breaking change the first.
 
@@ -163,8 +163,9 @@ Each tool above is a new dependency for the owner to install.
 | First release | `0.0.1` |
 | Below `1.0.0` | A fix or a feature raises the last number, a breaking change the middle one |
 | What works the version out | The `PaulHatch/semantic-version` action, not a script of ours |
+| Squash merges into `develop` | Always carry the pull request's title |
 | Title prefixes | `feat:` for a feature, a prefix ending in `!:` for a breaking change, anything else a fix |
-| How `1.0.0` is reached | The owner tags it by hand |
+| How `1.0.0` is reached | Left until then: a release run by hand with the version forced, or a change to the rule |
 | A check on pull request titles | None for now |
 | Where the release tag goes | On `main`, after the merge, as other projects do |
 | Nightly versions | The current version and a date |
