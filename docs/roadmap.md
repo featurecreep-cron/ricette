@@ -1,0 +1,146 @@
+# Roadmap
+
+What ricette will become, and in what order. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
+
+This is a draft. The owner is still being interviewed, area by area. A line marked **Decided** carries the date it was settled. Anything else is listed under [Open questions](#open-questions) and must not be built on.
+
+## What ricette is for
+
+A household runs its own installation and keeps its recipes there. Members plan meals from those recipes and shop from a list made from the plan. Anyone who can run a container can install it.
+
+## Principles
+
+1. **Using ricette must not feel like work.** Nobody is made to manage data they don't care about. Structure is offered at the moment it pays off, never demanded first. *Decided 2026-12-19.*
+2. **What the cook typed is the record.** Data is added on top of the text where the app can work it out. A feature that needs data it doesn't have says what it skipped and makes the fix easy on the spot. *Decided 2026-12-19.*
+3. **Design wide, build narrow.** The model is designed for the whole of this document. A release builds only what it ships. *Decided 2026-12-19.*
+4. **Narrow but finished.** A release has few features, and each one installs from the README, upgrades without losing data, works on a phone and is accessible. *Decided 2026-12-19.*
+5. **Data is never trapped.** Export is in the first release and is never a paid feature. *Decided 2026-12-19.*
+
+## Now: the first release
+
+**For:** any self-hoster, installing from the README. It is not yet meant for daily use. It shows the product working end to end.
+
+**The loop it proves:**
+
+1. Install ricette.
+2. Create an account and a household. The owner adds members.
+3. Add a recipe by typing it.
+4. Put recipes on a meal plan.
+5. Get a shopping list from the plan.
+6. Export the household's data.
+
+**The test for what goes in:** does the loop break without it? "Break" means a stranger could not finish the loop, would lose data, would be unsafe, or would get a wrong result. *Decided 2026-12-19.*
+
+**Left out on purpose:** import of any kind. Recipes are typed. Drinks are recipes like any other. No paid feature is in the first release. *Decided 2026-12-19.*
+
+What each step of the loop contains is still being settled with the owner.
+
+## Decisions that shape the model
+
+### Ingredient lines
+
+*Decided 2026-12-19, except where marked.*
+
+- A line is the text the cook typed. Every line is valid as typed, and it is always shown in the cook's own words and word order.
+- Data is a set of labels on parts of that text: amount, unit, food, note. No label is required.
+- More kinds of label come later without changing what is stored: preparation, the upper end of a range, a container and its size, an alternative food. Unlabelled words are just words.
+- A label the app worked out and nobody has confirmed is **tentative**, and is shown differently from a confirmed one.
+- The app tries to label a line when it is typed, and again whenever it learns something new. It never blocks a save.
+- Editing is by picking: select one or more words and choose what they are, or move a label from one kind to another. Colour is never the only sign of a label's kind, and every action works without dragging.
+- A feature that needs data a line lacks says so where the cook is, and the line can be fixed there.
+
+*Not yet proved:* how many real lines the built-in matching can read. See the open questions.
+
+### Foods
+
+*Decided 2026-12-19.*
+
+- The first time the app sees a food it has no record of, it makes a **provisional** food, so the same food in two recipes can be added up on the shopping list.
+- A provisional food is kept out of the foods list and out of suggestions. It becomes a real food when someone confirms it, is folded into a real food by an alias, and goes away when nothing uses it.
+- A food has aliases. When a typed name is close to a food the household already has, the app suggests that food, and the answer is remembered as an alias. The aim is a foods list with no junk in it.
+
+### Units
+
+*Decided 2026-12-19.*
+
+- Units are built into the app, with their names, plurals and short forms taken from the Unicode locale data.
+- A household can add a one-off unit of its own, and doing so is quick.
+- Shown text uses the official short form, with a small list of corrections where that isn't what cooks write. Reading is generous: the app recognises many spellings of each unit.
+- All unit conversion is free.
+
+### Starter data
+
+*Decided 2026-12-19.*
+
+- ricette ships a high quality starter set of foods with aliases.
+- It is the project's own list, built from the owner's real ingredient lines, the US Department of Agriculture's public-domain food data and items drafted with AI, each checked before it ships.
+
+How large the set is has not been settled.
+
+### Households and recipes
+
+*Decided 2026-12-19.*
+
+- There is one level: the household. It owns its recipes, foods, plan and list, and no other household can see them. An installation holds some number of households.
+- A recipe belongs to the household. The member who typed it is recorded, for "added by" only.
+- There are no private recipes inside a household.
+
+### Languages
+
+*Decided 2026-12-19.*
+
+- Internationalisation is built in from the start: screen text goes through translation keys, and numbers, dates and unit names follow the locale.
+- Reading typed lines is driven by word lists per language from the start, so adding a language does not mean rewriting the matching.
+
+Which languages the first release ships in has not been settled.
+
+## Later
+
+Not ordered yet. Each line says what the model must leave room for.
+
+| Who | What | Why | The model must allow |
+|---|---|---|---|
+| A household with recipes elsewhere | Import from a web page, a file or another app | Typing is slow | A line that arrives as text only; where a recipe came from; foods met for the first time in bulk |
+| Two related households | Share a recipe, or a collection of recipes, with another household | Families cook from the same recipes and plan apart | A recipe shown to a household that doesn't own it; collections |
+| A cook who wants precise data | More kinds of label: preparation, ranges, containers, alternatives | Scaling and shopping get better as more is known | New label kinds without changing stored lines |
+| A household | A pantry, in a basic form | To know what is in the house before shopping | A food held by a household, with or without an amount |
+| A household that speaks another language | Translation, done by a translation system and not stored per food | To read recipes and screens in its own language | The language a recipe was written in |
+| A self-hoster with an identity provider | Sign-in through OpenID Connect | One sign-in for the whole home server | An account with no password; a link to an outside identity |
+
+## Maybe
+
+Ideas the owner has raised and not decided.
+
+- **Data from the community**, such as the aisle order of a particular shop.
+- **Credits for contributing**, which pay for a licence.
+- **A limit on the number of households** in a free installation.
+
+## Free and paid
+
+*Decided 2026-12-19:*
+
+- The first release has nothing paid in it.
+- Never paid: security, backup, export, accessibility.
+- Free: the built-in reading of ingredient lines, all unit conversion, sign-in through OpenID Connect.
+- Paid: everything that uses AI, native apps, connections to third-party apps.
+
+*Not settled:* the owner has given two rules that do not yet agree. One is that paid features are those "uniquely useful for business or orgs". The other is a list of advanced features: pantry beyond the basic form, automatic meal planning, health data, price data, costing and recipe versioning. Until one gives way, those features have no place on this roadmap. Whether a self-hosted installation can buy paid features is also open.
+
+## What ricette won't do
+
+- Keep a recipe private to one member of a household. *Decided 2026-12-19.*
+- Require a food, an amount or a unit on any ingredient line. *Decided 2026-12-19.*
+- Put a level above the household. *Decided 2026-12-19.*
+
+## Open questions
+
+Each of these blocks the part of the model or the release it names.
+
+1. **How well can built-in rules read real ingredient lines?** The ingredient model and the size of the starter set both rest on the answer. It can be measured against the owner's 15,278 real lines.
+2. **Which rule decides what is paid?** See [Free and paid](#free-and-paid).
+3. **Can a self-hosted installation buy paid features,** and if so, does it need a licence it checks with a central service?
+4. **How large is the starter food set?**
+5. **Which languages does the first release ship in?**
+6. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written.
+7. **Who runs the installation?** Today there is a household owner and nobody above one, yet an installation can hold several households.
+8. **Still to be asked,** area by area: recipe fields, steps, servings and photos; what a plan entry is; how the list follows the plan; what the export holds; accounts and recovery; installing, upgrading and devices; search and tags.
