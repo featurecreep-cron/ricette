@@ -1,0 +1,94 @@
+# A dated pre-release image each night develop has changed, such as 0.0.3-dev.20261217: the
+# last release, then the date. Before the first release the version part is 0.0.0. The image is
+# also tagged develop.
+#
+# Everything on develop has passed the pull request checks, so this only builds and publishes.
+# A scheduled workflow runs only from the default branch, so develop must be the default.
+name: nightly
+
+on:
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  image:
+    name: pre-release image
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+      # To read which commit the last successful run saw.
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+          # Full history, every branch and every tag: the last release is a tag on main.
+          fetch-depth: 0
+          persist-credentials: false
+
+      # A run that built nothing still succeeds, on the commit it saw. So if the last successful
+      # run saw this commit, an image for it exists already. A late or missed run changes nothing.
+      - name: Has develop changed since the last successful run?
+        id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          seen=$(gh run list --workflow nightly.yml --branch develop --status success --limit 1 \
+            --json headSha --jq '.[0].headSha // empty')
+          if [ "$EVENT" = "workflow_dispatch" ] || [ "$seen" != "$(git rev-parse HEAD)" ]; then
+            # The current version, which is the last release on main, then the date.
+            # On a line of its own, so a failure of git fails the step.
+            tags=$(git tag --no-column --list 'v*' --merged origin/main --sort=-v:refname)
+            last=$(echo "$tags" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -1 || true)
+            version="${last#v}"
+            version="${version:-0.0.0}-dev.$(date -u +%Y%m%d)"
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            echo "version=$version" | tee -a "$GITHUB_OUTPUT"
+            echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing was merged since the last image; none built."
+          fi
+
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        if: steps.decide.outputs.build == 'true'
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        if: steps.decide.outputs.build == 'true'
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        if: steps.decide.outputs.build == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Build and publish for both platforms
+        if: steps.decide.outputs.build == 'true'
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.decide.outputs.version }}
+            ${{ env.IMAGE }}:develop
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ steps.decide.outputs.revision }}
+            org.opencontainers.image.version=${{ steps.decide.outputs.version }}
+          cache-from: type=gha,scope=nightly
+          cache-to: type=gha,scope=nightly,mode=max
