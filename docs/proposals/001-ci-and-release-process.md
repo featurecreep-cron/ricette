@@ -1,6 +1,6 @@
 # 001: CI and release process
 
-Proposed 2026-12-17 and agreed by the owner the same day, except where marked. Workflow files for steps 1, 2, 4 and part of 6 are drafted and have not run.
+Proposed 2026-12-17 and agreed by the owner the same day, except where marked. On 2026-12-18 the owner agreed how versions are chosen; the table "Decided on 2026-12-18" lists each point. Steps 1, 2 and 4 are in place and have run. The first weekly check of step 6 is in the repository and has not run yet.
 
 Checks run on pull requests, every check always reports, and changed lines must be tested.
 
@@ -17,7 +17,7 @@ Checks run on pull requests, every check always reports, and changed lines must 
 | `develop` | feature and fix branches, Dependabot updates | pull request, squashed |
 | `main` | `develop` | scheduled release, merged without squashing |
 
-Squashing `develop` into `main` would make the two branches drift apart, so a release is a merge or a fast-forward.
+Squashing `develop` into `main` would make the two branches drift apart, so a release is a merge.
 
 ## Pull requests into develop
 
@@ -34,7 +34,7 @@ A check that decides whether something may merge runs on GitHub. A local hook on
 | When | What runs |
 |---|---|
 | On commit, locally | Format and lint the staged files |
-| Every pull request | Lint and format. mypy and tsc. Server tests on PostgreSQL, with the database built from the migrations. These include the tenant-boundary tests and a check for a missing migration. Front-end tests, with accessibility rules. Changed-line coverage. The generated API client is up to date. |
+| Every pull request | Lint and format. mypy and tsc. Server tests on PostgreSQL, with the database built from the migrations. These include the tenant-boundary tests and a check for a missing migration. Front-end tests, with accessibility rules. Changed-line coverage and overall coverage. The generated API client is up to date. |
 | Pull request that touches the image, compose file, proxy configs or start-up code | Image build, and the Docker tests with one proxy |
 | Pull request that touches a screen | Real-browser tests of the main flows, with contrast and layout checks at 360 px |
 | Weekly, on `develop` | Docker tests with all four proxies. Mutation testing. CodeQL. Image scan. |
@@ -50,25 +50,75 @@ Dependabot raises dependency vulnerabilities, so there is no separate audit. Git
 |---|---|---|
 | Lint, format, types, all tests | yes | yes |
 | Changed lines run by a test | yes, under 90% | no |
-| Overall line coverage | no | yes, under the floor |
+| Overall line coverage, server and browser app | yes, under 90% | yes, under 90% |
 | Upgrade with data, backup and restore | no | yes |
 | All four proxies, image build | only when touched | yes |
-| Breaking API change | no | yes, unless the release is marked as breaking |
+| Breaking API change | no | yes, unless a title merged since the last release marks a breaking change |
 | Mutation score | no | no |
 
-The overall floor is 90%, or the measured figure if today's code is below that. It has not been measured yet. The floor only moves up.
+The overall floor is 90%. It only moves up.
 
 Mutation testing stays out of both gates because it is slow and its results vary between runs. It covers the code where a silent bug costs most: units, amounts and household boundaries.
 
 ## Releases and versions
 
 - A release runs weekly. It is skipped when `develop` has no change since the last release, or only document changes.
-- When every release gate passes, `develop` is merged into `main`, tagged with a semantic version, and its image is published.
+- When every release gate passes, `develop` is merged into `main`. The version is then worked out on `main`, the merge is tagged with it, and the image is built from that tag and published.
 - When a gate fails, nothing is released and an issue says why.
-- `develop` gets a dated pre-release each night it has changed, such as `0.4.0-dev.20261217`: the next version, then the date.
+- `develop` gets a dated pre-release each night it has changed, such as `0.0.3-dev.20261217`: the current version, which is the last release, then the date. Before the first release the version part is `0.0.0`.
 - Images are published to GitHub's container registry. A release image carries its version and `latest`. A pre-release image carries its dated version and `develop`.
 
-The release has to work out the next version without anyone typing it. Suggested rule, not yet agreed: the title of each pull request starts with `fix:`, `feat:` or `feat!:`, and the release takes the largest change since the last one, so a patch, a minor or a major version. A check on the pull request refuses a title without one of these.
+### How the next version is chosen
+
+Nobody types a version. After the merge, the release reads the commits that `main` has gained since the last release. Each is a squashed pull request and carries its title. The release takes the largest change among them.
+
+| A title that starts with | Means |
+|---|---|
+| `feat!:`, or any prefix ending in `!:` | a breaking change |
+| `feat:` | a feature |
+| anything else | a fix |
+
+A scope in brackets is allowed, as in `feat(recipes):`. Only the start of the title counts. Dependabot's titles count as fixes.
+
+The first release is `0.0.1`, because ricette does not do anything useful yet.
+
+While the version is below `1.0.0`:
+
+| Largest change since the last release | Example |
+|---|---|
+| a fix or a feature | `0.3.2` becomes `0.3.3` |
+| a breaking change | `0.3.2` becomes `0.4.0` |
+
+No title can take the version to `1.0.0`. How that release is made is left until ricette is near it. The two ways seen so far are a release run by hand with the version forced, and a change to this rule. Either way, `1.0.0` is not tagged by hand, because a tag made by hand gets no image.
+
+From `1.0.0` on, the usual meaning applies: a fix raises the last number, a feature the middle one, a breaking change the first.
+
+Nothing checks pull request titles for now. Below `1.0.0` a fix and a feature give the same version, so only `!:` matters, and a breaking change without it is caught by the API comparison at release. A check can be added at `1.0.0`.
+
+### The tool, and the order of a release
+
+The `PaulHatch/semantic-version` action works the version out, with its `enable_prerelease_mode` setting on and its patterns set so that only the start of a title counts. It needs no code here. It is a new dependency: a third-party action, pinned to an exact commit like the others. Two other tools were set aside. release-please opens its own release pull request, which the weekly merge makes unnecessary. semantic-release publishes the release itself, which the weekly release already does.
+
+A release goes in this order:
+
+1. The release gates run on `develop`.
+2. `develop` is merged into `main` through a pull request. Its title carries no version.
+3. The action runs on `main` and gives the version.
+4. The merge commit on `main` is tagged, as the version with a `v` in front, such as `v0.0.1`. The action ignores a tag of any other form.
+5. The image is built from the tag and published.
+
+The version is worked out after the merge because the action looks back from where it runs for the last tag. Every release tag is in the history of `main`, and none is in the history of `develop`.
+
+Two steps happen before the merge and cannot ask the action:
+
+- The API comparison needs to know whether a breaking change is waiting. It reads the titles of the commits that `develop` has and `main` does not, which are exactly what the release would carry.
+- The nightly image takes the last release tag on `main` and adds the date.
+
+One setting is the owner's to make: the repository's default squash message, set to "Pull request title". The action reads commits, and with GitHub's own default a pull request of one commit is merged under that commit's message.
+
+One edge: if a breaking title is merged before the first release, the action gives `0.1.0`, not `0.0.1`. None is in the history on 2026-12-18.
+
+Not yet proved: that the action reads this repository, which stores its history with SHA-256 names. It runs the ordinary `git` program, and its code does not assume a length, so it should. The first run will show it.
 
 ## Issues opened by scheduled runs
 
@@ -106,13 +156,23 @@ Each condition has one issue. It is updated while the condition lasts and closed
 
 Each tool above is a new dependency for the owner to install.
 
-## Still to decide
+## Decided on 2026-12-18
 
-- How the release picks the next version (the suggested rule is under "Releases and versions").
+| Question | Answer |
+|---|---|
+| First release | `0.0.1` |
+| Below `1.0.0` | A fix or a feature raises the last number, a breaking change the middle one |
+| What works the version out | The `PaulHatch/semantic-version` action, not a script of ours |
+| Squash merges into `develop` | Always carry the pull request's title |
+| Title prefixes | `feat:` for a feature, a prefix ending in `!:` for a breaking change, anything else a fix |
+| How `1.0.0` is reached | Left until then: a release run by hand with the version forced, or a change to the rule |
+| A check on pull request titles | None for now |
+| Where the release tag goes | On `main`, after the merge, as other projects do |
+| Nightly versions | The current version and a date |
 
 ## Order of building
 
-1. Every-pull-request checks for what exists today: types, tests, API client, changed-line coverage. Measure the overall coverage.
+1. Every-pull-request checks for what exists today: types, tests, API client, changed-line coverage, overall coverage.
 2. Branch rules on `develop` and `main`, and the merge-when-ready step.
 3. Lint and format, once the tools are chosen, with the local hook.
 4. Docker checks on hosted runners.
