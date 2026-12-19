@@ -49,7 +49,7 @@ What each step of the loop contains is still being settled with the owner.
 - Editing is by picking: select one or more words and choose what they are, or move a label from one kind to another. Colour is never the only sign of a label's kind, and every action works without dragging.
 - A feature that needs data a line lacks says so where the cook is, and the line can be fixed there.
 
-*Not yet proved:* how many real lines the built-in matching can read. See the open questions.
+*Measured 2026-12-19:* simple built-in rules found an amount in 96% and a unit in 90% of the owner's 15,278 real lines, and were right in every part on about nine sampled lines in ten. The errors were small: one label on the wrong word. The findings are in `docs/proposals/002-ingredient-matching-spike.md`, on its own branch until merged.
 
 ### Foods
 
@@ -75,7 +75,7 @@ What each step of the loop contains is still being settled with the owner.
 - ricette ships a high quality starter set of foods with aliases.
 - It is the project's own list, built from the owner's real ingredient lines, the US Department of Agriculture's public-domain food data and items drafted with AI, each checked before it ships.
 
-How large the set is has not been settled.
+How large the set is has not been settled. The measurement above bears on it: the owner's lines hold about 3,900 distinct foods, more than half of them seen once, and most of the rare ones are a common food with a brand or variety in front. So the set needs aliases and a parent for each food more than it needs length.
 
 ### Households and recipes
 
@@ -136,7 +136,7 @@ Ideas the owner has raised and not decided.
 
 Each of these blocks the part of the model or the release it names.
 
-1. **How well can built-in rules read real ingredient lines?** The ingredient model and the size of the starter set both rest on the answer. It can be measured against the owner's 15,278 real lines.
+1. **Does a food have a parent?** The measurement of real lines points to one ("rum" over a named rum), so that a rare food is reached through a common one. Not yet put to the owner.
 2. **Which rule decides what is paid?** See [Free and paid](#free-and-paid).
 3. **Can a self-hosted installation buy paid features,** and if so, does it need a licence it checks with a central service?
 4. **How large is the starter food set?**
