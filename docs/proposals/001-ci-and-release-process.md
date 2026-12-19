@@ -89,7 +89,7 @@ While the version is below `1.0.0`:
 | a fix or a feature | `0.3.2` becomes `0.3.3` |
 | a breaking change | `0.3.2` becomes `0.4.0` |
 
-No title can take the version to `1.0.0`. How that release is made is left until ricette is near it. The two ways seen so far are a release run by hand with the version forced, and a change to this rule. It is not tagged by hand, because a tag made by hand gets no image.
+No title can take the version to `1.0.0`. How that release is made is left until ricette is near it. The two ways seen so far are a release run by hand with the version forced, and a change to this rule. Either way, `1.0.0` is not tagged by hand, because a tag made by hand gets no image.
 
 From `1.0.0` on, the usual meaning applies: a fix raises the last number, a feature the middle one, a breaking change the first.
 
