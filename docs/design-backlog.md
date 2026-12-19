@@ -69,3 +69,22 @@ Questions that need a decision before the work that depends on them. New items s
 - Kind: design
 - Trigger: the owner decided that a person can delete their account and that their recipes stay with the household. The password-reset log blocks deleting the people it names.
 - Question: what happens to an owner's household, to authorship shown on recipes, and to the log?
+
+## Recipes used inside other recipes
+- Status: Proposed
+- Kind: design
+- Trigger: the roadmap interview, 2026-12-19. Not needed for the first release; the model must leave room for it.
+- Question: how does one recipe use another, and how is the used recipe scaled, shopped for and shown?
+- What the owner has said:
+  - A link is never made by the app by itself.
+  - A food may stand for a recipe the household treats as its standard ("pesto" means our pesto recipe). Having several pesto recipes does not change that, and a household may have several pesto foods.
+  - There are two uses, and nobody should be forced into one: a food that has a recipe behind it, and a recipe used as a step of another recipe. The second "needs more thought".
+- The design must answer:
+  - the two uses side by side: what the cook does to set each up, and what each stores
+  - for a food with a recipe behind it: buy it or make it, where that choice is made, and how a jar in the pantry covers it
+  - for a recipe used as a step: whether it has an amount, how its method appears inside the other recipe's method, and whether it is ever bought
+  - scaling through any depth, and what is shown when the used recipe has no yield or its yield can't be compared with the amount asked for
+  - what the shopping list adds, and how a cook sees where each line came from
+  - a recipe that would contain itself
+  - what happens to the users of a recipe when it is deleted or renamed
+- Options: at least two worked designs, each shown on the same three cases: a lasagne that uses the household's pesto, a pie whose crust is its own recipe, and a stock that some dishes buy and others make.

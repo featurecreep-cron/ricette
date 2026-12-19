@@ -104,6 +104,7 @@ Not ordered yet. Each line says what the model must leave room for.
 |---|---|---|---|
 | A household with recipes elsewhere | Import from a web page, a file or another app | Typing is slow | A line that arrives as text only; where a recipe came from; foods met for the first time in bulk |
 | Two related households | Share a recipe, or a collection of recipes, with another household | Families cook from the same recipes and plan apart | A recipe shown to a household that doesn't own it; collections |
+| A cook who makes components | Use one recipe inside another, as a food with a recipe behind it or as a step | Stocks, sauces, doughs and syrups are recipes too | A recipe with a yield; a food that can point to a recipe; a step that can point to a recipe. The app never makes these links by itself. See the design backlog. |
 | A cook who wants precise data | More kinds of label: preparation, ranges, containers, alternatives | Scaling and shopping get better as more is known | New label kinds without changing stored lines |
 | A household | A pantry, in a basic form | To know what is in the house before shopping | A food held by a household, with or without an amount |
 | A household that speaks another language | Translation, done by a translation system and not stored per food | To read recipes and screens in its own language | The language a recipe was written in |
