@@ -1,9 +1,9 @@
-# The slow checks, once a week on develop. A failure has no pull request to turn red, so it
-# opens an issue. The issue is updated while the failure lasts and closed when the run passes.
+# The slow checks, once a week on develop. A failure has no pull request to turn red, so each
+# condition has one issue: opened when it fails, updated while it lasts, closed when it passes.
 #
 # A scheduled workflow runs only from the default branch, so develop must be the default.
 #
-# Still to add here: mutation testing and the image scan.
+# Still to add here: mutation testing, and the real-browser accessibility run.
 name: weekly
 
 on:
@@ -37,22 +37,77 @@ jobs:
       - name: Build the image and run every Docker test
         run: uv run --frozen pytest -m docker -v
 
+  image-scan:
+    name: image scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: develop
+          persist-credentials: false
+      - name: Build the image
+        run: docker build --tag ricette:scan .
+      # Fails only for a serious vulnerability that has a fix, so every failure can be acted on.
+      # Dependabot already reports the Python and npm packages; this adds the base image's own.
+      - uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: ricette:scan
+          fail-build: true
+          severity-cutoff: high
+          only-fixed: true
+          output-format: table
+
+  stale-updates:
+    name: no Dependabot pull request is older than two weeks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      - name: List the old ones
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cutoff=$(date -u -d "14 days ago" +%Y-%m-%dT%H:%M:%SZ)
+          old=$(gh pr list --state open --app dependabot --json number,title,createdAt \
+            --jq ".[] | select(.createdAt < \"$cutoff\") | \"#\(.number) \(.title)\"")
+          if [ -n "$old" ]; then
+            echo "$old"
+            exit 1
+          fi
+
   report:
     name: open or close the issue
     if: always()
-    needs: [docker-all-proxies]
+    needs: [docker-all-proxies, image-scan, stale-updates]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        check:
+          - job: docker-all-proxies
+            title: "The weekly Docker tests did not pass"
+            body: "The weekly run of the Docker tests with all four proxies did not pass"
+          - job: image-scan
+            title: "The weekly image scan did not pass"
+            body: "Either the scan found a vulnerability rated high or worse that has a fixed version, or the image did not build"
+          - job: stale-updates
+            title: "The weekly look at old Dependabot pull requests did not pass"
+            body: "Either a Dependabot pull request has been open for more than two weeks, and the run lists it, or the list could not be read"
     steps:
       - name: One issue for this condition
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RESULT: ${{ needs.docker-all-proxies.result }}
+          RESULT: ${{ needs[matrix.check.job].result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          TITLE: "Weekly Docker tests are failing on develop"
+          TITLE: ${{ matrix.check.title }}
+          BODY: ${{ matrix.check.body }}
         run: |
           gh label create scheduled-check --color B60205 --description "Opened by a scheduled run" --force
           number=$(gh issue list --state open --label scheduled-check --json number,title \
@@ -64,6 +119,5 @@ jobs:
           elif [ -n "$number" ]; then
             gh issue comment "$number" --body "Still failing: $RUN_URL"
           else
-            gh issue create --title "$TITLE" --label scheduled-check \
-              --body "The weekly run of the Docker tests with all four proxies did not pass: $RUN_URL"
+            gh issue create --title "$TITLE" --label scheduled-check --body "$BODY: $RUN_URL"
           fi

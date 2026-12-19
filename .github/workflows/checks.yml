@@ -9,8 +9,9 @@ name: checks
 
 on:
   pull_request:
-    # main too: its rule requires all-checks, so a release pull request must be able to report it.
-    branches: [develop, main]
+    # Not main: release.yml reports all-checks for the release pull request itself. Changed-line
+    # coverage would be wrong there, measured over a whole week of merged work.
+    branches: [develop]
 
 permissions:
   contents: read
