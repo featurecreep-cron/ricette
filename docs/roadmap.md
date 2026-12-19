@@ -57,6 +57,8 @@ What each step of the loop contains is still being settled with the owner.
 
 - The first time the app sees a food it has no record of, it makes a **provisional** food, so the same food in two recipes can be added up on the shopping list.
 - A provisional food is kept out of the foods list and out of suggestions. It becomes a real food when someone confirms it, is folded into a real food by an alias, and goes away when nothing uses it.
+- Foods form one tree. A food may sit under a more general one: "rum" over "aged rum" over a named bottle. *Decided 2026-12-19, as a starting point.*
+- Each food is marked as a general food, a variety or form, or a branded product. Branded products stay out of the foods list and out of suggestions unless asked for. When a line names an unknown brand of a known food, the app can place it under that food by itself. *Decided 2026-12-19, as a starting point.*
 - A food has aliases. When a typed name is close to a food the household already has, the app suggests that food, and the answer is remembered as an alias. The aim is a foods list with no junk in it.
 
 ### Units
@@ -126,6 +128,10 @@ Ideas the owner has raised and not decided.
 
 *Not settled:* the owner has given two rules that do not yet agree. One is that paid features are those "uniquely useful for business or orgs". The other is a list of advanced features: pantry beyond the basic form, automatic meal planning, health data, price data, costing and recipe versioning. Until one gives way, those features have no place on this roadmap. Whether a self-hosted installation can buy paid features is also open.
 
+## Test material
+
+*Decided 2026-12-19.* Real recipes are collected to test how lines are read. They are kept outside the published repository and never ship. Before the ingredient design is settled the set needs everyday cooking, lines typed by hand, baking and metric recipes, and one other language, with 300 to 500 lines checked by hand as an answer key.
+
 ## What ricette won't do
 
 - Keep a recipe private to one member of a household. *Decided 2026-12-19.*
@@ -136,7 +142,7 @@ Ideas the owner has raised and not decided.
 
 Each of these blocks the part of the model or the release it names.
 
-1. **Does a food have a parent?** The measurement of real lines points to one ("rum" over a named rum), so that a rare food is reached through a common one. Not yet put to the owner.
+1. **How often does the app guess right that an unknown word is a brand, and not a variety?** To be measured against hand-checked lines before the ingredient design is settled.
 2. **Which rule decides what is paid?** See [Free and paid](#free-and-paid).
 3. **Can a self-hosted installation buy paid features,** and if so, does it need a licence it checks with a central service?
 4. **How large is the starter food set?**
