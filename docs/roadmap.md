@@ -38,7 +38,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up and becomes its administrator and the owner of the first household.
 2. **Accounts and members.** Sign in with email and password. Three roles: owner, editor, read-only. The owner creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the owner, by email, or by a command on the server.
 3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. One picture per recipe. Yield, times, author and source. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
-4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe with servings or a line of text, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
+4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe or a line of text, with servings, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
 5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Typed items. Seen by section or by recipe. A ticked line leaves at once, with an undo and a row of recently bought items. An open list refreshes itself every few seconds. Copy as text and print.
 6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
 
@@ -138,8 +138,8 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 *Decided 2026-12-19.*
 
-- A plan entry is a recipe with a number of servings, or a line of typed text ("leftovers", "pizza night"). A text entry adds nothing to the shopping list. An entry can carry a note.
-- An entry has a date and a number of servings, and the servings set how much its recipe adds to the shopping list. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
+- A plan entry is a recipe or a line of typed text ("leftovers", "pizza night"). Either kind has a number of servings. A text entry adds nothing to the shopping list. An entry can carry a note.
+- An entry has a date and a number of servings. For a recipe, the servings set how much it adds to the shopping list. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
 - A meal on a day can hold several dishes, in an order the cook sets.
 - There is no separate part of the day: the meal is the part of the day. A meal may have a usual time, and an entry may have its own in its place. Both are optional. The first release builds meals without times.
 - In the first release a recipe reaches the plan from a day on the plan or from the recipe's own page, and an entry can be moved or copied to another day.
@@ -305,3 +305,4 @@ Each of these blocks the part of the model or the release it names.
 7. How does scaling treat the awkward cases? They are a recipe with no servings, a line with no amount, an amount that comes out awkward, and one part scaled apart from its recipe.
 8. Does the first release enforce the limit of five households, when nothing can yet be bought?
 9. What is a collection: a saved search, or a hand-picked set of recipes?
+10. Does a line record that it is optional, not to be bought, or not to be scaled, and how?

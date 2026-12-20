@@ -6,11 +6,9 @@ Written 2026-12-19. It follows the roadmap: when a roadmap decision changes, thi
 
 Two things here are not settled. Forms are a direction and not a decision, so the form values and examples change with the backlog item "Similar foods and the forms a food is sold in". Named parts are shown by the design; whether the first release builds them is open question 6 in the roadmap.
 
-## How to read it
-
-Multiplying the values in section 1 out would give millions of combinations, most of them the same case over again, so nothing here tries to.
-
 ## 1. What can vary
+
+Multiplying these values out would give millions of combinations, most of them the same case over again, so nothing here tries to.
 
 ### A recipe
 
@@ -57,7 +55,7 @@ Multiplying the values in section 1 out would give millions of combinations, mos
 | Form | none · a form the food is sold in ("canned diced tomatoes", "boneless skinless chicken thighs", "dried beans") · a form the app doesn't know for that food · two recipes wanting different forms of one food |
 | Notes | none · after a comma · in brackets · before the food ("chopped parsley") · with no punctuation ("2 limes sliced") · "to taste", "for serving" |
 | Alternatives | none · "or" inside the line · "or" in brackets |
-| Flags in the wording | optional ("if desired") · not to buy ("zest of the lemon above") · doesn't scale ("oil for the pan") |
+| Flags in the wording (open question 10 in the roadmap) | optional ("if desired") · not to buy ("zest of the lemon above") · doesn't scale ("oil for the pan") |
 | How it was typed | ordinary · ALL CAPITALS · stray spacing · noise from a source ("1 w MINT SPRIG") · looks like a heading ("For the sauce:") · another language's word order ("farina 200 g", "sale q.b.") · decimal comma ("1,5 kg") |
 
 ### An ingredient line: what the app knows
@@ -90,12 +88,12 @@ Each is small enough to mock up in full.
 | 1 | **Buttered toast** | The least a recipe can be. One unnamed part, two lines with no amounts, a one-sentence method, nothing else. The plain editor must be no more than this. |
 | 2 | **Title only: "Nonna's ragù"** | Saved with a title and nothing else. Can it be planned, and what does the list do with it? |
 | 3 | **Negroni** | A drink. Three equal fluid-ounce lines, two branded products and a general food, a garnish with no amount, yield "1 drink", no times. Brands under their general foods. |
-| 4 | **Weeknight stir-fry** | Everything understood, with a picture. Every line is fully labelled and confirmed, including "500 g boneless skinless chicken thighs" (a form the app knows), "20 g fresh ginger" and "1 large onion" (a describing word in front). Prep and cook times, servings 4, tags with no parent. Nothing is left for the cook to confirm. |
+| 4 | **Weeknight stir-fry** | Everything understood, with a picture. Every line is fully labelled and confirmed, including "500 g boneless skinless chicken thighs" (a form the app knows), "20 g fresh ginger", "2 cloves garlic" and "1 large onion" (a describing word in front). Prep and cook times, servings 4, tags with no parent. Nothing is left for the cook to confirm. |
 | 5 | **Marinated roast chicken** | A whole chicken. All five times, with "overnight" typed as a word and ahead kept outside total. Serves 4 to 6. "Salt and pepper, to taste", an optional line, a line that doesn't scale, and a line not to buy ("zest of the lemon above"). |
 | 6 | **Apple pie** | Two named parts, crust and filling, each with its own lines, steps, times and note (*later:* a picture each). A variety ("Granny Smith apples"). The recipe's total time is typed. |
 | 7 | **Sourdough loaf** | Named yield with servings ("1 loaf, 12 slices"), all weights in grams, a range ("350-375 g water"), a long passive time, a household's own unit ("1 scoop starter"). |
-| 8 | **Chili** | Containers with sizes ("2 (15 oz) cans"), "5 cloves garlic" beside "5 cloves" (the spice), an alternative inside the line ("beef or turkey") and one in brackets ("1 tbsp chili powder (or 2 tsp paprika)"), canned diced tomatoes of a named brand (a form and a brand together), two amounts ("1 cup (240 ml) stock"). |
-| 9 | **A recipe card typed from memory** | "a couple handfuls spinach", "butter, about half a stick", "1 cup plus 2 tbsp flour", "smoked butter" (a form the app doesn't know for that food), the method as one long paragraph, a line that looks like a heading. The source is free text ("Aunt May's card"). Most labels tentative, several lines text only. |
+| 8 | **Chili** | Containers with sizes ("2 (15 oz) cans"), "5 cloves garlic" beside "5 cloves" (the spice), "1 large onion", an alternative inside the line ("beef or turkey") and one in brackets ("1 tbsp chili powder (or 2 tsp paprika)"), canned diced tomatoes of a named brand (a form and a brand together), two amounts ("1 cup (240 ml) stock"). |
+| 9 | **A recipe card typed from memory** | "a couple handfuls spinach", "an onion", "butter, about half a stick", "1 cup plus 2 tbsp flour", "smoked butter" (a form the app doesn't know for that food), the method as one long paragraph, a line that looks like a heading. The source is free text ("Aunt May's card"). Most labels tentative, several lines text only. |
 | 10 | **A spice mix** | Ingredients and no method. Yield "about 1/2 cup". The other half-empty case is a recipe with a method and no ingredients, shown as a variant. |
 | 11 | **Pasta al pomodoro, in Italian** | "200 g di spaghetti", "sale q.b.", "1,5 kg pomodori". Another word order, a decimal comma, units and foods in another language. |
 | 12 | **An all-capitals bar recipe** | "2 OUNCES PLYMOUTH GIN", ".5 OUNCE COCO LOPEZ", "1 w MINT SPRIG", "11/2 floz Rittenhouse". Leading-point decimals, run-together fractions, noise. |
@@ -109,12 +107,11 @@ Not yet shown by an example:
 
 - Times: total only.
 - A time in a step's text ("bake for 40 minutes").
-- Amounts: a plain decimal, "1/2" on an ingredient line, and a range written "2 to 3".
 - Two recipes wanting different forms of one food.
 - The later values: more than one picture, a step that refers to an ingredient line, and a recipe the cook picked for a line.
 - Source: a web address, which appears only in the later example 17.
 - A step whose text runs to several paragraphs.
-- Amounts: "½" and "1 1/2".
+- Amounts: a plain decimal, "1/2" on an ingredient line, "½", "1 1/2", "1½" and a range written "2 to 3".
 - A vague measure (pinch, dash).
 - A line with no food the app can find.
 - Notes in brackets, before the food, with no punctuation, and "for serving".
@@ -129,11 +126,11 @@ These are the shopping-list cases. Each row plans two of the examples for the sa
 
 | Plan together | Shows |
 |---|---|
-| 4 and 8 | The same food in the same unit, added up. |
-| 7 and 9 | Flour in grams and flour in cups: shown as two amounts on one entry, never guessed. |
-| 4 and 9 | One line labelled and one text only for the same food: what merges, and what the list says it left alone. |
+| 4 and 8 | Garlic in cloves in both, and one large onion in both: the same food in the same unit, added up. |
+| 7 and 9 | Flour in grams and flour in cups: what the list shows when two units can't be converted, as the units backlog item decides. |
+| 4 and 9 | "1 large onion", labelled, and "an onion", text only: what merges, and what the list says it left alone. |
 | 9 and 1 | Two text-only lines with the same words, and two with different words for the same thing. |
-| 3 and 12 | A general food beside a brand of it, and two brands of one food: shown side by side, and what the shopper can combine. |
+| 3 and 12 | A general food beside a brand of it, and two brands of one food: what the list shows, as the backlog item on similar foods decides. |
 | 8 and 11 | Canned tomatoes and "pomodori" with no form: what the list shows for a form of a food beside a line with no form, as the backlog item decides. |
 | 4 and 5 | Chicken thighs and a whole chicken: a food and a part of it, shown together. |
 | 5 and 2 | A line with no amount, and a recipe with no ingredients. |
