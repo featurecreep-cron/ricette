@@ -1,6 +1,6 @@
 # Roadmap
 
-What ricette will become. The first release is fixed; the rest is not ordered yet. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
+What ricette will become. The first release is set out below, with two questions about it still open; the rest is not ordered yet. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
 
 This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. The [Later](#later) table is decided as the list of things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on.
 
@@ -18,9 +18,9 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 ## Now: the first release
 
-**For:** any self-hoster, installing from the README. It is not yet meant for daily use. It shows the product working end to end.
+The first release is for any self-hoster, installing from the README. It is not yet meant for daily use. It shows the product working end to end.
 
-**The loop it proves:**
+It proves this loop:
 
 1. Install ricette.
 2. Create an account and a household. The owner adds members.
@@ -29,11 +29,11 @@ A household runs its own installation and keeps its recipes there. Members plan 
 5. Get a shopping list from the plan.
 6. Export the household's data.
 
-**The test for what goes in:** does the loop break without it? "Break" means a stranger could not finish the loop, would lose data, would be unsafe, or would get a wrong result. *Decided 2026-12-19.*
+Something goes in only if the loop breaks without it. "Break" means a stranger could not finish the loop, would lose data, would be unsafe, or would get a wrong result. *Decided 2026-12-19.*
 
-**Left out on purpose:** import of any kind. Recipes are typed. No paid feature is in the first release. *Decided 2026-12-19.*
+Import of any kind is left out on purpose: recipes are typed. No paid feature is in the first release. *Decided 2026-12-19.*
 
-**What each step contains.** *Decided 2026-12-19. The reasons are in the sections below.*
+What each step contains is below. *Decided 2026-12-19. The reasons are in the sections that follow.*
 
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up and becomes its administrator and the owner of the first household.
 2. **Accounts and members.** Sign in with email and password. Three roles: owner, editor, read-only. The owner creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the owner, by email, or by a command on the server.
@@ -67,7 +67,7 @@ A household runs its own installation and keeps its recipes there. Members plan 
 - Foods form one tree. A food may sit under a more general one: "rum" over "aged rum" over a named bottle. *Decided 2026-12-19, as a starting point.*
 - Each food is marked as a general food, a variety or part with a name of its own (chicken thigh, cherry tomato), or a branded product. Branded products stay out of the foods list and out of suggestions unless asked for. When a line names an unknown brand of a known food, the app can place it under that food by itself. *Decided 2026-12-19, as a starting point.*
 - For foods that are nearly the same (chicken, quartered chicken, chicken thigh, boneless skinless chicken thigh), a direction has been taken and not yet designed. *Decided 2026-12-19 as the direction only. The design, which may prove or replace it, is the backlog item "Similar foods and the forms a food is sold in".* The direction:
-  - A food carries the forms it is sold in: chicken whole, quartered, or boneless and skinless; tomatoes fresh, canned whole or canned diced; beans dried or canned. A form is not a food of its own.
+  - A food carries the forms it is sold in, drawn from one shared list of form words: chicken whole, quartered, or boneless and skinless; tomatoes fresh, canned whole or canned diced; beans dried or canned. A form is not a food of its own.
   - A form can carry what differs when the food is bought that way: the shopping section, since forms of one food are sold in different aisles; a usual pack size; and how it converts to the food's other forms.
   - On a line, the app matches the most specific food it knows. A word that names one of that food's forms is labelled as the form. Every other word is kept as a note, in the cook's wording. No combination of words ever creates a food.
   - Foods near each other in the tree, and forms of one food, are mostly interchangeable in cooking. The tree is used for that nearness: in search, on the shopping list, and later for the pantry and for substitutions.
@@ -222,14 +222,14 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 ## Later
 
-*Decided 2026-12-19* as the list the model is designed for. The rows are not ordered, and none is designed yet. Each says what the model must leave room for.
+*Decided 2026-12-19* as the main things the model is designed for; the area sections above name the rest. The rows are not ordered, and none is designed yet. Each says what the model must leave room for.
 
 | Who | What | Why | The model must allow |
 |---|---|---|---|
 | A household with recipes elsewhere | Import from a web page, a file or another app | Typing is slow | A line that arrives as text only; where a recipe came from; foods met for the first time in bulk |
 | Two related households | Share a recipe, or a collection of recipes, with another household | Families cook from the same recipes and plan apart | A recipe shown to a household that doesn't own it; collections |
 | A cook who makes components | Use one recipe inside another, as a food with a recipe behind it or as a step | Stocks, sauces, doughs and syrups are recipes too | A recipe with a yield; a food that can point to a recipe; a step that can point to a recipe. The app never makes these links by itself. See the design backlog. |
-| A cook who wants precise data | More kinds of label: preparation, ranges, containers, alternatives | Scaling and shopping get better as more is known | New label kinds without changing stored lines |
+| A cook who wants precise data | More kinds of label: ranges, containers, alternatives, and preparation if the design of forms needs it | Scaling and shopping get better as more is known | New label kinds without changing stored lines |
 | A household | A pantry, in a basic form | To know what is in the house before shopping | A food held by a household, with or without an amount |
 | A household that speaks another language | Translation, done by a translation system and not stored per food. Paid if it uses AI or an outside service. | To read recipes and screens in its own language | The language a recipe was written in |
 | A self-hoster with an identity provider | Sign-in through OpenID Connect | One sign-in for the whole home server | An account with no password; a link to an outside identity |
@@ -296,12 +296,12 @@ Ideas the owner has raised and not decided.
 
 Each of these blocks the part of the model or the release it names.
 
-1. **How often does the app guess right that an unknown word is a brand, and not a variety?** To be measured against hand-checked lines before the ingredient design is settled.
-2. **What is a licence file tied to, and how is copying made harder?** Put off by the owner on 2026-12-19. The proposal on the table has four layers: the paid code and its updates go only to buyers; the file is tied to the installation's identifier and its web address; it expires yearly, with automatic renewal as an option; the licensee's name shows in the administrator's screen. A lapsed licence switches paid features off after warnings and a grace period, and never touches the household's data.
-3. **Has the open core's licence had a legal check?** It has not.
-4. **Which countries' brands go in the starter set, and who keeps them current?**
-5. **What do the names mean?** Household, installation, owner and administrator need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
-6. **Does the first release build named parts,** or only the plain one-part recipe?
-7. **How does scaling treat the awkward cases?** A recipe with no servings, a line with no amount, an amount that comes out awkward, and one part scaled apart from its recipe.
-8. **Does the first release enforce the limit of five households,** when nothing can yet be bought?
-9. **What is a collection:** a saved search, or a hand-picked set of recipes?
+1. How often does the app guess right that an unknown word is a brand, and not a variety? To be measured against hand-checked lines before the ingredient design is settled.
+2. What is a licence file tied to, and how is copying made harder? Put off by the owner on 2026-12-19. The proposal on the table has four layers: the paid code and its updates go only to buyers; the file is tied to the installation's identifier and its web address; it expires yearly, with automatic renewal as an option; the licensee's name shows in the administrator's screen. A lapsed licence switches paid features off after warnings and a grace period, and never touches the household's data.
+3. Has the open core's licence had a legal check? It has not.
+4. Which countries' brands go in the starter set, and who keeps them current?
+5. What do the names mean? Household, installation, owner and administrator need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
+6. Does the first release build named parts, or only the plain one-part recipe? And when parts have their own times, is the recipe's total added from them?
+7. How does scaling treat the awkward cases? They are a recipe with no servings, a line with no amount, an amount that comes out awkward, and one part scaled apart from its recipe.
+8. Does the first release enforce the limit of five households, when nothing can yet be bought?
+9. What is a collection: a saved search, or a hand-picked set of recipes?
