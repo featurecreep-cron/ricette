@@ -230,19 +230,28 @@ Ideas the owner has raised and not decided.
 
 - **Data from the community**, such as the aisle order of a particular shop.
 - **Credits for contributing**, which pay for a licence.
-- **A limit on the number of households** in a free installation.
 
 ## Free and paid
 
-*Decided 2026-12-19:*
+*Decided 2026-12-19.*
+
+**The rule.** A feature is paid when it is uniquely useful to a business or an organisation. Three kinds of feature are also paid because they cost money to build or run: everything that uses AI, native apps, and connections to third-party apps. Everything else is free.
 
 - The first release has nothing paid in it.
 - Never paid: security, backup, export, accessibility.
-- Free: the built-in reading of ingredient lines, all unit conversion, sign-in through OpenID Connect.
-- Paid: everything that uses AI, native apps, connections to third-party apps.
 - Paid features are closed source. They are kept in separate code from the open core, and the open core is complete without them.
+- A self-hosted installation can buy paid features.
 
-*Not settled:* the owner has given two rules that do not yet agree. One is that paid features are those "uniquely useful for business or orgs". The other is a list of advanced features: pantry beyond the basic form, automatic meal planning, health data, price data, costing and recipe versioning. Until one gives way, those features have no place on this roadmap. Whether a self-hosted installation can buy paid features is also open.
+| Free | Paid |
+|---|---|
+| The built-in reading of ingredient lines | Anything that uses AI |
+| All unit conversion | Native apps |
+| Sign-in through OpenID Connect | Connections to third-party apps |
+| Up to five households on an installation | More than five households |
+| Three roles: owner, editor, read-only | Finer-grained permissions |
+| A pantry | People signing up by themselves |
+| Health and nutrition data | Costing and price data |
+| Automatic meal planning that does not use AI | Recipe versioning and a history of who changed what |
 
 ## Test material
 
@@ -259,11 +268,8 @@ Ideas the owner has raised and not decided.
 Each of these blocks the part of the model or the release it names.
 
 1. **How often does the app guess right that an unknown word is a brand, and not a variety?** To be measured against hand-checked lines before the ingredient design is settled.
-2. **Which rule decides what is paid?** See [Free and paid](#free-and-paid).
-3. **How does a self-hosted installation show it has paid?** It can buy paid features (decided 2026-12-19). Whether the licence is checked on the installation alone or with a central service is not settled.
+2. **How does a self-hosted installation show it has paid?** It can buy paid features (decided 2026-12-19). Whether the licence is checked on the installation alone or with a central service is not settled.
    The licence chosen for the open core (MPL-2.0) has not had a legal check.
-4. **How large is the starter food set?**
-5. **Which languages does the first release ship in?**
-6. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
-7. **Who runs the installation?** Today there is a household owner and nobody above one, yet an installation can hold several households.
-8. **Still to be asked,** area by area: recipe fields, steps, servings and photos; what a plan entry is; how the list follows the plan; what the export holds; accounts and recovery; installing, upgrading and devices; search and tags.
+3. **How large is the starter food set?**
+4. **Which languages does the first release ship in?**
+5. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
