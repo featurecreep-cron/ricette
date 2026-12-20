@@ -268,7 +268,7 @@ Ideas the owner has raised and not decided.
 Each of these blocks the part of the model or the release it names.
 
 1. **How often does the app guess right that an unknown word is a brand, and not a variety?** To be measured against hand-checked lines before the ingredient design is settled.
-2. **How does a self-hosted installation show it has paid?** It can buy paid features (decided 2026-12-19). Whether the licence is checked on the installation alone or with a central service is not settled.
+2. **How does a self-hosted installation show it has paid?** It can buy paid features (decided 2026-12-19). A signed licence file that the installation checks by itself is decided; no installation is required to contact a central service. Put off by the owner on 2026-12-19: what the file is tied to and how copying is made harder. The proposal on the table has four layers: the paid code and its updates go only to buyers; the file is tied to the installation's identifier and its web address; it expires yearly, with automatic renewal as an option; the licensee's name shows in the administrator's screen. A lapsed licence switches paid features off after warnings and a grace period, and never touches the household's data.
    The licence chosen for the open core (MPL-2.0) has not had a legal check.
 3. **How large is the starter food set?**
 4. **Which languages does the first release ship in?**
