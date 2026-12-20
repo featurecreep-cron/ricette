@@ -48,8 +48,8 @@ What each step contains is below. *Decided 2026-12-19, with parts and scaling ad
 
 *Decided 2026-12-20.*
 
-- ricette has one signal, the same on every screen, for "this isn't right": the action just taken needed data, and there is none. Scaling a line whose amount couldn't be read shows it. So does a shopping list that couldn't add two amounts.
-- The signal opens the place where the data can be put right.
+- ricette has one signal, the same on every screen, for "this isn't right": the action just taken needed data, and there is none. Scaling a line whose amount couldn't be read shows it.
+- As the second principle says, the fix is easy from where the signal is shown.
 - A blank left on purpose never shows it. A line that says only "salt" has no amount because the cook gave none, and nothing is wrong.
 - What the signal looks like and what it is called are for the design.
 
@@ -228,7 +228,7 @@ What each step contains is below. *Decided 2026-12-19, with parts and scaling ad
 - The administrator looks after the installation; an owner looks after a household. The administrator does not see inside other households.
 - A free installation holds up to five households. Letting people sign up by themselves, and more households, are paid.
 - *Decided 2026-12-20.* The first release enforces the limit, so that nothing has to be taken away later. The limit is made awkward to get round, accepting that open code can be changed.
-- *Decided 2026-12-20.* No setting lifts the limit. It is held in the database's own rules as well as in the code, and every query that lists or picks households, on a screen or through the API, returns no more than the limit. A household's data is never deleted or changed because of the limit.
+- *Decided 2026-12-20.* No setting lifts the limit. It is held in the database's own rules as well as in the code, and every query that lists or picks households, on a screen or through the API, returns no more than the number the installation is allowed.
 
 ### Finding a recipe
 
@@ -330,3 +330,4 @@ Each of these blocks the part of the model or the release it names.
 3. Has the open core's licence had a legal check? It has not.
 4. What are things called? Household, installation, owner and administrator are working names, and so are the names of the time fields ("ahead") and of the parts of an ingredient line. The owner wants them chosen together, from a range of options and one guiding picture of the product, after a look at what other recipe apps call the same things.
 5. Does a line record that it is optional, not to be bought, or not to be scaled, and how?
+6. What happens to a household made past the limit by changing the code? The suggestion on the table: its data is never deleted or changed, and it is not served.
