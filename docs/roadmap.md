@@ -107,7 +107,9 @@ How large the set is has not been settled. The measurement above bears on it: th
 - A plain recipe is one unnamed part, and its editor is no more than an ingredient box and a method box. Parts must never make the plain recipe harder to write.
 - The shapes a recipe can take, and the example recipes that show them, are in `docs/proposals/003-recipe-shapes-to-demonstrate.md`.
 
-Not settled: tools and equipment.
+- Tools and equipment are left for later. When they come, a tool named in a step is labelled in place, the way a food is, with no separate list to keep.
+
+Not settled: whether the first release stores pictures.
 
 ### Languages
 
