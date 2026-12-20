@@ -109,7 +109,7 @@ How large the set is has not been settled. The measurement above bears on it: th
 
 - Tools and equipment are left for later. When they come, a tool named in a step is labelled in place, the way a food is, with no separate list to keep.
 
-Not settled: whether the first release stores pictures.
+- Pictures are part of the product from the first release, which stores one picture per recipe. The model is designed for the full set: pictures on recipes, parts and steps, and more than one of each. Install includes a place for files, and the export holds the files as well as the data.
 
 ### Languages
 
