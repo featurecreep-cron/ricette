@@ -117,6 +117,7 @@ How large the set is has not been settled. The measurement above bears on it: th
 
 - A plan entry is a recipe with a number of servings, or a line of typed text ("leftovers", "pizza night"). A text entry adds nothing to the shopping list.
 - The model leaves room for a food as an entry, which could go on the shopping list.
+- An entry has a date. It may also have a meal, from a list the household can change, and it may have a time of day. Neither is required. ricette ships with starter meals.
 
 ### Languages
 
