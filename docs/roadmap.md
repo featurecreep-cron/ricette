@@ -87,6 +87,16 @@ How large the set is has not been settled. The measurement above bears on it: th
 - A recipe belongs to the household. The member who typed it is recorded, for "added by" only.
 - There are no private recipes inside a household.
 
+### Recipe fields and the recipe standard
+
+*Decided 2026-12-19.*
+
+- A recipe's fields follow the schema.org Recipe standard, with the same names and meanings where the standard has one. Storage is ricette's own tables, not JSON-LD documents.
+- Any recipe can be written out as JSON-LD. What the standard cannot hold travels as clearly marked additions. An export always includes the plain ingredient list, so other tools can read it.
+- A recipe has a yield, an author and a source.
+
+Not settled: whether cuisine, category and keywords are kept apart or as one kind of tag; diet; tools and equipment; the time fields; whether a recipe is made of parts.
+
 ### Languages
 
 *Decided 2026-12-19.*
