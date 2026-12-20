@@ -50,12 +50,12 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 - The picture behind the names is the household's kitchen. The names as a whole are not approved yet. These are.
 - A **household** has **members**. One of them is the **household admin**. What a member may do is a role, held apart from membership.
+- Every other member's role is **User** or **Viewer**. Both names are placeholders.
 - The person who runs the installation is the **ricette admin**.
 - The running copy has no name of its own on screen: it is "ricette". "Server" is used only for the machine, in the install guide.
 - A named block of a recipe is a **section**. It can be a thing (the crust) or a phase (the marinade, the cooking, the assembly).
 - What a recipe line names is an **ingredient**, and the line is an **ingredient line**. "Food" is not used on screen.
 - An **item** is a thing a household buys or uses: butter, skewers. In a recipe it is an ingredient. What is on a shopping list is an item, and it can also be just words the cook typed. An item has a type: an ingredient is eaten; a supply is used up and not eaten (skewers, baking paper). Equipment and tools can be further types later.
-- Every other member's role is **User** or **Viewer**. Both names are placeholders.
 - An **aisle** is a real aisle of a shop ("1A"). Shops and their aisles are in the Later table. Items have an order and a group within an aisle. The list's built-in groups (produce, dairy) are called categories here, as a working name.
 - A recipe has four times: prep, cook, waiting and total.
 
@@ -89,7 +89,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 - The app tries to read a line when it is typed, and again whenever it learns something new. It never blocks a save.
 - Editing is by picking: select one or more words and choose what they are, or move a label from one kind to another. Colour is never the only sign of a label's kind, and every action works without dragging.
 - A feature that needs data a line lacks says so where the cook is, and the line can be fixed there.
-- *Decided 2026-12-20.* The first release reads and stores anything that changes the shopping list. That includes the amount with its unit, an amount added to it, a range, the size of each one or of the pack ("15 oz can"), the ingredient, and the words that change what is bought (frozen; boneless, skinless chicken breast). Which other parts of a line change shopping is for the design.
+- *Decided 2026-12-20.* The first release reads and stores anything that changes the shopping list. That includes the amount with its unit, an amount added to it, an amount said again another way ("1 cup (227g)"), a range, the size of each one or of the pack ("15 oz can"), the ingredient, and the words that change what is bought (frozen; boneless, skinless chicken breast). Which other parts of a line change shopping is for the design.
 
 *Measured 2026-12-19:* simple built-in rules found an amount in 96% and a unit in 90% of the owner's 15,278 real lines, and were right in every part on about nine sampled lines in ten. The errors were small: one label on the wrong word. The findings are in `docs/proposals/002-ingredient-matching-spike.md`.
 
@@ -321,7 +321,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 | A household with recipes elsewhere | Import from a web page, a file or another app | Typing is slow | A line that arrives as text only; where a recipe came from; ingredients met for the first time in bulk |
 | Two related households | Share a recipe, or a collection of recipes, with another household | Families cook from the same recipes and plan apart | A recipe shown to a household that doesn't own it; collections |
 | A cook who makes components | Use one recipe inside another, as an item with a recipe behind it or as a step | Stocks, sauces, doughs and syrups are recipes too | A recipe with a yield; an item that can point to a recipe; a step that can point to a recipe. The app never makes these links by itself. See the design backlog. |
-| A cook who wants precise data | Everything a line can say that does not change shopping: an amount said again another way, descriptors, use | Scaling, prep lists and later features use it | New data on a line without changing stored lines |
+| A cook who wants precise data | What a line can say that does not change shopping. The design says which parts those are. | Prep lists and later features use it | New data on a line without changing stored lines |
 | A cook missing an ingredient | Substitutes, and "what can I make now" | The shop is closed, or out of buttermilk | Substitute rules on items and on lines; a mark on a parent item; a choice kept on a plan entry |
 | A cook getting ready | *Proposed 2026-12-20, from the tests:* a prep list and a list of what to start ahead, from a plan | "Softened" and "at room temperature" mean starting early | Descriptors kept as data, each with its kind |
 | A household | A pantry, in a basic form. The shopping list is then worked out from what is in the house. | To know what is in the house before shopping | An item held by a household, with or without an amount |
