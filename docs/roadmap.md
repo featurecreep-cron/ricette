@@ -99,7 +99,11 @@ How large the set is has not been settled. The measurement above bears on it: th
 - ricette ships with a starting tree of tags. A few of its roots are known to the app (cuisine, course, diet), which is how an export knows which of the standard's fields a tag belongs in. Other tags export as keywords.
 - A diet tag is set by hand. Working a diet out from ingredients would be a separate, later feature.
 
-Not settled: tools and equipment; the time fields; whether a recipe is made of parts.
+- A recipe may have five times, none required: time that must pass before the cooking session starts (working name "ahead": marinate overnight, soak, make the day before), prep, cook, passive (waiting inside the session that isn't cooking) and total. Ahead is kept outside total.
+- Times are typed the way people write them. Total is what the cook typed; if none, prep, cook and passive are added and shown as approximate.
+- Time values that arrive from an import are kept as they came.
+
+Not settled: tools and equipment; whether a recipe is made of parts.
 
 ### Languages
 
@@ -164,6 +168,6 @@ Each of these blocks the part of the model or the release it names.
    The licence chosen for the open core (MPL-2.0) has not had a legal check.
 4. **How large is the starter food set?**
 5. **Which languages does the first release ship in?**
-6. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written.
+6. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
 7. **Who runs the installation?** Today there is a household owner and nobody above one, yet an installation can hold several households.
 8. **Still to be asked,** area by area: recipe fields, steps, servings and photos; what a plan entry is; how the list follows the plan; what the export holds; accounts and recovery; installing, upgrading and devices; search and tags.
