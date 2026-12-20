@@ -1,6 +1,6 @@
 # Design backlog
 
-Questions that need a decision before the work that depends on them. New items start as Proposed. Only the owner marks an item Ready or changes the order. The first Ready item is designed next. Items written before 2026-12-20 say "food" for what is now an item or an ingredient, and "note" for what is now a descriptor.
+Questions that need a decision before the work that depends on them. New items start as Proposed. Only the owner marks an item Ready or changes the order. The first Ready item is designed next. Items written before 2026-12-20 say "food" for what is now an item or an ingredient, and "note" for what is now called a descriptor, a working name.
 
 ## How units work
 - Status: Proposed
@@ -147,7 +147,7 @@ Questions that need a decision before the work that depends on them. New items s
 - Kind: design
 - Trigger: the owner, 2026-12-20. Nothing yet says where code goes or when a shared part is made.
 - Question: what are ricette's rules for folders, modules, shared components, and choosing between a standard library and code of its own?
-- What the owner has said: "We also need some design guidelines about folder hierarchy, components, reusability, modules, mixins, standard libraries vs what we build ourselves."
+- The owner asked for design guidelines on folder hierarchy, components, reusability, modules, mixins, and standard libraries against what ricette builds itself.
 - The design must answer:
   - the folder layout on the server and in the browser app, and what belongs in each
   - when something becomes a shared component, who may change its contract, and where the list of them is kept

@@ -33,11 +33,11 @@ Something goes in only if the loop breaks without it. "Break" means a stranger c
 
 Import of any kind is left out on purpose: recipes are typed. No paid feature is in the first release. *Decided 2026-12-19.*
 
-What each step contains is below. *Decided 2026-12-19, with sections, scaling and the review of new list lines added 2026-12-20. The reasons are below.*
+What each step contains is below. *Decided 2026-12-19, with sections, scaling, what a line reads and the review of new list lines added 2026-12-20. The reasons are below.*
 
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up. They become the ricette admin, who runs the installation, and the household admin of the first household.
 2. **Accounts and members.** Sign in with email and password. A household has members, one of whom is the household admin, and each other member is a User or a Viewer; both names are placeholders. The household admin creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the household admin, by email, or by a command on the server.
-3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. One picture per recipe. Yield, times, author and source. Named sections. Scaling by a multiplier. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
+3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. It reads what changes the shopping list: amounts, sizes, and words such as frozen or boneless. One picture per recipe. Yield, times, author and source. Named sections. Scaling by a multiplier. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
 4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe or a line of text, with servings or a multiplier, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
 5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Lines typed by hand. Lines the plan has just added can be reviewed, or not. Seen by category or by recipe. A ticked line leaves at once, with an undo and a row of recently bought lines. An open list refreshes itself every few seconds. Copy as text and print.
 6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
@@ -55,8 +55,8 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 - A named block of a recipe is a **section**. It can be a thing (the crust) or a phase (the marinade, the cooking, the assembly).
 - What a recipe line names is an **ingredient**, and the line is an **ingredient line**. "Food" is not used on screen.
 - An **item** is a thing a household buys or uses: butter, skewers. In a recipe it is an ingredient. What is on a shopping list is an item, and it can also be just words the cook typed. An item has a type: an ingredient is eaten; a supply is used up and not eaten (skewers, baking paper). Equipment and tools can be further types later.
-- A member's role is **User** or **Viewer**. Both names are placeholders.
-- An **aisle** is a real aisle of a shop ("1A"), and comes when shops do. Items have an order and a group within an aisle. The list's built-in groups (produce, dairy) are called categories here, as a working name.
+- Every other member's role is **User** or **Viewer**. Both names are placeholders.
+- An **aisle** is a real aisle of a shop ("1A"). Shops and their aisles are in the Later table. Items have an order and a group within an aisle. The list's built-in groups (produce, dairy) are called categories here, as a working name.
 - A recipe has four times: prep, cook, waiting and total.
 
 ### When data is missing
@@ -89,7 +89,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 - The app tries to read a line when it is typed, and again whenever it learns something new. It never blocks a save.
 - Editing is by picking: select one or more words and choose what they are, or move a label from one kind to another. Colour is never the only sign of a label's kind, and every action works without dragging.
 - A feature that needs data a line lacks says so where the cook is, and the line can be fixed there.
-- *Decided 2026-12-20.* The first release reads and stores what changes the shopping list: the amount with its unit, the size of each one or of the pack ("15 oz can"), the ingredient, and the words that change what is bought (frozen; boneless, skinless chicken breast). The rest is what the model leaves room for.
+- *Decided 2026-12-20.* The first release reads and stores anything that changes the shopping list. That includes the amount with its unit, an amount added to it, a range, the size of each one or of the pack ("15 oz can"), the ingredient, and the words that change what is bought (frozen; boneless, skinless chicken breast). Which other parts of a line change shopping is for the design.
 
 *Measured 2026-12-19:* simple built-in rules found an amount in 96% and a unit in 90% of the owner's 15,278 real lines, and were right in every part on about nine sampled lines in ten. The errors were small: one label on the wrong word. The findings are in `docs/proposals/002-ingredient-matching-spike.md`.
 
@@ -321,7 +321,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 | A household with recipes elsewhere | Import from a web page, a file or another app | Typing is slow | A line that arrives as text only; where a recipe came from; ingredients met for the first time in bulk |
 | Two related households | Share a recipe, or a collection of recipes, with another household | Families cook from the same recipes and plan apart | A recipe shown to a household that doesn't own it; collections |
 | A cook who makes components | Use one recipe inside another, as an item with a recipe behind it or as a step | Stocks, sauces, doughs and syrups are recipes too | A recipe with a yield; an item that can point to a recipe; a step that can point to a recipe. The app never makes these links by itself. See the design backlog. |
-| A cook who wants precise data | Everything a line can say beyond what changes shopping: several amounts, descriptors, use, optional | Scaling and shopping get better as more is known | New data on a line without changing stored lines |
+| A cook who wants precise data | Everything a line can say that does not change shopping: an amount said again another way, descriptors, use | Scaling, prep lists and later features use it | New data on a line without changing stored lines |
 | A cook missing an ingredient | Substitutes, and "what can I make now" | The shop is closed, or out of buttermilk | Substitute rules on items and on lines; a mark on a parent item; a choice kept on a plan entry |
 | A cook getting ready | *Proposed 2026-12-20, from the tests:* a prep list and a list of what to start ahead, from a plan | "Softened" and "at room temperature" mean starting early | Descriptors kept as data, each with its kind |
 | A household | A pantry, in a basic form. The shopping list is then worked out from what is in the house. | To know what is in the house before shopping | An item held by a household, with or without an amount |

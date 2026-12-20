@@ -8,7 +8,7 @@ One thing here is not settled. Forms are a direction and not a decision, so the 
 
 The roadmap moved on 2026-12-20 and this catalogue has not been rewritten to match. Until it is, read it with these changes:
 
-- A "part" is now a section. A "food" is an item in the catalogue and an ingredient on a line. A "note" on a line is a descriptor.
+- A "part" is now a section. A "food" is an item in the catalogue and an ingredient on a line. A "note" on a line is now called a descriptor, a working name.
 - There are four times, not five: prep, cook, waiting and total. "Ahead" and "passive" are both waiting.
 - The flags are decided. Optional belongs to the line. "Doesn't scale" is a mark on one amount. Nothing on a line says "not to buy". Where this document says a flag waits on open question 5, it no longer waits.
 - Where it names the roadmap's Parts section, that section is now called Sections.
