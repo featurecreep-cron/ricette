@@ -118,7 +118,8 @@ How large the set is has not been settled. The measurement above bears on it: th
 - A plan entry is a recipe with a number of servings, or a line of typed text ("leftovers", "pizza night"). A text entry adds nothing to the shopping list.
 - The model leaves room for a food as an entry, which could go on the shopping list.
 - An entry has a date. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
-- The shopping list follows the plan: when the plan is changed, the list changes with it.
+- The shopping list follows the plan: when the plan is changed, the list changes with it. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
+- What the cook does to the list by hand survives those changes. Items the cook typed are never touched. A removed item stays removed. A ticked item stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
 Not settled: whether a time of day or a part of the day is recorded, and whether it belongs to the entry or to the meal.
 
