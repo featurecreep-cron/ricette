@@ -146,6 +146,7 @@ Each of these blocks the part of the model or the release it names.
 1. **How often does the app guess right that an unknown word is a brand, and not a variety?** To be measured against hand-checked lines before the ingredient design is settled.
 2. **Which rule decides what is paid?** See [Free and paid](#free-and-paid).
 3. **Can a self-hosted installation buy paid features,** and if so, does it need a licence it checks with a central service?
+   **Does paid mean closed source?** Nothing says which paid features are separate proprietary code and which are open code switched on only where paid for. The licence chosen for the core (MPL-2.0) has also not had a legal check.
 4. **How large is the starter food set?**
 5. **Which languages does the first release ship in?**
 6. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written.
