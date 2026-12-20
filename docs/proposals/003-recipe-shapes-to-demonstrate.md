@@ -57,7 +57,8 @@ Section 4 says what must be shown for each example.
 | Amount | none ("salt") · whole number · decimal · leading-point decimal (".75") · fraction ("1/2") · single-character fraction ("½") · mixed ("1 1/2", "1½") · run together ("11/2") · a word ("a", "two", "half a") · a range ("2-3", "2 to 3") · two amounts ("1 cup (120 g)") · a sum ("1 cup plus 2 tbsp") |
 | Unit | none ("2 eggs") · a measure (g, cup) · a piece word (clove, sprig) · a vague measure (pinch, dash) · a container (can, jar) · a container with a size ("1 (15 oz) can") · a household's own unit · a spelling the app doesn't know ("Flozs") · a word that is also a food ("5 cloves") |
 | Food | a general food · a variety ("Anjou pears") · a branded product ("Old Raj dry gin") · two foods on one line ("salt and pepper") · a food with a describing word in front ("fresh", "large") · no food the app can find |
-| Preparation and notes | none · after a comma · in brackets · before the food ("chopped parsley") · with no punctuation ("2 limes sliced") · "to taste", "for serving" |
+| Form | none · a form the food is sold in ("canned diced tomatoes", "boneless skinless chicken thighs", "dried beans") · a form the app doesn't know for that food · two recipes wanting different forms of one food |
+| Details | none · after a comma · in brackets · before the food ("chopped parsley") · with no punctuation ("2 limes sliced") · "to taste", "for serving" |
 | Alternatives | none · "or" inside the line · "or" in brackets |
 | Flags in the wording | optional ("if desired") · not to buy ("zest of the lemon above") · doesn't scale ("oil for the pan") |
 | Form | ordinary · ALL CAPITALS · stray spacing · noise from a source ("1 w MINT SPRIG") · looks like a heading ("For the sauce:") · another language's word order ("farina 200 g", "sale q.b.") · decimal comma ("1,5 kg") |
