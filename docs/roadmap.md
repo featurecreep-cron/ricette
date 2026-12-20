@@ -111,6 +111,13 @@ How large the set is has not been settled. The measurement above bears on it: th
 
 - Pictures are part of the product from the first release, which stores one picture per recipe. The model is designed for the full set: pictures on recipes, parts and steps, and more than one of each. Install includes a place for files, and the export holds the files as well as the data.
 
+### The meal plan
+
+*Decided 2026-12-19.*
+
+- A plan entry is a recipe with a number of servings, or a line of typed text ("leftovers", "pizza night"). A text entry adds nothing to the shopping list.
+- The model leaves room for a food as an entry, which could go on the shopping list.
+
 ### Languages
 
 *Decided 2026-12-19.*
