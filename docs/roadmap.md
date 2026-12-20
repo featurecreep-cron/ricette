@@ -103,7 +103,11 @@ How large the set is has not been settled. The measurement above bears on it: th
 - Times are typed the way people write them. Total is what the cook typed; if none, prep, cook and passive are added and shown as approximate.
 - Time values that arrive from an import are kept as they came.
 
-Not settled: tools and equipment; whether a recipe is made of parts.
+- A recipe is made of one or more parts. A part has an optional name, its own ingredient lines, its own method as one or more steps, and optionally a picture, times and a note. Every ingredient line still belongs to the recipe, so nothing that lists a recipe's ingredients needs to know about parts.
+- A plain recipe is one unnamed part, and its editor is no more than an ingredient box and a method box. Parts must never make the plain recipe harder to write.
+- The shapes a recipe can take, and the example recipes that show them, are in `docs/proposals/003-recipe-shapes-to-demonstrate.md`.
+
+Not settled: tools and equipment.
 
 ### Languages
 
