@@ -119,6 +119,9 @@ How large the set is has not been settled. The measurement above bears on it: th
 - The model leaves room for a food as an entry, which could go on the shopping list.
 - An entry has a date. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
 - The shopping list follows the plan: when the plan is changed, the list changes with it. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
+- A shopping list covers the days of the plan that the cook picks, any days and not only a run of them. It adds up what each day's entries need and stays linked to them. A day belongs to one list at most.
+- A list can also be made by hand, with no link to the plan.
+- The first release builds one list that follows the plan. Several lists, hand-made lists and grouping by shop come later; the model is designed for them now.
 - What the cook does to the list by hand survives those changes. Items the cook typed are never touched. A removed item stays removed. A ticked item stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
 Not settled: whether a time of day or a part of the day is recorded, and whether it belongs to the entry or to the meal.
