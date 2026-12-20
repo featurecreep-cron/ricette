@@ -33,7 +33,14 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 **Left out on purpose:** import of any kind. Recipes are typed. Drinks are recipes like any other. No paid feature is in the first release. *Decided 2026-12-19.*
 
-What each step of the loop contains is still being settled with the owner.
+**What each step contains.** *Decided 2026-12-19. The reasons are in the sections below.*
+
+1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up and becomes its administrator and the owner of the first household.
+2. **Accounts and members.** Sign in with email and password. Three roles: owner, editor, read-only. The owner creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the owner, by email, or by a command on the server.
+3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. The app labels what it can read in each line, and the cook can correct a line by picking words. One picture per recipe. Yield, times, author and source. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
+4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe with servings or a line of text, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
+5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Typed items. Seen by section or by recipe. A ticked line leaves at once, with an undo and a row of recently bought items. An open list refreshes itself every few seconds. Copy as text and print.
+6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
 
 ## Decisions that shape the model
 
@@ -170,6 +177,15 @@ How large the set is has not been settled. The measurement above bears on it: th
 - After set-up nobody can sign up by themselves. The administrator creates further households and names their owners.
 - The administrator looks after the installation; an owner looks after a household. The administrator does not see inside other households.
 - A free installation holds up to five households. The number is a setting in the model. Letting people sign up by themselves, and more households, are paid.
+
+### Finding a recipe
+
+*Decided 2026-12-19.*
+
+- One search box matches titles, the text of ingredient lines and tags. Because the typed line is the record, a recipe can be found by an ingredient whether or not the app understood the line.
+- Search ignores accents and capitals and forgives misspellings.
+- Tags are built in the first release: tagging a recipe, and narrowing the list by tag.
+- The plan uses the same search when the cook adds a recipe to a day.
 
 ### Languages
 
