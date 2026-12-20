@@ -2,7 +2,7 @@
 
 What ricette will become. The first release is set out below, with some questions about it still open; the rest is not ordered yet. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
 
-This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. The [Later](#later) table is decided as the main things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on.
+This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. A line marked **Proposed** is the writer's suggestion, taken unless the owner objects. The [Later](#later) table is decided as the main things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on.
 
 ## What ricette is for
 
@@ -37,7 +37,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up and becomes its administrator and the owner of the first household.
 2. **Accounts and members.** Sign in with email and password. Three roles: owner, editor, read-only. The owner creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the owner, by email, or by a command on the server.
-3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. One picture per recipe. Yield, times, author and source. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
+3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. One picture per recipe. Yield, times, author and source. Named parts. Scaling by a multiplier. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
 4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe or a line of text, with servings or a multiplier, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
 5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Typed items. Seen by section or by recipe. A ticked line leaves at once, with an undo and a row of recently bought items. An open list refreshes itself every few seconds. Copy as text and print.
 6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
@@ -89,7 +89,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 - ricette ships a starter set of foods with aliases.
 - It is the project's own list, built from the owner's real ingredient lines, the US Department of Agriculture's public-domain food data and items drafted with AI, each checked before it ships.
-- The set holds 5,000 to 10,000 foods, with some national brands. *Decided 2026-12-20:* the brands are those of the United States only. They are kept as a set apart from the general foods, chosen or left out at set-up, so another country's set can be added later without touching the foods. The owner refreshes the set at releases. Each food has the names it goes by, a parent where it has one, and a shopping section. The owner's lines hold about 3,900 distinct foods, more than half seen once, and most of the rare ones are a common food with a brand or variety in front, so the other names and parents matter as much as the count.
+- The set holds 5,000 to 10,000 foods, with some national brands. *Decided 2026-12-20:* the brands are those of the United States only. They are kept as a set apart from the general foods, and a household can switch the set off, so another country's set can be added later without touching the foods. The owner refreshes the set at releases. Each food has the names it goes by, a parent where it has one, and a shopping section. The owner's lines hold about 3,900 distinct foods, more than half seen once, and most of the rare ones are a common food with a brand or variety in front, so the other names and parents matter as much as the count.
 
 ### Households and recipes
 
@@ -117,7 +117,8 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 - Pictures are part of the product from the first release, which stores one picture per recipe. The model is designed for the full set: pictures on recipes, parts and steps, and more than one of each. Install includes a place for files, and the export holds the files as well as the data.
 - The shapes a recipe can take, and the example recipes that show them, are in `docs/proposals/003-recipe-shapes-to-demonstrate.md`.
 - *Decided 2026-12-20.* The first release builds parts as blocks. "Add a part" makes a named block that holds its own ingredient lines and its own steps together. A part can be renamed, moved and removed, and a line or a step can be moved from one part to another. A heading typed or pasted as a line ("For the frosting:") is offered as a new part. A recipe with one part shows none of this.
-- Left for later: a part's own picture, times and note on screen, scaling one part apart from the rest, and using a part in another recipe. Until parts have times, a recipe's total time is what the cook typed or the import brought, and is never added up from parts.
+- Left for later: a part's own picture, times and note on screen, scaling one part apart from the rest, and using a part in another recipe.
+- Proposed, taken unless the owner objects: until parts have times, a recipe's total time is what the cook typed or the import brought, and is never added up from parts.
 
 **Scaling**
 
@@ -125,7 +126,8 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 - A recipe can always be scaled by a multiplier: half, double or any number. Where the recipe's yield has a number in it (4 servings, 24 cookies), the cook can type the number wanted and the app works out the multiplier.
 - Proposed, taken unless the owner objects: the first release scales on the recipe's page as well as through a plan entry's servings.
-- A recipe with no servings is treated as one batch. The screen says "×1" and never "serves 1". A plan entry for such a recipe carries the multiplier in place of servings.
+- A recipe with no number in its yield is treated as one batch. A plan entry for such a recipe carries the multiplier in place of servings.
+- Proposed, taken unless the owner objects: the screen shows one batch as "×1" and never as "serves 1".
 - A line with no amount ("salt and pepper") is shown as typed at every scale, with no mark. It goes on the shopping list once, with no amount.
 - Proposed, taken unless the owner objects: a line whose amount the app could not read ("a couple handfuls spinach") is shown as typed and, when the recipe is scaled, carries a quiet "not scaled" mark that opens the line for fixing.
 - A scaled amount is the true figure, written as a kitchen fraction: half of one egg is ½ egg. Where a smaller unit gives a neat figure the app steps down, so ⅛ cup is shown as 2 tbsp. The app does not round the recipe. The line as typed stays one tap away. Rounding up what has to be bought whole belongs to the shopping list's design.
@@ -151,8 +153,8 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 *Decided 2026-12-19.*
 
-- A plan entry is a recipe or a line of typed text ("leftovers", "pizza night"). Either kind has a number of servings, except a recipe that has none, which carries a multiplier. A text entry adds nothing to the shopping list. An entry can carry a note.
-- An entry has a date. For a recipe, the servings set how much it adds to the shopping list; a recipe with no servings is planned by a multiplier. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
+- A plan entry is a recipe or a line of typed text ("leftovers", "pizza night"). Either kind has a number of servings. *Decided 2026-12-20:* a recipe with no number in its yield carries a multiplier in their place. A text entry adds nothing to the shopping list. An entry can carry a note.
+- An entry has a date. For a recipe, the servings set how much it adds to the shopping list. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
 - A meal on a day can hold several dishes, in an order the cook sets.
 - There is no separate part of the day: the meal is the part of the day. A meal may have a usual time, and an entry may have its own in its place. Both are optional. The first release builds meals without times.
 - In the first release a recipe reaches the plan from a day on the plan or from the recipe's own page, and an entry can be moved or copied to another day.
