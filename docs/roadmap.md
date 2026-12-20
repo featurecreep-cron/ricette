@@ -197,7 +197,7 @@ A household runs its own installation and keeps its recipes there. Members plan 
 - Internationalisation is built in from the start: screen text goes through translation keys, and numbers, dates and unit names follow the locale.
 - Reading typed lines is driven by word lists per language from the start, so adding a language does not mean rewriting the matching.
 
-Which languages the first release ships in has not been settled.
+The first release ships in English only. *Decided 2026-12-19.* No second language is exercised before then, so faults in the language machinery will first show when one is added.
 
 ## Later
 
@@ -274,5 +274,4 @@ Each of these blocks the part of the model or the release it names.
 2. **How does a self-hosted installation show it has paid?** It can buy paid features (decided 2026-12-19). A signed licence file that the installation checks by itself is decided; no installation is required to contact a central service. Put off by the owner on 2026-12-19: what the file is tied to and how copying is made harder. The proposal on the table has four layers: the paid code and its updates go only to buyers; the file is tied to the installation's identifier and its web address; it expires yearly, with automatic renewal as an option; the licensee's name shows in the administrator's screen. A lapsed licence switches paid features off after warnings and a grace period, and never touches the household's data.
    The licence chosen for the open core (MPL-2.0) has not had a legal check.
 3. **Which countries' brands go in the starter set, and who keeps them current?** The set is 5,000 to 10,000 foods with some national brands (decided 2026-12-19).
-4. **Which languages does the first release ship in?**
-5. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
+4. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
