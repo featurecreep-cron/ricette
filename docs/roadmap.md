@@ -169,7 +169,7 @@ How large the set is has not been settled. The measurement above bears on it: th
 - The first person to open a new installation sets it up. They become its administrator and the owner of the first household. The set-up screen works only while the installation has no accounts.
 - After set-up nobody can sign up by themselves. The administrator creates further households and names their owners.
 - The administrator looks after the installation; an owner looks after a household. The administrator does not see inside other households.
-- A free installation holds a limited number of households. Letting people sign up by themselves, and more households, are paid.
+- A free installation holds up to five households. The number is a setting in the model. Letting people sign up by themselves, and more households, are paid.
 
 ### Languages
 
@@ -244,7 +244,7 @@ Each of these blocks the part of the model or the release it names.
 
 1. **How often does the app guess right that an unknown word is a brand, and not a variety?** To be measured against hand-checked lines before the ingredient design is settled.
 2. **Which rule decides what is paid?** See [Free and paid](#free-and-paid).
-3. **Can a self-hosted installation buy paid features,** and if so, does it need a licence it checks with a central service?
+3. **How does a self-hosted installation show it has paid?** It can buy paid features (decided 2026-12-19). Whether the licence is checked on the installation alone or with a central service is not settled.
    The licence chosen for the open core (MPL-2.0) has not had a legal check.
 4. **How large is the starter food set?**
 5. **Which languages does the first release ship in?**
