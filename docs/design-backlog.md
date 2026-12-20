@@ -1,6 +1,6 @@
 # Design backlog
 
-Questions that need a decision before the work that depends on them. New items start as Proposed. Only the owner marks an item Ready or changes the order. The first Ready item is designed next.
+Questions that need a decision before the work that depends on them. New items start as Proposed. Only the owner marks an item Ready or changes the order. The first Ready item is designed next. Items written before 2026-12-20 say "food" for what is now an item or an ingredient, and "note" for what is now a descriptor.
 
 ## How units work
 - Status: Proposed
@@ -116,7 +116,7 @@ Questions that need a decision before the work that depends on them. New items s
 - Kind: design
 - Trigger: the roadmap interview, 2026-12-20, and the tests in `docs/proposals/005-ingredient-lines-items-and-substitutes.md`.
 - Question: what does the model store for an ingredient line, for an item, and for a substitute, so that scaling, the shopping list, the pantry, allergy checks and nutrition can each ask their question of it?
-- What the owner has decided is in the roadmap under "Ingredient lines", "Items", "Substitutes", "The meal plan" and "The shopping list".
+- What the owner has decided, and what is still proposed, is in the roadmap under "Ingredient lines", "Items", "Substitutes", "The meal plan" and "The shopping list".
 - This item takes in "How units work" and "Similar foods and the forms a food is sold in" where they touch the line; those two keep their own questions.
 - The design must answer:
   - the tables, with the 36 lines of proposal 005 stored in them

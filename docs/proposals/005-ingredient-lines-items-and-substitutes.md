@@ -7,7 +7,7 @@ Nothing here is a design. The tables are the ones the tests used, and the design
 ## What the tests ran on
 
 - The owner's 15,278 real ingredient lines, in 2,665 recipes, read by simple rules. Those rules get some lines wrong, so every count taken from them is rough.
-- A catalogue of 10,000 items in a tree: about 5,400 names from those lines, the rest made up.
+- A catalogue of 10,000 items in a tree: about 5,400 names from those lines, the rest made up. The 5,400 are every distinct text the rules took for an ingredient, misreadings included, and were counted by different rules from the roadmap's 3,900.
 - 36 hard lines in 8 small recipes, written for the test and labelled by hand.
 - PostgreSQL 18 on a server about 2 ms away. Every time below includes that round trip.
 - A desktop Chromium without a window, for the editor.
@@ -79,7 +79,7 @@ The first two came from the shopping list and the last three from the substitute
 
 The pantry held milk, lemons, ground flax, water, fresh thyme, salted butter and margarine, and no buttermilk, eggs, dried thyme or unsalted butter. Each recipe was scaled by three. For the two lines that name their own substitute, the table shows the cook picking it.
 
-| Line | Covered by | Becomes |
+| Line | Rule used | Becomes |
 |---|---|---|
 | 2 cups buttermilk | the item's rule | 6 cups milk and 6 tbsp lemon juice |
 | 250 g buttermilk | the item's rule, through buttermilk's density | 3.08 cups milk and 3.08 tbsp lemon juice |
@@ -111,7 +111,7 @@ With only plain "flour" in the pantry, a line asking for all-purpose flour was m
 |---|---|
 | Can I make it, with every kind of substitute | 306 ms |
 | Dairy check | 421 ms |
-| Everything in grams | 842 ms |
+| Everything in grams | 842 ms. 54% of the amounts were worked out, with made-up item facts. |
 
 These were written the plain way and not tuned. They are too slow to work out each time a list of recipes is filtered.
 
@@ -167,9 +167,9 @@ Four of 30 lines were too long for one row on a 380-pixel screen, where the firs
 
 ## What these results say
 
-- One model held all 36 lines and answered nine different questions about them. Three further ways of writing a line had no place in it. The faults found were in what the model lacks, not in its speed.
+- One model held all 36 lines and answered nine different questions about them. Three further ways of writing a line had no place in it. Every fault found was something the model lacks. None was about speed.
 - Anything asked of a plan or a recipe is a few milliseconds. Anything asked of a whole household needs its answer kept per recipe, and a rule for when to refresh it.
-- A row for each piece of data is the only storage tried that keeps one place for each kind of thing, and it was the quickest to merge and to re-label.
+- A row for each piece of data is the only storage tried that keeps one place for each kind of thing, and it was the quickest to merge.
 - Reading a line can happen in the browser, with the catalogue sent once.
 - A third of the hand-labelled amounts could not be turned into grams, and nearly half of the amounts at size, where the item facts were made up. Nutrition and costing depend on how complete the items are more than on the line.
 - Preparation and state words are data: they make a prep list and a start-ahead list.

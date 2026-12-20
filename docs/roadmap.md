@@ -2,7 +2,7 @@
 
 What ricette will become. The first release is set out below, with some questions about it still open; the rest is not ordered yet. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
 
-This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. The [Later](#later) table is decided as the main things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on.
+This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. The [Later](#later) table is decided as the main things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on. A line marked Proposed is not in the owner's words and waits for their answer.
 
 ## What ricette is for
 
@@ -122,10 +122,10 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 - The tree runs one way by itself: a more specific item covers a line that asks for a general one. Unsalted butter is butter.
 - Each parent item says whether the kinds under it stand in for each other. The starter data sets this parent by parent (butter yes, flour no). A parent a household makes itself starts as yes.
 - A general item in the house ("butter") covers a line that asks for a specific kind only where the parent says its kinds stand in.
-- A substitute by the tree reaches up as far as every parent on the way says yes, and stops at the first that says no. A rule runs one step: its ingredients can be met by the tree, never by another rule.
+- A substitute by the tree reaches up as far as every parent on the way says yes, and stops at the first that says no. A rule runs one step: its ingredients can be met by the tree or by the item they come from (a lemon for lemon juice), never by another rule.
 - Nothing worked out from these is stored. What the things in the house can stand for is worked out when it is asked.
 - Evidence is used only to suggest a rule. A substitute seen on recipe lines, or picked by the cook more than once, can be offered for saving to the item. It is never made universal without the cook saying so.
-- The cook's choice of substitute is kept on the plan entry. See [The meal plan](#the-meal-plan).
+- The cook's choice of substitute is kept on the plan entry. See [The meal plan](#the-meal-plan). This is to confirm; see open question 4.
 
 ### Units
 
@@ -185,7 +185,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 - A line with no amount ("salt and pepper") is shown as typed at every scale, with no mark. It goes on the shopping list once, with no amount.
 - *Decided 2026-12-20.* A line whose amount the app could not read ("a couple handfuls spinach") is shown as typed and, when the recipe is scaled, carries the signal described under [When data is missing](#when-data-is-missing).
 - A scaled amount is the true figure, written as a kitchen fraction: half of one egg is ½ egg. Where a smaller unit gives a neat figure the app steps down, so ⅛ cup is shown as 2 tbsp. The app does not round the recipe. The line as typed stays one tap away.
-- *Decided 2026-12-20.* Every amount on a line scales together: "1 cup (227g)" doubled is 2 cups and 454 g. The size of each one does not scale: "2 (15 oz) cans" doubled is 4 cans of 15 oz. Words do not scale.
+- *Decided 2026-12-20.* Every amount on a line scales together: "1 cup (227g)" doubled is 2 cups and 454 g. Words do not scale. *Proposed, from the tests:* the size of each one does not scale, so "2 (15 oz) cans" doubled is 4 cans of 15 oz.
 - *Decided 2026-12-20.* The cook can mark one amount "keep as written", so scaling leaves it alone ("1 bay leaf"). The model holds the mark from the start. The control to set it comes after the first release.
 
 **Times**
@@ -216,7 +216,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 - In the first release a recipe reaches the plan from a day on the plan or from the recipe's own page, and an entry can be moved or copied to another day.
 - The first release has two views of the plan: one week starting yesterday, and a rolling list of days. Both are available on every screen. A wide screen opens on the week and a phone opens on the list.
 - The model leaves room for an item as an entry, which could go on the shopping list.
-- *Decided 2026-12-20, for when substitutes are built.* The plan entry is where the cook's choice of substitute is kept, and nowhere else. The choice can be made on the plan, or on the shopping list, which writes it to the plan entries that needed that line. A recipe opened from the plan shows the substitute in the ingredient's place, with the amount its rule gives, marked as a swap; what the recipe says is one tap away, and the cook can pick a different substitute there quickly. The recipe itself, opened from anywhere else, is as written.
+- *Decided 2026-12-20, for when substitutes are built. That the plan entry is the place is to confirm; see open question 4.* The plan entry is where the cook's choice of substitute is kept, and nowhere else. The choice can be made on the plan, or on the shopping list, which writes it to the plan entries that needed that line. A recipe opened from the plan shows the substitute in the ingredient's place, with the amount its rule gives, marked as a swap; what the recipe says is one tap away, and the cook can pick a different substitute there quickly. The recipe itself, opened from anywhere else, is as written.
 - Later: an entry can be for a period ("this week", "the weekend") in place of a single day, meaning it will be cooked some time in that period. An entry with no day and no period is a wish-list entry. All three are the same kind of entry, so narrowing a period to a day, or sending a meal back to the wish list, is a move. A period entry goes onto the first shopping list that covers any day of its period.
 - Also later: copying a week, repeating entries, suggestions, and adding a recipe straight to a shopping list without planning it.
 
@@ -230,7 +230,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 - A ticked line leaves the list at once. An undo is offered for a few seconds. A collapsed row at the foot of the list shows how many lines were bought recently; opening it shows them, and tapping one puts it back.
 - There is no "done shopping" step: each tick records when it happened, and that is the record of the trip.
 - Two people can use a list at once. A save changes only its own line, so nobody's change is lost. In the first release an open list refreshes itself every few seconds. Later ricette pushes changes to open lists as they happen, and the refresh stays as the fallback where the connection can't be held.
-- The first release's list needs a connection to the server. Later the list works fully with no signal and catches up when the connection returns. The model is built for that from the start: each line records when it last changed and what changed.
+- The first release's list needs a connection to ricette. Later the list works fully with no signal and catches up when the connection returns. The model is built for that from the start: each line records when it last changed and what changed.
 - A list can be copied as text and printed.
 
 **What a list covers**
@@ -249,7 +249,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 *Decided 2026-12-20.*
 
 - Lines for the same item become one line by themselves.
-- A general item and a specific kind of it ("butter" and "unsalted butter") stay two lines, placed next to each other. On a list line the cook can join it to its neighbour, or replace it with a substitute or a brand.
+- A general item and a specific kind of it ("butter" and "unsalted butter") stay two lines, placed next to each other. On a list line the cook can join it to its neighbour, or replace it with a substitute or a brand. This is to confirm; see open question 4.
 - A list never changes what a recipe says. Replacing a line with a substitute writes the choice to the plan entries that needed it.
 - Where a recipe gives a range, the list adds up and shows the upper end. The line's detail shows the range.
 - The list shows the true sum and rounds nothing: "2½ lemons", "½ can (14 oz) coconut milk". Rounding to what is sold comes with purchase sizes and not before.
@@ -262,7 +262,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 
 - The household export is one archive, written down and versioned: each recipe as JSON-LD in the recipe standard with ricette's additions, the rest as JSON, and the pictures as ordinary image files. It holds everything the household has, including bought lines and past plan entries, and members without their passwords.
 - Nothing more is promised: ricette does not build exports shaped for other apps.
-- A copy of the database is the installer's backup. The install guide describes it; the app does not build it.
+- A copy of the database is the ricette admin's backup. The install guide describes it; the app does not build it.
 - A later import and restore read the same archive.
 
 ### Roles and accounts
@@ -312,7 +312,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 
 ## Later
 
-*Decided 2026-12-19* as the main things the model is designed for; the area sections above name the rest. The rows are not ordered, and none is designed yet. Each says what the model must leave room for.
+*Decided 2026-12-19, with rows added 2026-12-20,* as the main things the model is designed for; the area sections above name the rest. The rows are not ordered, and none is designed yet. Each says what the model must leave room for.
 
 | Who | What | Why | The model must allow |
 |---|---|---|---|
@@ -320,8 +320,8 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 | Two related households | Share a recipe, or a collection of recipes, with another household | Families cook from the same recipes and plan apart | A recipe shown to a household that doesn't own it; collections |
 | A cook who makes components | Use one recipe inside another, as an item with a recipe behind it or as a step | Stocks, sauces, doughs and syrups are recipes too | A recipe with a yield; an item that can point to a recipe; a step that can point to a recipe. The app never makes these links by itself. See the design backlog. |
 | A cook who wants precise data | Everything a line can say beyond one amount, a unit and an ingredient: several amounts, sizes, descriptors, use, optional | Scaling and shopping get better as more is known | New data on a line without changing stored lines |
-| A cook missing an ingredient | Substitutes, and "what can I make now" | The shop is closed, or out of buttermilk | Substitute rules on items and on lines; a mark on a parent item; a choice kept on a plan entry |
-| A cook getting ready | A prep list and a list of what to start ahead, from a plan | "Softened" and "at room temperature" mean starting early | Descriptors kept as data, each with its kind |
+| A cook missing an ingredient | Substitutes, and "what can I make now" | The shop is closed, or out of buttermilk | Substitute rules on items and, as proposed, on lines; a mark on a parent item; a choice kept on a plan entry (to confirm) |
+| A cook getting ready | *Proposed 2026-12-20, from the tests:* a prep list and a list of what to start ahead, from a plan | "Softened" and "at room temperature" mean starting early | Descriptors kept as data, each with its kind |
 | A household | A pantry, in a basic form. The shopping list is then worked out from what is in the house. | To know what is in the house before shopping | An item held by a household, with or without an amount |
 | A household that speaks another language | Translation, done by a translation system and not stored per item. Paid if it uses AI or an outside service. | To read recipes and screens in its own language | The language a recipe was written in |
 | A self-hoster with an identity provider | Sign-in through OpenID Connect | One sign-in for the whole home server | An account with no password; a link to an outside identity |
@@ -337,7 +337,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 | A cook | Reminders to start ahead, following the meal's date | Marinating starts the day before | The waiting time on a recipe; a time on a meal |
 | A household | A calendar feed, a share link and a printed plan | To see the plan elsewhere | A secret address per feed |
 | A household | Collections of recipes | To keep a shortlist | A named set of recipes. Decided 2026-12-20: a collection is either hand-picked or a saved search. A shared saved search says that recipes matching later are shared too. |
-| A household with allergies | Warnings for a member's allergies and dislikes | Safety at the table | Items to avoid per member. The answer has four values, not two: in it; in it but can be left out or swapped; only if a substitute is used; free. Touches health data. |
+| A household with allergies | Warnings for a member's allergies and dislikes | Safety at the table | Items to avoid per member. The tests in proposal 005 found the answer needs four values: in it; in it but can be left out or swapped; only if a substitute is used; free. Touches health data. |
 | A household | Health and nutrition data for a recipe | To know what is in a meal | Nutrition values on an item, per amount; totals worked out for a recipe; what one of an item weighs, by size and by pack |
 | A planner | Automatic meal planning that does not use AI | To fill a week quickly | An entry that records it was placed by the app; rules the household sets |
 | A business (paid) | Costing and price data | To price a dish | A price on an item, per amount and per shop, with a date |
