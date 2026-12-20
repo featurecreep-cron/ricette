@@ -4,7 +4,14 @@ A catalogue of every shape a recipe can take under the decisions in `docs/roadma
 
 Written 2026-12-19. It follows the roadmap: when a roadmap decision changes, this changes with it. Anything marked *later* is not in the first release and is here so the design leaves room.
 
-Two things here are not settled. Forms are a direction and not a decision, so the form values and examples change with the backlog item "Similar foods and the forms a food is sold in". The flags on a line (optional, not to buy, doesn't scale) are open question 5 in the roadmap.
+One thing here is not settled. Forms are a direction and not a decision, so the form values and examples change with the backlog item "Similar foods and the forms a food is sold in".
+
+The roadmap moved on 2026-12-20 and this catalogue has not been rewritten to match. Until it is, read it with these changes:
+
+- A "part" is now a section. A "food" is an item in the catalogue and an ingredient on a line. A "note" on a line is a descriptor.
+- There are four times, not five: prep, cook, waiting and total. "Ahead" and "passive" are both waiting.
+- The flags are decided. Optional belongs to the line. "Doesn't scale" is a mark on one amount. Nothing on a line says "not to buy".
+- A line can say more than the rows in section 1 list: several amounts, an amount counted in another item, substitutes with their own amounts, and a use. They are in the roadmap under "Ingredient lines", and 36 worked examples are in `docs/proposals/005-ingredient-lines-items-and-substitutes.md`.
 
 ## 1. What can vary
 
@@ -55,7 +62,7 @@ Multiplying these values out would give millions of combinations, most of them t
 | Form | none · a form the food is sold in ("canned diced tomatoes", "boneless skinless chicken thighs", "dried beans") · a form the app doesn't know for that food · two recipes wanting different forms of one food |
 | Notes | none · after a comma · in brackets · before the food ("chopped parsley") · with no punctuation ("2 limes sliced") · "to taste", "for serving" |
 | Alternatives | none · "or" inside the line · "or" in brackets |
-| Flags in the wording (open question 5 in the roadmap) | optional ("if desired") · not to buy ("zest of the lemon above") · doesn't scale ("oil for the pan") |
+| Flags in the wording | optional ("if desired") · not to buy ("zest of the lemon above") · doesn't scale ("oil for the pan") |
 | How it was typed | ordinary · ALL CAPITALS · stray spacing · noise from a source ("1 w MINT SPRIG") · looks like a heading ("For the sauce:") · another language's word order ("farina 200 g", "sale q.b.") · decimal comma ("1,5 kg") |
 
 ### An ingredient line: what the app knows

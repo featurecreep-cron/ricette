@@ -111,3 +111,21 @@ Questions that need a decision before the work that depends on them. New items s
   - how forms and their words work in other languages
 - Options: at least two worked designs, each shown on the same cases: the chicken example, tomatoes (fresh, canned whole, canned diced, paste), beans (dried, canned), and parsley (fresh, dried).
 
+## The ingredient line, the item and the substitute, as one model
+- Status: Proposed
+- Kind: design
+- Trigger: the roadmap interview, 2026-12-20, and the tests in `docs/proposals/005-ingredient-lines-items-and-substitutes.md`.
+- Question: what does the model store for an ingredient line, for an item, and for a substitute, so that scaling, the shopping list, the pantry, allergy checks and nutrition can each ask their question of it?
+- What the owner has decided is in the roadmap under "Ingredient lines", "Items", "Substitutes", "The meal plan" and "The shopping list".
+- This item takes in "How units work" and "Similar foods and the forms a food is sold in" where they touch the line; those two keep their own questions.
+- The design must answer:
+  - the tables, with the 36 lines of proposal 005 stored in them
+  - parts of one item that can come from the same one (the juice and the zest of a lemon), so the list does not count them twice
+  - what a substitute rule's amounts are measured in, so one rule works for a line in cups and a line in grams
+  - which substitute is offered first when several apply, and how the cook sees the rest
+  - alternatives that span lines, a divided line that gives no shares, and an amount per person
+  - a unit that is an item, and a share ("2 parts gin")
+  - what is stored for each recipe so that questions asked of a whole household ("can make now", "dairy-free") do not take half a second, and what refreshes it
+  - what the first release builds: the text, one amount with its unit, and the ingredient
+- Proof: the nine activities of proposal 005 run against the design's tables and give the right answer on every one of the 36 lines, with the two wrong answers of that test fixed.
+
