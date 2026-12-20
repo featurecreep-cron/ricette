@@ -89,7 +89,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 - ricette ships a starter set of foods with aliases.
 - It is the project's own list, built from the owner's real ingredient lines, the US Department of Agriculture's public-domain food data and items drafted with AI, each checked before it ships.
-- The set holds 5,000 to 10,000 foods, with some national brands. Each food has the names it goes by, a parent where it has one, and a shopping section. The owner's lines hold about 3,900 distinct foods, more than half seen once, and most of the rare ones are a common food with a brand or variety in front, so the other names and parents matter as much as the count.
+- The set holds 5,000 to 10,000 foods, with some national brands. *Decided 2026-12-20:* the brands are those of the United States only. They are kept as a set apart from the general foods, chosen or left out at set-up, so another country's set can be added later without touching the foods. The owner refreshes the set at releases. Each food has the names it goes by, a parent where it has one, and a shopping section. The owner's lines hold about 3,900 distinct foods, more than half seen once, and most of the rare ones are a common food with a brand or variety in front, so the other names and parents matter as much as the count.
 
 ### Households and recipes
 
@@ -116,6 +116,18 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 - A plain recipe is one unnamed part, and its editor is no more than an ingredient box and a method box. Parts must never make the plain recipe harder to write.
 - Pictures are part of the product from the first release, which stores one picture per recipe. The model is designed for the full set: pictures on recipes, parts and steps, and more than one of each. Install includes a place for files, and the export holds the files as well as the data.
 - The shapes a recipe can take, and the example recipes that show them, are in `docs/proposals/003-recipe-shapes-to-demonstrate.md`.
+- *Decided 2026-12-20.* The first release builds parts as blocks. "Add a part" makes a named block that holds its own ingredient lines and its own steps together. A part can be renamed, moved and removed, and a line or a step can be moved from one part to another. A heading typed or pasted as a line ("For the frosting:") is offered as a new part. A recipe with one part shows none of this.
+- Left for later: a part's own picture, times and note on screen, scaling one part apart from the rest, and using a part in another recipe. Until parts have times, a recipe's total time is what the cook typed or the import brought, and is never added up from parts.
+
+**Scaling**
+
+*Decided 2026-12-20.*
+
+- A recipe can always be scaled by a multiplier: half, double or any number. Where the recipe has a number of servings, the cook can type the servings wanted and the app works out the multiplier.
+- A recipe with no servings is treated as one batch. The screen says "×1" and never "serves 1". A plan entry for such a recipe carries the multiplier in place of servings.
+- A line with no amount ("salt and pepper") is shown as typed at every scale, with no mark. It goes on the shopping list once, with no amount.
+- A line whose amount the app could not read ("a couple handfuls spinach") is shown as typed and, when the recipe is scaled, carries a quiet "not scaled" mark that opens the line for fixing.
+- A scaled amount is the true figure, written as a kitchen fraction: half of one egg is ½ egg. Where a smaller unit gives a neat figure the app steps down, so ⅛ cup is shown as 2 tbsp. The app does not round the recipe. The line as typed stays one tap away. Rounding up what has to be bought whole belongs to the shopping list's design.
 
 **Times**
 
@@ -139,7 +151,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 *Decided 2026-12-19.*
 
 - A plan entry is a recipe or a line of typed text ("leftovers", "pizza night"). Either kind has a number of servings. A text entry adds nothing to the shopping list. An entry can carry a note.
-- An entry has a date and a number of servings. For a recipe, the servings set how much it adds to the shopping list. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
+- An entry has a date. For a recipe, the servings set how much it adds to the shopping list; a recipe with no servings is planned by a multiplier. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
 - A meal on a day can hold several dishes, in an order the cook sets.
 - There is no separate part of the day: the meal is the part of the day. A meal may have a usual time, and an entry may have its own in its place. Both are optional. The first release builds meals without times.
 - In the first release a recipe reaches the plan from a day on the plan or from the recipe's own page, and an entry can be moved or copied to another day.
@@ -201,7 +213,8 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 - The first person to open a new installation sets it up. They become its administrator and the owner of the first household. The set-up screen works only while the installation has no accounts.
 - After set-up nobody can sign up by themselves. The administrator creates further households and names their owners.
 - The administrator looks after the installation; an owner looks after a household. The administrator does not see inside other households.
-- A free installation holds up to five households. The number is a setting in the model. Letting people sign up by themselves, and more households, are paid.
+- A free installation holds up to five households. Letting people sign up by themselves, and more households, are paid.
+- *Decided 2026-12-20.* The first release enforces the limit, so that nothing has to be taken away later. No setting lifts it, and it is checked where a household is made and not only on the screen. The screen that refuses a sixth household says that five is the free limit and that more can't be bought yet. Passing the limit by changing the code never locks or harms a household's data.
 
 ### Finding a recipe
 
@@ -218,7 +231,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 - Internationalisation is built in from the start: screen text goes through translation keys, and numbers, dates and unit names follow the locale.
 - Reading typed lines is driven by word lists per language from the start, so adding a language does not mean rewriting the matching.
-- The first release ships in English, covering American and British words and units. A second language, Italian, is carried through the tests only, so the language machinery is proved. It is not offered to users until someone who speaks it has checked it.
+- The first release ships in English, covering American and British words and units. A food has one record and carries its names by usage (zucchini, courgette), so the two are never two foods. A household picks its usage, sees that name, and a line typed with either name finds the same food. How a cup, a pint and a word with two meanings ("biscuit") are read belongs to the design item on units. A second language, Italian, is carried through the tests only, so the language machinery is proved. It is not offered to users until someone who speaks it has checked it.
 
 ## Later
 
@@ -245,7 +258,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 | A planner | Saved weeks, rotations, repeating meals, copying a week; menus and events | Most weeks resemble another week | An entry that belongs to a series or a group |
 | A cook | Reminders to start ahead, following the meal's date | Marinating starts the day before | The "ahead" time on a recipe; a time on a meal |
 | A household | A calendar feed, a share link and a printed plan | To see the plan elsewhere | A secret address per feed |
-| A household | Collections of recipes | To keep a shortlist | A named set of recipes. What a collection is, is an open question. |
+| A household | Collections of recipes | To keep a shortlist | A named set of recipes. Decided 2026-12-20: a collection is either hand-picked or a saved search. A shared saved search says that recipes matching later are shared too. |
 | A household with allergies | Warnings for a member's allergies and dislikes | Safety at the table | Foods to avoid per member. Touches health data. |
 | A household | Health and nutrition data for a recipe | To know what is in a meal | Nutrition values on a food, per amount; totals worked out for a recipe |
 | A planner | Automatic meal planning that does not use AI | To fill a week quickly | An entry that records it was placed by the app; rules the household sets |
@@ -299,10 +312,5 @@ Each of these blocks the part of the model or the release it names.
 1. How often does the app guess right that an unknown word is a brand, and not a variety? To be measured against hand-checked lines before the ingredient design is settled.
 2. What is a licence file tied to, and how is copying made harder? Put off by the owner on 2026-12-19. The proposal on the table has four layers: the paid code and its updates go only to buyers; the file is tied to the installation's identifier and its web address; it expires yearly, with automatic renewal as an option; the licensee's name shows in the administrator's screen. A lapsed licence switches paid features off after warnings and a grace period, and never touches the household's data.
 3. Has the open core's licence had a legal check? It has not.
-4. Which countries' brands go in the starter set, and who keeps them current?
-5. What do the names mean? Household, installation, owner and administrator need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
-6. Does the first release build named parts, or only the plain one-part recipe? And when parts have their own times, is the recipe's total added from them?
-7. How does scaling treat the awkward cases? They are a recipe with no servings, a line with no amount, an amount that comes out awkward, and one part scaled apart from its recipe.
-8. Does the first release enforce the limit of five households, when nothing can yet be bought?
-9. What is a collection: a saved search, or a hand-picked set of recipes?
-10. Does a line record that it is optional, not to be bought, or not to be scaled, and how?
+4. What are things called? Household, installation, owner and administrator are working names, and so are the names of the time fields ("ahead") and of the parts of an ingredient line. The owner wants them chosen together, from a range of options and one guiding picture of the product, after a look at what other recipe apps call the same things.
+5. Does a line record that it is optional, not to be bought, or not to be scaled, and how?

@@ -4,7 +4,7 @@ A catalogue of every shape a recipe can take under the decisions in `docs/roadma
 
 Written 2026-12-19. It follows the roadmap: when a roadmap decision changes, this changes with it. Anything marked *later* is not in the first release and is here so the design leaves room.
 
-Two things here are not settled. Forms are a direction and not a decision, so the form values and examples change with the backlog item "Similar foods and the forms a food is sold in". Named parts are shown by the design; whether the first release builds them is open question 6 in the roadmap.
+Two things here are not settled. Forms are a direction and not a decision, so the form values and examples change with the backlog item "Similar foods and the forms a food is sold in". The flags on a line (optional, not to buy, doesn't scale) are open question 5 in the roadmap.
 
 ## 1. What can vary
 
@@ -55,7 +55,7 @@ Multiplying these values out would give millions of combinations, most of them t
 | Form | none · a form the food is sold in ("canned diced tomatoes", "boneless skinless chicken thighs", "dried beans") · a form the app doesn't know for that food · two recipes wanting different forms of one food |
 | Notes | none · after a comma · in brackets · before the food ("chopped parsley") · with no punctuation ("2 limes sliced") · "to taste", "for serving" |
 | Alternatives | none · "or" inside the line · "or" in brackets |
-| Flags in the wording (open question 10 in the roadmap) | optional ("if desired") · not to buy ("zest of the lemon above") · doesn't scale ("oil for the pan") |
+| Flags in the wording (open question 5 in the roadmap) | optional ("if desired") · not to buy ("zest of the lemon above") · doesn't scale ("oil for the pan") |
 | How it was typed | ordinary · ALL CAPITALS · stray spacing · noise from a source ("1 w MINT SPRIG") · looks like a heading ("For the sauce:") · another language's word order ("farina 200 g", "sale q.b.") · decimal comma ("1,5 kg") |
 
 ### An ingredient line: what the app knows
@@ -136,16 +136,16 @@ These are the shopping-list cases. Each row plans two of the examples for the sa
 | 5 and 2 | A line with no amount, and a recipe with no ingredients. |
 | 4 at 4 servings and 4 again at 6 | One recipe planned twice at different sizes. |
 | *Later, not decided:* 6 with the crust at 1.5× | A part scaled apart from its recipe. |
-| 10 and anything | A recipe with no servings: open question 7 in the roadmap. |
+| 10 and anything | A recipe with no servings: the plan entry carries a multiplier in place of servings. |
 
 ## 4. What each example must show
 
-For every example, the design shows and the build tests these six views. The examples marked *later*, and examples 6 and 13 until open question 6 in the roadmap is answered, are shown by the design only.
+For every example, the design shows and the build tests these six views. The examples marked *later* are shown by the design only. Examples 6 and 13 are built with parts as the roadmap's Parts section describes; a part's own picture, times and note are shown by the design only.
 
 1. **The plain editor**, as first typed or pasted, before the cook has corrected anything.
 2. **The recipe page**, in the cook's own wording, with tentative and confirmed labels told apart without relying on colour.
 3. **Fixing one line**, by picking words and choosing what they are, with the keyboard alone and on a phone.
-4. **Scaled**, as a plan entry at half and at double the recipe's servings needs it, including lines that have no amount, lines that don't scale and amounts that come out awkward (a third of a cup, half an egg). How these cases are treated is an open question in the roadmap.
+4. **Scaled**, as a plan entry at half and at double the recipe's servings needs it, including lines that have no amount, lines that don't scale and amounts that come out awkward (a third of a cup, half an egg). The roadmap's Scaling section says how each is treated; lines flagged as not to be scaled wait on open question 5.
 5. **On the shopping list**, alone and in the pairs of section 3, including what the list says it could not add up.
 6. **Exported**, as the recipe standard's JSON-LD with the plain ingredient list always present, and in the household export.
 
