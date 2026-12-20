@@ -140,6 +140,15 @@ How large the set is has not been settled. The measurement above bears on it: th
 
 - The list can be seen two ways. By section, which is how it opens: a short built-in set (produce, dairy, meat and fish, bakery, tins and dry goods, frozen, drinks, household, other), where each starter food carries its section, a line the app can't place goes under "other", and moving a line is remembered for those words. By recipe: each dish's lines together, each showing that dish's share.
 
+### Export
+
+*Decided 2026-12-19.*
+
+- The household export is one archive: ricette's own JSON, written down and versioned, with the pictures as ordinary image files. It holds everything the household has, history included, and members without their passwords.
+- Recipes in it use the recipe standard's field names, because ricette's fields already do. Nothing more is promised: ricette does not build exports shaped for other apps.
+- A copy of the database is the installer's backup. The install guide describes it; the app does not build it.
+- A later import and restore read the same archive.
+
 ### Languages
 
 *Decided 2026-12-19.*
