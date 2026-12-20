@@ -2,7 +2,7 @@
 
 What ricette will become, and in what order. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
 
-This is a draft. The owner is still being interviewed, area by area. A line marked **Decided** carries the date it was settled. Anything else is listed under [Open questions](#open-questions) and must not be built on.
+This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. Anything else is listed under [Open questions](#open-questions) and must not be built on.
 
 ## What ricette is for
 
@@ -49,8 +49,8 @@ A household runs its own installation and keeps its recipes there. Members plan 
 *Decided 2026-12-19, except where marked.*
 
 - A line is the text the cook typed. Every line is valid as typed, and it is always shown in the cook's own words and word order.
-- Data is a set of labels on parts of that text: amount, unit, food, note. No label is required.
-- More kinds of label come later without changing what is stored: preparation, the upper end of a range, a container and its size, an alternative food. Unlabelled words are just words.
+- Data is a set of labels on parts of that text: amount, unit, food, the form the food is in, and detail, which is any other word the cook wrote about the food. No label is required.
+- More kinds of label come later without changing what is stored: the upper end of a range, a container and its size, an alternative food, and preparation, if the design of forms finds it must be told apart from other details. Unlabelled words are just words.
 - A label the app worked out and nobody has confirmed is **tentative**, and is shown differently from a confirmed one.
 - The app tries to label a line when it is typed, and again whenever it learns something new. It never blocks a save.
 - Editing is by picking: select one or more words and choose what they are, or move a label from one kind to another. Colour is never the only sign of a label's kind, and every action works without dragging.
@@ -86,7 +86,6 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 - ricette ships a high quality starter set of foods with aliases.
 - It is the project's own list, built from the owner's real ingredient lines, the US Department of Agriculture's public-domain food data and items drafted with AI, each checked before it ships.
-
 - The set holds 5,000 to 10,000 foods, with some national brands. Each food has the names it goes by, a parent where it has one, and a shopping section. The owner's lines hold about 3,900 distinct foods, more than half seen once, and most of the rare ones are a common food with a brand or variety in front, so the other names and parents matter as much as the count.
 
 ### Households and recipes
@@ -97,58 +96,92 @@ A household runs its own installation and keeps its recipes there. Members plan 
 - A recipe belongs to the household. The member who typed it is recorded, for "added by" only.
 - There are no private recipes inside a household.
 
-### Recipe fields and the recipe standard
+### Recipes
 
 *Decided 2026-12-19.*
+
+**The recipe standard**
 
 - A recipe's fields follow the schema.org Recipe standard, with the same names and meanings where the standard has one. Storage is ricette's own tables, not JSON-LD documents.
 - Any recipe can be written out as JSON-LD. What the standard cannot hold travels as clearly marked additions. An export always includes the plain ingredient list, so other tools can read it.
 - A recipe has a yield, an author and a source.
 
-- Cuisine, category, keywords and diet are all tags. Tags form a tree, like foods. A tag needs no parent. A tag, or a parent, can carry a colour or an icon.
-- ricette ships with a starting tree of tags. A few of its roots are known to the app (cuisine, course, diet), which is how an export knows which of the standard's fields a tag belongs in. Other tags export as keywords.
-- A diet tag is set by hand. Working a diet out from ingredients would be a separate, later feature.
-
-- A recipe may have five times, none required: time that must pass before the cooking session starts (working name "ahead": marinate overnight, soak, make the day before), prep, cook, passive (waiting inside the session that isn't cooking) and total. Ahead is kept outside total.
-- Times are typed the way people write them. Total is what the cook typed; if none, prep, cook and passive are added and shown as approximate.
-- Time values that arrive from an import are kept as they came.
+**Parts**
 
 - A recipe is made of one or more parts. A part has an optional name, its own ingredient lines, its own method as one or more steps, and optionally a picture, times and a note. Every ingredient line still belongs to the recipe, so nothing that lists a recipe's ingredients needs to know about parts.
 - A plain recipe is one unnamed part, and its editor is no more than an ingredient box and a method box. Parts must never make the plain recipe harder to write.
 - The shapes a recipe can take, and the example recipes that show them, are in `docs/proposals/003-recipe-shapes-to-demonstrate.md`.
 
-- Tools and equipment are left for later. When they come, a tool named in a step is labelled in place, the way a food is, with no separate list to keep.
+**Times**
+
+- A recipe may have five times, none required: time that must pass before the cooking session starts (working name "ahead": marinate overnight, soak, make the day before), prep, cook, passive (waiting inside the session that isn't cooking) and total. Ahead is kept outside total.
+- Times are typed the way people write them. Total is what the cook typed; if none, prep, cook and passive are added and shown as approximate.
+- Time values that arrive from an import are kept as they came.
+
+**Tags**
+
+- Cuisine, category, keywords and diet are all tags. Tags form a tree, like foods. A tag needs no parent. A tag, or a parent, can carry a colour or an icon.
+- ricette ships with a starting tree of tags. A few of its roots are known to the app (cuisine, course, diet), which is how an export knows which of the standard's fields a tag belongs in. Other tags export as keywords.
+- A diet tag is set by hand. Working a diet out from ingredients would be a separate, later feature.
+
+**Pictures**
 
 - Pictures are part of the product from the first release, which stores one picture per recipe. The model is designed for the full set: pictures on recipes, parts and steps, and more than one of each. Install includes a place for files, and the export holds the files as well as the data.
+
+**Tools and equipment**
+
+- Left for later. When they come, a tool named in a step is labelled in place, the way a food is, with no separate list to keep.
+
+**Deleting**
+
+- Removing something offers an undo; it does not ask "are you sure?". This holds across the app.
+- When a recipe is deleted, its plan entries stay as text entries carrying its title, and what they added to the shopping list is removed. The delete says which days it touches, and its undo puts the recipe, the links and the list lines back.
 
 ### The meal plan
 
 *Decided 2026-12-19.*
 
-- A plan entry is a recipe with a number of servings, or a line of typed text ("leftovers", "pizza night"). A text entry adds nothing to the shopping list.
-- The model leaves room for a food as an entry, which could go on the shopping list.
-- In the first release a recipe reaches the plan from a day on the plan or from the recipe's own page, and an entry can be moved or copied to another day.
-- Later: an entry can be for a period ("this week", "the weekend") in place of a single day, meaning it will be cooked some time in that period. An entry with no day and no period is a wish-list entry. All three are the same kind of entry, so narrowing a period to a day, or sending a meal back to the wish list, is a move. Also later: copying a week, repeating entries, suggestions, and adding a recipe straight to a shopping list without planning it.
+- A plan entry is a recipe with a number of servings, or a line of typed text ("leftovers", "pizza night"). A text entry adds nothing to the shopping list. An entry can carry a note.
 - An entry has a date. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
-- The shopping list follows the plan: when the plan is changed, the list changes with it. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
+- A meal on a day can hold several dishes, in an order the cook sets.
+- There is no separate part of the day: the meal is the part of the day. A meal may have a usual time, and an entry may have its own in its place. Both are optional. The first release builds meals without times.
+- In the first release a recipe reaches the plan from a day on the plan or from the recipe's own page, and an entry can be moved or copied to another day.
+- The first release has two views of the plan: one week starting yesterday, and a rolling list of days. Both are available on every screen. A wide screen opens on the week and a phone opens on the list.
+- The model leaves room for a food as an entry, which could go on the shopping list.
+- Later: an entry can be for a period ("this week", "the weekend") in place of a single day, meaning it will be cooked some time in that period. An entry with no day and no period is a wish-list entry. All three are the same kind of entry, so narrowing a period to a day, or sending a meal back to the wish list, is a move. A period entry goes onto the first shopping list that covers any day of its period.
+- Also later: copying a week, repeating entries, suggestions, and adding a recipe straight to a shopping list without planning it.
+
+### The shopping list
+
+*Decided 2026-12-19.*
+
+**What a list covers**
+
 - A shopping list covers the days of the plan that the cook picks, any days and not only a run of them. It adds up what each day's entries need and stays linked to them. A day belongs to one list at most.
 - A list can also be made by hand, with no link to the plan.
 - The first release builds one list that follows the plan. Several lists, hand-made lists and grouping by shop come later; the model is designed for them now.
+
+**Following the plan**
+
+- When the plan is changed, the list changes with it. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
 - What the cook does to the list by hand survives those changes. Items the cook typed are never touched. A removed item stays removed. A ticked item stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
-- A meal on a day can hold several dishes, in an order the cook sets. An entry can carry a note.
-- Removing something offers an undo; it does not ask "are you sure?".
-- When a recipe is deleted, its plan entries stay as text entries carrying its title, and what they added to the shopping list is removed. The delete says which days it touches, and its undo puts the recipe, the links and the list lines back.
-- The first release has two views of the plan: one week starting yesterday, and a rolling list of days. Both are available on every screen. A wide screen opens on the week and a phone opens on the list.
-- There is no separate part of the day: the meal is the part of the day. A meal may have a usual time, and an entry may have its own in its place. Both are optional. The first release builds meals without times.
+**Lines**
+
 - An item typed onto a list is plain text. It never has to be a food.
 - A list line shows which recipes it is needed for.
-- A ticked line leaves the list at once. An undo is offered for a few seconds. A collapsed row at the foot of the list shows how many items were bought recently; opening it shows them, and tapping one puts it back. There is no "done shopping" step: each tick records when it happened, and that is the record of the trip.
-- A list can be copied as text and printed.
+- The list can be seen two ways. By section, which is how it opens: a short built-in set (produce, dairy, meat and fish, bakery, tins and dry goods, frozen, drinks, household, other), where each starter food carries its section, a line the app can't place goes under "other", and moving a line is remembered for those words. By recipe: each dish's lines together, each showing that dish's share.
+
+**Ticking**
+
+- A ticked line leaves the list at once. An undo is offered for a few seconds. A collapsed row at the foot of the list shows how many items were bought recently; opening it shows them, and tapping one puts it back.
+- There is no "done shopping" step: each tick records when it happened, and that is the record of the trip.
+
+**Sharing and connection**
+
 - Two people can use a list at once. A save changes only its own line, so nobody's change is lost. In the first release an open list refreshes itself every few seconds. Later the server pushes changes to open lists as they happen, and the refresh stays as the fallback where the connection can't be held.
 - The first release's list needs a connection to the server. Later the list works fully with no signal and catches up when the connection returns. The model is built for that from the start: each line records when it last changed and what changed.
-
-- The list can be seen two ways. By section, which is how it opens: a short built-in set (produce, dairy, meat and fish, bakery, tins and dry goods, frozen, drinks, household, other), where each starter food carries its section, a line the app can't place goes under "other", and moving a line is remembered for those words. By recipe: each dish's lines together, each showing that dish's share.
+- A list can be copied as text and printed.
 
 ### Export
 
@@ -159,12 +192,12 @@ A household runs its own installation and keeps its recipes there. Members plan 
 - A copy of the database is the installer's backup. The install guide describes it; the app does not build it.
 - A later import and restore read the same archive.
 
-### Roles
+### Roles and accounts
 
 *Decided 2026-12-19.*
 
 - A household starts with three roles: owner (who administers it), editor and read-only.
-- Read-only means the household's shared records can't be changed: recipes, the plan, lists, settings. A read-only member can still keep what is personal to them.
+- Read-only means the household's shared records can't be changed: recipes, the plan, lists, settings. That includes ticking the shopping list. A read-only member can still keep what is personal to them.
 - Later: things personal to a member, such as their own lists of the household's recipes and their ratings. Every role can keep these. The model allows data that belongs to a member and not to the household.
 - Finer-grained permissions are a paid feature.
 - A member joins in one of two ways. The owner creates the account with a first password, which the member must change when they first sign in. Or, on an installation with email set up, the app emails an invitation and the member sets their own password. Email is optional for an installation; ricette works fully without it.
@@ -197,7 +230,7 @@ A household runs its own installation and keeps its recipes there. Members plan 
 - Internationalisation is built in from the start: screen text goes through translation keys, and numbers, dates and unit names follow the locale.
 - Reading typed lines is driven by word lists per language from the start, so adding a language does not mean rewriting the matching.
 
-The first release ships in English only. *Decided 2026-12-19.* No second language is exercised before then, so faults in the language machinery will first show when one is added.
+- The first release ships in English, covering American and British words and units. A second language, Italian, is carried through the tests only, so the language machinery is proved. It is not offered to users until someone who speaks it has checked it.
 
 ## Later
 
