@@ -166,6 +166,10 @@ How large the set is has not been settled. The measurement above bears on it: th
 
 - Docker Compose is the one supported way to install: one published file starts ricette and its database and keeps files in a named place. Other ways are left to the community and marked unsupported.
 - Upgrading is pulling the new image and restarting. Backup instructions are in the same guide.
+- The first person to open a new installation sets it up. They become its administrator and the owner of the first household. The set-up screen works only while the installation has no accounts.
+- After set-up nobody can sign up by themselves. The administrator creates further households and names their owners.
+- The administrator looks after the installation; an owner looks after a household. The administrator does not see inside other households.
+- A free installation holds a limited number of households. Letting people sign up by themselves, and more households, are paid.
 
 ### Languages
 
