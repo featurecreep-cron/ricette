@@ -126,7 +126,15 @@ How large the set is has not been settled. The measurement above bears on it: th
 - The first release builds one list that follows the plan. Several lists, hand-made lists and grouping by shop come later; the model is designed for them now.
 - What the cook does to the list by hand survives those changes. Items the cook typed are never touched. A removed item stays removed. A ticked item stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
-Not settled: whether a time of day or a part of the day is recorded, and whether it belongs to the entry or to the meal.
+- A meal on a day can hold several dishes, in an order the cook sets. An entry can carry a note.
+- Removing something offers an undo; it does not ask "are you sure?".
+- There is no separate part of the day: the meal is the part of the day. A meal may have a usual time, and an entry may have its own in its place. Both are optional. The first release builds meals without times.
+- An item typed onto a list is plain text. It never has to be a food.
+- A list line shows which recipes it is needed for.
+- A list can be copied as text and printed.
+- The first release's list needs a connection to the server. Later the list works fully with no signal and catches up when the connection returns. The model is built for that from the start: each line records when it last changed and what changed.
+
+Not settled, and needed before the first release: what happens to plan entries when their recipe is deleted; which views of the plan are built, and which day a week starts on; what "shopping done" means and what happens to ticked lines; what happens when two people change the list at once; how the list is grouped.
 
 ### Languages
 
@@ -150,6 +158,20 @@ Not ordered yet. Each line says what the model must leave room for.
 | A household | A pantry, in a basic form | To know what is in the house before shopping | A food held by a household, with or without an amount |
 | A household that speaks another language | Translation, done by a translation system and not stored per food | To read recipes and screens in its own language | The language a recipe was written in |
 | A self-hoster with an identity provider | Sign-in through OpenID Connect | One sign-in for the whole home server | An account with no password; a link to an outside identity |
+| A shopper with no signal | The shopping list works fully offline and catches up afterwards | A home server often can't be reached from a shop | When each line last changed and what changed; merging two people's changes |
+| A household with staples | Foods that are never added to a list ("we always have salt") | Salt and water otherwise land on every list | A mark on a food, per household |
+| A shopper | Grouping by aisle and an order per shop; several lists; lists made by hand | A long flat list is hard to shop from | An aisle on a food; a shop with its own order; a list with no link to the plan |
+| A shopper | Amounts as bought ("1 bottle", not "3 tbsp") | Shops sell packs | Pack sizes on a food |
+| A shopper | Recently bought items and suggestions from history; a note, photo or priority on a line; part-bought; hiding an item until a date; sharing a list outside the household | Everyday list habits | Kept history of bought lines; extra fields on a line |
+| A cook who plans loosely | Entries for a period, and a wish list | Not every meal has a night yet | An entry with a day, a period or neither |
+| A cook who batch cooks | One cooking that feeds several meals: leftovers, a batch split over days | People cook once and eat twice | An entry that draws on another entry's cooking. Needs its own design. |
+| A household | A "cooked" mark and the past plan as a record | To see what was eaten | A record of cooking apart from the plan. Planned never counts as cooked. |
+| A household | Who is cooking, who is eating, and meals per member | Not everyone eats every meal | People on an entry |
+| A planner | Saved weeks, rotations, repeating meals, copying a week; menus and events | Most weeks resemble another week | An entry that belongs to a series or a group |
+| A cook | Reminders to start ahead, following the meal's date | Marinating starts the day before | The "ahead" time on a recipe; a time on a meal |
+| A household | A calendar feed, a share link and a printed plan | To see the plan elsewhere | A secret address per feed |
+| A household | Collections of recipes | To keep a shortlist | Not designed. A saved search or a hand-picked set is undecided. |
+| A household with allergies | Warnings for a member's allergies and dislikes | Safety at the table | Foods to avoid per member. Touches health data. |
 
 ## Maybe
 
