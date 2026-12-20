@@ -102,7 +102,7 @@ Questions that need a decision before the work that depends on them. New items s
 - The direction taken, to be proved or replaced: the tree holds kinds and parts with names of their own; a food lists the forms it is sold in, drawn from one shared list of form words; any other word on a line is kept as a note.
 - The design must answer:
   - how a form is told from a note when a line is read, and what happens when the app is wrong
-  - what a form carries: aisle, pack size, conversion to other forms, and what is shown when a conversion is not known
+  - what a form carries: category (written "aisle" before 2026-12-20), pack size, conversion to other forms, and what is shown when a conversion is not known
   - where the line falls between a form and a food with its own name (tomato paste, ground beef, dried herbs), with the rule written down
   - how a household adds a form it buys, and whether that stays with the household
   - what the shopping list shows for two forms of one food, for a line with no form, and how the shopper combines them
@@ -126,7 +126,7 @@ Questions that need a decision before the work that depends on them. New items s
   - alternatives that span lines, a divided line that gives no shares, and an amount per person
   - a unit that is an item, and a share ("2 parts gin")
   - what is stored for each recipe so that questions asked of a whole household ("can make now", "dairy-free") do not take half a second, and what refreshes it
-  - what the first release builds: the text, one amount with its unit, and the ingredient
+  - what the first release builds: what the roadmap lists under Ingredient lines
 - Proof: the nine activities of proposal 005 run against the design's tables and give the right answer on every one of the 36 lines, with the five wrong answers of that test fixed.
 
 ## Tests of the desired state, written ahead
@@ -134,7 +134,7 @@ Questions that need a decision before the work that depends on them. New items s
 - Kind: idea
 - Trigger: the owner, 2026-12-20, after the tests in `docs/proposals/005-ingredient-lines-items-and-substitutes.md`.
 - Question: should ricette keep tests of where the product is meant to end up, most of them marked as expected to fail until their feature is in scope?
-- What the owner has said: "I'd also consider writing tests of the desired state with many of them marked as expected to fail until they are in scope."
+- What the owner has said: "I'd also consider writing tests if the desired state with many of them marked as expected total until they are in scope." ("Expected total" is read as expected to fail.)
 - The design must answer:
   - what the tests are written against before the code exists: the 36 lines of proposal 005 and the answer each activity should give are data, and could be kept as data
   - how a test is marked as not yet in scope, and what takes the mark off
