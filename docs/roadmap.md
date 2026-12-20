@@ -160,6 +160,13 @@ How large the set is has not been settled. The measurement above bears on it: th
 - A member joins in one of two ways. The owner creates the account with a first password, which the member must change when they first sign in. Or, on an installation with email set up, the app emails an invitation and the member sets their own password. Email is optional for an installation; ricette works fully without it.
 - A forgotten password is reset by the owner, who sets a new first password; by email, where email is set up; and, for an owner who is locked out, by a command run on the server.
 
+### Installing
+
+*Decided 2026-12-19.*
+
+- Docker Compose is the one supported way to install: one published file starts ricette and its database and keeps files in a named place. Other ways are left to the community and marked unsupported.
+- Upgrading is pulling the new image and restarting. Backup instructions are in the same guide.
+
 ### Languages
 
 *Decided 2026-12-19.*
