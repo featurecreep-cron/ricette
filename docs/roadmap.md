@@ -126,6 +126,7 @@ Ideas the owner has raised and not decided.
 - Never paid: security, backup, export, accessibility.
 - Free: the built-in reading of ingredient lines, all unit conversion, sign-in through OpenID Connect.
 - Paid: everything that uses AI, native apps, connections to third-party apps.
+- Paid features are closed source. They are kept in separate code from the open core, and the open core is complete without them.
 
 *Not settled:* the owner has given two rules that do not yet agree. One is that paid features are those "uniquely useful for business or orgs". The other is a list of advanced features: pantry beyond the basic form, automatic meal planning, health data, price data, costing and recipe versioning. Until one gives way, those features have no place on this roadmap. Whether a self-hosted installation can buy paid features is also open.
 
@@ -146,7 +147,7 @@ Each of these blocks the part of the model or the release it names.
 1. **How often does the app guess right that an unknown word is a brand, and not a variety?** To be measured against hand-checked lines before the ingredient design is settled.
 2. **Which rule decides what is paid?** See [Free and paid](#free-and-paid).
 3. **Can a self-hosted installation buy paid features,** and if so, does it need a licence it checks with a central service?
-   **Does paid mean closed source?** Nothing says which paid features are separate proprietary code and which are open code switched on only where paid for. The licence chosen for the core (MPL-2.0) has also not had a legal check.
+   The licence chosen for the open core (MPL-2.0) has not had a legal check.
 4. **How large is the starter food set?**
 5. **Which languages does the first release ship in?**
 6. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written.
