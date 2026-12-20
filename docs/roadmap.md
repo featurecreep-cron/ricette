@@ -128,6 +128,8 @@ How large the set is has not been settled. The measurement above bears on it: th
 
 - A meal on a day can hold several dishes, in an order the cook sets. An entry can carry a note.
 - Removing something offers an undo; it does not ask "are you sure?".
+- When a recipe is deleted, its plan entries stay as text entries carrying its title, and what they added to the shopping list is removed. The delete says which days it touches, and its undo puts the recipe, the links and the list lines back.
+- The first day of the week comes from the household's locale, and the household can change it.
 - There is no separate part of the day: the meal is the part of the day. A meal may have a usual time, and an entry may have its own in its place. Both are optional. The first release builds meals without times.
 - An item typed onto a list is plain text. It never has to be a food.
 - A list line shows which recipes it is needed for.
@@ -136,7 +138,7 @@ How large the set is has not been settled. The measurement above bears on it: th
 - Two people can use a list at once. A save changes only its own line, so nobody's change is lost. In the first release an open list refreshes itself every few seconds. Later the server pushes changes to open lists as they happen, and the refresh stays as the fallback where the connection can't be held.
 - The first release's list needs a connection to the server. Later the list works fully with no signal and catches up when the connection returns. The model is built for that from the start: each line records when it last changed and what changed.
 
-Not settled, and needed before the first release: what happens to plan entries when their recipe is deleted; which views of the plan are built, and which day a week starts on; how the list is grouped.
+Not settled, and needed before the first release: which views of the plan are built; how the list is grouped.
 
 ### Languages
 
