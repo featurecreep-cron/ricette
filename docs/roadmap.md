@@ -39,7 +39,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 2. **Accounts and members.** Sign in with email and password. A household has a household admin and members, and a member is an editor or read-only. The household admin creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the household admin, by email, or by a command on the server.
 3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. One picture per recipe. Yield, times, author and source. Named sections. Scaling by a multiplier. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
 4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe or a line of text, with servings or a multiplier, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
-5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Lines typed by hand. Lines the plan has just added can be reviewed, or not. Seen by aisle or by recipe. A ticked line leaves at once, with an undo and a row of recently bought items. An open list refreshes itself every few seconds. Copy as text and print.
+5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Lines typed by hand. Lines the plan has just added can be reviewed, or not. Seen by aisle or by recipe. A ticked line leaves at once, with an undo and a row of recently bought lines. An open list refreshes itself every few seconds. Copy as text and print.
 6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
 
 ## Decisions that shape the model
@@ -68,18 +68,18 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 
 ### Ingredient lines
 
-*Decided 2026-12-19. What a line can say was decided 2026-12-20.*
+*Decided 2026-12-19. What a line can say was worked through with the owner on 2026-12-20 and is written up here for review. A line marked Proposed is not in the owner's words.*
 
 - A line is the text the cook typed. Every line is valid as typed, and it is always shown in the cook's own words and word order.
 - Data is added on top of that text, and none of it is required. Something is stored only where a feature works something out from it. What the cook sees and handles on screen is a separate question and belongs to the line editor's design.
 - A line can say:
   - **Amounts**, one or more. An amount is a number or words ("to taste"). It can have an upper end, a unit, the size of each one ("about 6 oz each", "(15 oz) can") and how it was measured ("packed"). A further amount says the first again another way ("(227g)") or adds to it ("plus 2 tablespoons"). An amount can be counted in another item: "juice of 1 lemon" is an amount of lemon juice, counted in lemons.
   - **Ingredients**, one or more ("salt and pepper"). The ingredient is the most specific item ricette knows, and the words that make it specific belong to it: "unsalted butter" is one ingredient, and so is "120-proof rum".
-  - **Descriptors**: the words left over that say how it is prepared or what state it is in ("chopped", "softened"). Later they feed a prep list and a list of what to start ahead.
+  - **Descriptors**: the words left over that say how it is prepared or what state it is in ("chopped", "softened"). *Proposed:* later they feed a prep list and a list of what to start ahead.
   - **Substitutes**: another ingredient the line names, with its own amount where the line gives one. See [Substitutes](#substitutes).
   - **Use**: what it is for (garnish, for serving, for frying).
   - Whether it is **optional**.
-  - A pointer to another recipe ("recipe follows").
+  - *Proposed:* a pointer to another recipe ("recipe follows").
 - Joining words carry no data of their own: "preferably", "such as", "or", "from", "and". They show how the other words relate.
 - "Divided" means the line is used in more than one place. The line stays as typed and the shopping list sees one amount; a step can show its share.
 - A heading typed among the lines ("For the sauce:") is a section, not a line.
@@ -87,7 +87,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 - The app tries to read a line when it is typed, and again whenever it learns something new. It never blocks a save.
 - Editing is by picking: select one or more words and choose what they are, or move a label from one kind to another. Colour is never the only sign of a label's kind, and every action works without dragging.
 - A feature that needs data a line lacks says so where the cook is, and the line can be fixed there.
-- The first release stores the text, one amount with its unit, and the ingredient. The rest is what the model leaves room for.
+- *Proposed:* the first release stores the text, one amount with its unit, and the ingredient. Whether a note is also something the cook can mark is for the line editor's design. The rest is what the model leaves room for.
 
 *Measured 2026-12-19:* simple built-in rules found an amount in 96% and a unit in 90% of the owner's 15,278 real lines, and were right in every part on about nine sampled lines in ten. The errors were small: one label on the wrong word. The findings are in `docs/proposals/002-ingredient-matching-spike.md`.
 
@@ -116,15 +116,15 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 
 - A substitute is something that can stand in for an ingredient. There are three kinds:
   - **By the tree.** A brand stands in for its item. One kind stands in for another where their parent says so. Nothing is stored for these but the tree.
-  - **Universal.** A rule kept on an item, which holds in every recipe that uses the item or anything under it.
-  - **Recipe-specific.** A rule kept on one ingredient line, from the recipe's own words ("butter or margarine").
-- A universal and a recipe-specific substitute are the same kind of record: for this much of an item, use these items in these amounts, with a note ("leave out other salt"). One of two things can stand in for one ("milk and lemon juice" for buttermilk). *The shape is the one tested in proposal 005; the design may change it.*
+  - **Universal.** A rule kept on an item, which holds in every recipe that uses the item. *Proposed:* it also holds for anything under the item, and the nearest rule comes first.
+  - **Recipe-specific.** A rule that holds in one recipe, from the recipe's own words ("butter or margarine"). *Proposed:* it is kept on the ingredient line that names it, not on the recipe as a whole.
+- A universal and a recipe-specific substitute are the same kind of record: for this much of an item, use these items in these amounts, with a note ("leave out other salt"). Two things together can stand in for one (milk and lemon juice for buttermilk). *The shape is the one tested in proposal 005; the design may change it.*
 - The tree runs one way by itself: a more specific item covers a line that asks for a general one. Unsalted butter is butter.
 - Each parent item says whether the kinds under it stand in for each other. The starter data sets this parent by parent (butter yes, flour no). A parent a household makes itself starts as yes.
 - A general item in the house ("butter") covers a line that asks for a specific kind only where the parent says its kinds stand in.
 - A substitute by the tree reaches up as far as every parent on the way says yes, and stops at the first that says no. A rule runs one step: its ingredients can be met by the tree, never by another rule.
 - Nothing worked out from these is stored. What the things in the house can stand for is worked out when it is asked.
-- Evidence only suggests. A substitute seen on recipe lines, or picked by the cook more than once, can be offered for saving to the item. It is never made universal without the cook saying so.
+- Evidence is used only to suggest a rule. A substitute seen on recipe lines, or picked by the cook more than once, can be offered for saving to the item. It is never made universal without the cook saying so.
 - The cook's choice of substitute is kept on the plan entry. See [The meal plan](#the-meal-plan).
 
 ### Units
@@ -227,9 +227,9 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 - A line typed onto a list is plain text. It never has to be an item.
 - A list line shows which recipes it is needed for.
 - The list can be seen two ways. By aisle, which is how it opens: a short built-in set (produce, dairy, meat and fish, bakery, tins and dry goods, frozen, drinks, household, other), where each starter item carries its aisle, a line the app can't place goes under "other", and moving a line is remembered for those words. By recipe: each dish's lines together, each showing that dish's share.
-- A ticked line leaves the list at once. An undo is offered for a few seconds. A collapsed row at the foot of the list shows how many items were bought recently; opening it shows them, and tapping one puts it back.
+- A ticked line leaves the list at once. An undo is offered for a few seconds. A collapsed row at the foot of the list shows how many lines were bought recently; opening it shows them, and tapping one puts it back.
 - There is no "done shopping" step: each tick records when it happened, and that is the record of the trip.
-- Two people can use a list at once. A save changes only its own line, so nobody's change is lost. In the first release an open list refreshes itself every few seconds. Later the server pushes changes to open lists as they happen, and the refresh stays as the fallback where the connection can't be held.
+- Two people can use a list at once. A save changes only its own line, so nobody's change is lost. In the first release an open list refreshes itself every few seconds. Later ricette pushes changes to open lists as they happen, and the refresh stays as the fallback where the connection can't be held.
 - The first release's list needs a connection to the server. Later the list works fully with no signal and catches up when the connection returns. The model is built for that from the start: each line records when it last changed and what changed.
 - A list can be copied as text and printed.
 
@@ -242,7 +242,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 **Following the plan**
 
 - When the plan is changed, the list changes with it. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
-- What the cook does to the list by hand survives those changes. Items the cook typed are never touched. A removed item stays removed. A ticked item stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
+- What the cook does to the list by hand survives those changes. Lines the cook typed are never touched. A removed line stays removed. A ticked line stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
 **What a list line shows**
 
@@ -253,13 +253,14 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling an
 - A list never changes what a recipe says. Replacing a line with a substitute writes the choice to the plan entries that needed it.
 - Where a recipe gives a range, the list adds up and shows the upper end. The line's detail shows the range.
 - The list shows the true sum and rounds nothing: "2½ lemons", "½ can (14 oz) coconut milk". Rounding to what is sold comes with purchase sizes and not before.
-- In the end the list is worked out from what is in the house, which needs the pantry. Until then, lines the plan has just added are marked as new, and the cook can go through them and drop what is already at home, or not. Nothing waits on that review. No line and no item carries a "don't buy" mark.
+- In the end the list is worked out from what is in the house, which needs the pantry. Until then the cook has the option to review, or not, what the plan has just added. No line and no item carries a "don't buy" mark.
+- *Proposed, for the shopping list's design:* lines the plan has just added are marked as new, the cook can go through them and drop what is already at home, and nothing waits on that review.
 
 ### Export
 
 *Decided 2026-12-19.*
 
-- The household export is one archive, written down and versioned: each recipe as JSON-LD in the recipe standard with ricette's additions, the rest as JSON, and the pictures as ordinary image files. It holds everything the household has, including bought items and past plan entries, and members without their passwords.
+- The household export is one archive, written down and versioned: each recipe as JSON-LD in the recipe standard with ricette's additions, the rest as JSON, and the pictures as ordinary image files. It holds everything the household has, including bought lines and past plan entries, and members without their passwords.
 - Nothing more is promised: ricette does not build exports shaped for other apps.
 - A copy of the database is the installer's backup. The install guide describes it; the app does not build it.
 - A later import and restore read the same archive.
@@ -389,6 +390,6 @@ Each of these blocks the part of the model or the release it names.
 1. How often does the app guess right that an unknown word is a brand, and not a variety? To be measured against hand-checked lines before the ingredient design is settled.
 2. What is a licence file tied to, and how is copying made harder? Put off by the owner on 2026-12-19. The proposal on the table has four layers: the paid code and its updates go only to buyers; the file is tied to the installation's identifier and its web address; it expires yearly, with automatic renewal as an option; the licensee's name shows in the ricette admin's screen. A lapsed licence switches paid features off after warnings and a grace period, and never touches the household's data.
 3. Has the open core's licence had a legal check? It has not.
-4. What are the remaining things called? Decided so far are under [Names](#names). Still to choose, from a range of options and with the kitchen as the picture: the two member roles (working names editor and read-only); the second way of grouping recipes besides tags; the plan's words (meal, "this week", the wish list); the list's words (aisle is a working name; what a line on a list is called, now that "item" names the record); the signal for missing data; "tentative"; amount or quantity. Also to confirm: that a household admin counts among the members.
-5. Three ways of writing a line have no place in the model yet: alternatives that span lines ("either these two or that one"), a divided line that doesn't give its shares, and an amount per person and not per batch. Two answers in the 2026-12-20 test were wrong and need the design to fix them: parts of one item were counted twice (the juice and the zest of the same lemon), and a substitute rule gave one ratio for an amount said in both cups and grams.
+4. What are the remaining things called? Decided so far are under [Names](#names). Still to choose, from a range of options and with the kitchen as the picture: the two member roles (working names editor and read-only); the second way of grouping recipes besides tags; the plan's words (meal, "this week", the wish list); the list's words (aisle is a working name; what a line on a list is called, now that "item" names the record); the signal for missing data; "tentative"; amount or quantity. Also to confirm, because each rests on a reading of a short answer: that a household admin counts among the members; that the cook's choice of substitute is kept on the plan entry, which the owner put as "perhaps"; and that a list line can be joined to its neighbour or replaced with a substitute or a brand.
+5. Three ways of writing a line have no place in the model yet: alternatives that span lines ("either these two or that one"), a divided line that doesn't give its shares, and an amount per person and not per batch. Five answers in the 2026-12-20 tests were wrong and need the design to fix them. They are listed in proposal 005 under "Wrong answers".
 6. Does the line editor hold up on a real phone? Three throwaway editors kept labels on their words at a few milliseconds a keystroke in a desktop browser. None was tried with a phone's keyboard, its autocorrect, or a screen reader.

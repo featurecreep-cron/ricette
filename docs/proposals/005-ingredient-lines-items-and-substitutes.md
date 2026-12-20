@@ -50,7 +50,7 @@ Nothing here is a design. The tables are the ones the tests used, and the design
 | Activity | Result |
 |---|---|
 | Scaling | Right on all 36 lines. Every amount on a line scaled together; the size of each one, and words, stayed. |
-| Shopping list | Followed the tart into its pie crust. Put lemons on the list from juice and zest. Added butter given by weight, by volume and by a restated weight into one figure. Two wrong answers, below. |
+| Shopping list | Followed the tart into its pie crust. Put lemons on the list from juice and zest. Added butter given by weight, by volume and by a restated weight into one figure. Two wrong answers, the first two below. |
 | Everything in grams, for nutrition and costing | 26 of 39 amounts. Each of the rest came with its reason: in words, no amount, a share, no weight known, another recipe. |
 | Allergy check | Right, and it needs four answers: in it; in it but can be left out or swapped; only if a substitute is used; free. |
 | What can I make | Right line by line, saying what covered each: the item itself, a more specific item, the item's source (a lemon for lemon juice), the line's own substitute, an item's substitute, or another kind under the same parent. |
@@ -60,6 +60,8 @@ Nothing here is a design. The tables are the ones the tests used, and the design
 | A divided line by step | Right. |
 
 **Wrong answers**
+
+The first two came from the shopping list and the last three from the substitute runs.
 
 - Five lemons where four would do. Juice of 1, zest of 2 and 2 for garnish were added up. Counting the juice and the zest as parts of the same lemon gave four.
 - "For garnish" showed against all the lemons. A use cannot be added up; a list line has to keep the recipe lines it came from.
@@ -75,7 +77,7 @@ Nothing here is a design. The tables are the ones the tests used, and the design
 
 ## Substitutes, worked through
 
-The pantry held milk, lemons, ground flax, water, fresh thyme, salted butter and margarine, and no buttermilk, eggs, dried thyme or unsalted butter. Each recipe was made three times.
+The pantry held milk, lemons, ground flax, water, fresh thyme, salted butter and margarine, and no buttermilk, eggs, dried thyme or unsalted butter. Each recipe was scaled by three. For the two lines that name their own substitute, the table shows the cook picking it.
 
 | Line | Covered by | Becomes |
 |---|---|---|
@@ -92,7 +94,7 @@ With only plain "flour" in the pantry, a line asking for all-purpose flour was m
 
 ## How long things took
 
-**Asked of one recipe or one plan** (5 households, 76,045 lines, the hard features added at about the rates seen on recipe sites)
+**Asked of one recipe or one plan** (5 households, each with the 2,662 recipes and 15,209 lines in which the rules found an ingredient, so 76,045 lines; the hard features added at about the rates seen on recipe sites)
 
 | What | Time |
 |---|---|
@@ -167,9 +169,9 @@ Four of 30 lines were too long for one row on a 380-pixel screen, where the firs
 
 - One model held all 36 lines and answered nine different questions about them. Three further ways of writing a line had no place in it. The faults found were in what the model lacks, not in its speed.
 - Anything asked of a plan or a recipe is a few milliseconds. Anything asked of a whole household needs its answer kept per recipe, and a rule for when to refresh it.
-- A row for each piece of data is the only storage tried that keeps one place for each kind of thing, and it was the quickest to merge and re-read.
+- A row for each piece of data is the only storage tried that keeps one place for each kind of thing, and it was the quickest to merge and to re-label.
 - Reading a line can happen in the browser, with the catalogue sent once.
-- Half the amounts could not be turned into grams with the made-up item facts used here. Nutrition and costing depend on how complete the items are more than on the line.
+- A third of the hand-labelled amounts could not be turned into grams, and nearly half of the amounts at size, where the item facts were made up. Nutrition and costing depend on how complete the items are more than on the line.
 - Preparation and state words are data: they make a prep list and a start-ahead list.
 
 ## Not tested

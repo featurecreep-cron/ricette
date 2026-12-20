@@ -68,7 +68,7 @@ Questions that need a decision before the work that depends on them. New items s
 - Status: Proposed
 - Kind: design
 - Trigger: the owner decided that a person can delete their account and that their recipes stay with the household. The password-reset log blocks deleting the people it names.
-- Question: what happens to an owner's household, to authorship shown on recipes, and to the log?
+- Question: what happens to a household admin's household, to authorship shown on recipes, and to the log?
 
 ## Recipes used inside other recipes
 - Status: Proposed
@@ -102,7 +102,7 @@ Questions that need a decision before the work that depends on them. New items s
 - The direction taken, to be proved or replaced: the tree holds kinds and parts with names of their own; a food lists the forms it is sold in, drawn from one shared list of form words; any other word on a line is kept as a note.
 - The design must answer:
   - how a form is told from a note when a line is read, and what happens when the app is wrong
-  - what a form carries: shopping section, pack size, conversion to other forms, and what is shown when a conversion is not known
+  - what a form carries: aisle, pack size, conversion to other forms, and what is shown when a conversion is not known
   - where the line falls between a form and a food with its own name (tomato paste, ground beef, dried herbs), with the rule written down
   - how a household adds a form it buys, and whether that stays with the household
   - what the shopping list shows for two forms of one food, for a line with no form, and how the shopper combines them
@@ -127,5 +127,5 @@ Questions that need a decision before the work that depends on them. New items s
   - a unit that is an item, and a share ("2 parts gin")
   - what is stored for each recipe so that questions asked of a whole household ("can make now", "dairy-free") do not take half a second, and what refreshes it
   - what the first release builds: the text, one amount with its unit, and the ingredient
-- Proof: the nine activities of proposal 005 run against the design's tables and give the right answer on every one of the 36 lines, with the two wrong answers of that test fixed.
+- Proof: the nine activities of proposal 005 run against the design's tables and give the right answer on every one of the 36 lines, with the five wrong answers of that test fixed.
 

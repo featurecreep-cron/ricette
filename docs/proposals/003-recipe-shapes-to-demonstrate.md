@@ -10,7 +10,8 @@ The roadmap moved on 2026-12-20 and this catalogue has not been rewritten to mat
 
 - A "part" is now a section. A "food" is an item in the catalogue and an ingredient on a line. A "note" on a line is a descriptor.
 - There are four times, not five: prep, cook, waiting and total. "Ahead" and "passive" are both waiting.
-- The flags are decided. Optional belongs to the line. "Doesn't scale" is a mark on one amount. Nothing on a line says "not to buy".
+- The flags are decided. Optional belongs to the line. "Doesn't scale" is a mark on one amount. Nothing on a line says "not to buy". Where this document says a flag waits on open question 5, it no longer waits.
+- Where it names the roadmap's Parts section, that section is now called Sections.
 - A line can say more than the rows in section 1 list: several amounts, an amount counted in another item, substitutes with their own amounts, and a use. They are in the roadmap under "Ingredient lines", and 36 worked examples are in `docs/proposals/005-ingredient-lines-items-and-substitutes.md`.
 
 ## 1. What can vary
