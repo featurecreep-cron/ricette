@@ -154,6 +154,8 @@ How large the set is has not been settled. The measurement above bears on it: th
 *Decided 2026-12-19.*
 
 - A household starts with three roles: owner (who administers it), editor and read-only.
+- Read-only means the household's shared records can't be changed: recipes, the plan, lists, settings. A read-only member can still keep what is personal to them.
+- Later: things personal to a member, such as their own lists of the household's recipes and their ratings. Every role can keep these. The model allows data that belongs to a member and not to the household.
 - Finer-grained permissions are a paid feature.
 
 ### Languages
