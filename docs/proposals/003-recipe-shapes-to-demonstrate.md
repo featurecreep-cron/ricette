@@ -145,7 +145,7 @@ For every example, the design shows and the build tests these six views. The exa
 1. **The plain editor**, as first typed or pasted, before the cook has corrected anything.
 2. **The recipe page**, in the cook's own wording, with tentative and confirmed labels told apart without relying on colour.
 3. **Fixing one line**, by picking words and choosing what they are, with the keyboard alone and on a phone.
-4. **Scaled**, at half and at double the recipe's servings, as a plan entry needs it. Also on the recipe's page, if that proposal in the roadmap stands. Shown with lines that have no amount, lines that don't scale, and amounts that come out awkward (a third of a cup, half an egg). The roadmap's Scaling section says how each is treated; lines flagged as not to be scaled wait on open question 5.
+4. **Scaled**, at half and at double the recipe's servings, as a plan entry needs it. Also on the recipe's page. Shown with lines that have no amount, lines that don't scale, and amounts that come out awkward (a third of a cup, half an egg). The roadmap's Scaling section says how each is treated; lines flagged as not to be scaled wait on open question 5.
 5. **On the shopping list**, alone and in the pairs of section 3, including what the list says it could not add up.
 6. **Exported**, as the recipe standard's JSON-LD with the plain ingredient list always present, and in the household export.
 

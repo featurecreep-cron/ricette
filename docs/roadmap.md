@@ -2,7 +2,7 @@
 
 What ricette will become. The first release is set out below, with some questions about it still open; the rest is not ordered yet. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
 
-This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. A line marked **Proposed** is the writer's suggestion, taken unless the owner objects. The [Later](#later) table is decided as the main things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on.
+This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. The [Later](#later) table is decided as the main things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on.
 
 ## What ricette is for
 
@@ -43,6 +43,15 @@ What each step contains is below. *Decided 2026-12-19, with parts and scaling ad
 6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
 
 ## Decisions that shape the model
+
+### When data is missing
+
+*Decided 2026-12-20.*
+
+- ricette has one signal, the same on every screen, for "this isn't right": the action just taken needed data, and there is none. Scaling a line whose amount couldn't be read shows it. So does a shopping list that couldn't add two amounts.
+- The signal opens the place where the data can be put right.
+- A blank left on purpose never shows it. A line that says only "salt" has no amount because the cook gave none, and nothing is wrong.
+- What the signal looks like and what it is called are for the design.
 
 ### Ingredient lines
 
@@ -119,18 +128,18 @@ What each step contains is below. *Decided 2026-12-19, with parts and scaling ad
 - The shapes a recipe can take, and the example recipes that show them, are in `docs/proposals/003-recipe-shapes-to-demonstrate.md`.
 - *Decided 2026-12-20.* The first release builds parts as blocks. "Add a part" makes a named block that holds its own ingredient lines and its own steps together. A part can be renamed, moved and removed, and a line or a step can be moved from one part to another. A heading typed or pasted as a line ("For the frosting:") is offered as a new part. A recipe with one part shows none of this.
 - Left for later: a part's own picture, times and note on screen, scaling one part apart from the rest, and using a part in another recipe.
-- Proposed, taken unless the owner objects: until parts have times, a recipe's total time is what the cook typed or the import brought, and is never added up from parts.
+- *Decided 2026-12-20.* For now a recipe's total time is what the cook typed or the import brought, and is not added up from parts. That is open again when parts have times.
 
 **Scaling**
 
 *Decided 2026-12-20.*
 
 - A recipe can always be scaled by a multiplier: half, double or any number. Where the recipe's yield has a number in it (4 servings, 24 cookies), the cook can type the number wanted and the app works out the multiplier.
-- Proposed, taken unless the owner objects: the first release scales on the recipe's page as well as through a plan entry's servings.
+- *Decided 2026-12-20.* The first release scales on the recipe's page as well as through a plan entry's servings.
 - A recipe with no number in its yield is treated as one batch. A plan entry for such a recipe carries the multiplier in place of servings.
-- Proposed, taken unless the owner objects: the screen shows one batch as "×1" and never as "serves 1".
+- *Decided 2026-12-20.* One batch is never shown as "serves 1". The multiplier is not shown until the cook changes it.
 - A line with no amount ("salt and pepper") is shown as typed at every scale, with no mark. It goes on the shopping list once, with no amount.
-- Proposed, taken unless the owner objects: a line whose amount the app could not read ("a couple handfuls spinach") is shown as typed and, when the recipe is scaled, carries a quiet "not scaled" mark that opens the line for fixing.
+- *Decided 2026-12-20.* A line whose amount the app could not read ("a couple handfuls spinach") is shown as typed and, when the recipe is scaled, carries the signal described under [When data is missing](#when-data-is-missing).
 - A scaled amount is the true figure, written as a kitchen fraction: half of one egg is ½ egg. Where a smaller unit gives a neat figure the app steps down, so ⅛ cup is shown as 2 tbsp. The app does not round the recipe. The line as typed stays one tap away. Rounding up what has to be bought whole belongs to the shopping list's design.
 
 **Times**
@@ -219,7 +228,7 @@ What each step contains is below. *Decided 2026-12-19, with parts and scaling ad
 - The administrator looks after the installation; an owner looks after a household. The administrator does not see inside other households.
 - A free installation holds up to five households. Letting people sign up by themselves, and more households, are paid.
 - *Decided 2026-12-20.* The first release enforces the limit, so that nothing has to be taken away later. The limit is made awkward to get round, accepting that open code can be changed.
-- Proposed, taken unless the owner objects: no setting lifts the limit, and it is checked where a household is made and not only on the screen. Passing it by changing the code never locks or harms a household's data.
+- *Decided 2026-12-20.* No setting lifts the limit. It is held in the database's own rules as well as in the code, and every query that lists or picks households, on a screen or through the API, returns no more than the limit. A household's data is never deleted or changed because of the limit.
 
 ### Finding a recipe
 
@@ -237,7 +246,7 @@ What each step contains is below. *Decided 2026-12-19, with parts and scaling ad
 - Internationalisation is built in from the start: screen text goes through translation keys, and numbers, dates and unit names follow the locale.
 - Reading typed lines is driven by word lists per language from the start, so adding a language does not mean rewriting the matching.
 - The first release ships in English, covering American and British words and units. *Decided 2026-12-20:* names that differ between the two must not become two foods.
-- Proposed, taken unless the owner objects: a food has one record and carries its names by usage (zucchini, courgette); a household picks its usage, sees that name, and a line typed with either name finds the same food. How a cup, a pint and a word with two meanings ("biscuit") are read belongs to the design item on units.
+- *Decided 2026-12-20.* A food has one record and carries its names by usage (zucchini, courgette). A household picks its usage, sees that name, and a line typed with either name finds the same food. How a cup, a pint and a word with two meanings ("biscuit") are read belongs to the design item on units.
 - A second language, Italian, is carried through the tests only, so the language machinery is proved. It is not offered to users until someone who speaks it has checked it.
 
 ## Later
@@ -265,7 +274,7 @@ What each step contains is below. *Decided 2026-12-19, with parts and scaling ad
 | A planner | Saved weeks, rotations, repeating meals, copying a week; menus and events | Most weeks resemble another week | An entry that belongs to a series or a group |
 | A cook | Reminders to start ahead, following the meal's date | Marinating starts the day before | The "ahead" time on a recipe; a time on a meal |
 | A household | A calendar feed, a share link and a printed plan | To see the plan elsewhere | A secret address per feed |
-| A household | Collections of recipes | To keep a shortlist | A named set of recipes. Decided 2026-12-20: a collection is either hand-picked or a saved search. Proposed, taken unless the owner objects: a shared saved search says that recipes matching later are shared too. |
+| A household | Collections of recipes | To keep a shortlist | A named set of recipes. Decided 2026-12-20: a collection is either hand-picked or a saved search. A shared saved search says that recipes matching later are shared too. |
 | A household with allergies | Warnings for a member's allergies and dislikes | Safety at the table | Foods to avoid per member. Touches health data. |
 | A household | Health and nutrition data for a recipe | To know what is in a meal | Nutrition values on a food, per amount; totals worked out for a recipe |
 | A planner | Automatic meal planning that does not use AI | To fill a week quickly | An entry that records it was placed by the app; rules the household sets |
