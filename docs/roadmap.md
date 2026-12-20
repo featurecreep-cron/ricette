@@ -95,7 +95,11 @@ How large the set is has not been settled. The measurement above bears on it: th
 - Any recipe can be written out as JSON-LD. What the standard cannot hold travels as clearly marked additions. An export always includes the plain ingredient list, so other tools can read it.
 - A recipe has a yield, an author and a source.
 
-Not settled: whether cuisine, category and keywords are kept apart or as one kind of tag; diet; tools and equipment; the time fields; whether a recipe is made of parts.
+- Cuisine, category, keywords and diet are all tags. Tags form a tree, like foods. A tag needs no parent. A tag, or a parent, can carry a colour or an icon.
+- ricette ships with a starting tree of tags. A few of its roots are known to the app (cuisine, course, diet), which is how an export knows which of the standard's fields a tag belongs in. Other tags export as keywords.
+- A diet tag is set by hand. Working a diet out from ingredients would be a separate, later feature.
+
+Not settled: tools and equipment; the time fields; whether a recipe is made of parts.
 
 ### Languages
 
