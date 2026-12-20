@@ -1,6 +1,6 @@
 # Recipe shapes to demonstrate
 
-A catalogue of every shape a recipe can take under the decisions in `docs/roadmap.md`, and a set of example recipes that between them show most of them. The shapes with no example yet are listed at the end of section 2. Design sessions draw their mock-ups from it. Build sessions draw their tests from it.
+A catalogue of every shape a recipe can take under the decisions in `docs/roadmap.md`, and a set of example recipes that between them show most of them. Some shapes have no example yet; those found so far are listed at the end of section 2, and the list is not complete. Design sessions draw their mock-ups from it. Build sessions draw their tests from it.
 
 Written 2026-12-19. It follows the roadmap: when a roadmap decision changes, this changes with it. Anything marked *later* is not in the first release and is here so the design leaves room.
 
@@ -8,9 +8,7 @@ Two things here are not settled. Forms are a direction and not a decision, so th
 
 ## How to read it
 
-Section 1 lists the things that can vary, level by level. Multiplying them all out would give millions of combinations, most of them the same case over again, so nothing here tries to. Section 2 gives named example recipes chosen to show the values in section 1. Section 3 plans together the pairs that are known to interact. 
-
-Section 4 says what must be shown for each example.
+Multiplying the values in section 1 out would give millions of combinations, most of them the same case over again, so nothing here tries to.
 
 ## 1. What can vary
 
@@ -92,11 +90,11 @@ Each is small enough to mock up in full.
 | 1 | **Buttered toast** | The least a recipe can be. One unnamed part, two lines with no amounts, a one-sentence method, nothing else. The plain editor must be no more than this. |
 | 2 | **Title only: "Nonna's ragù"** | Saved with a title and nothing else. Can it be planned, and what does the list do with it? |
 | 3 | **Negroni** | A drink. Three equal fluid-ounce lines, two branded products and a general food, a garnish with no amount, yield "1 drink", no times. Brands under their general foods. |
-| 4 | **Weeknight stir-fry** | Everything understood. Every line is fully labelled and confirmed, including "500 g boneless skinless chicken thighs" (a form the app knows), "20 g fresh ginger" and "1 large onion" (a describing word in front). Prep and cook times, servings 4, tags with no parent. Nothing is left for the cook to confirm. |
+| 4 | **Weeknight stir-fry** | Everything understood, with a picture. Every line is fully labelled and confirmed, including "500 g boneless skinless chicken thighs" (a form the app knows), "20 g fresh ginger" and "1 large onion" (a describing word in front). Prep and cook times, servings 4, tags with no parent. Nothing is left for the cook to confirm. |
 | 5 | **Marinated roast chicken** | A whole chicken. All five times, with "overnight" typed as a word and ahead kept outside total. Serves 4 to 6. "Salt and pepper, to taste", an optional line, a line that doesn't scale, and a line not to buy ("zest of the lemon above"). |
 | 6 | **Apple pie** | Two named parts, crust and filling, each with its own lines, steps, times and note (*later:* a picture each). A variety ("Granny Smith apples"). The recipe's total time is typed. |
 | 7 | **Sourdough loaf** | Named yield with servings ("1 loaf, 12 slices"), all weights in grams, a range ("350-375 g water"), a long passive time, a household's own unit ("1 scoop starter"). |
-| 8 | **Chili** | Containers with sizes ("2 (15 oz) cans"), "5 cloves" of garlic beside "5 cloves", an alternative inside the line ("beef or turkey") and one in brackets ("1 tbsp chili powder (or 2 tsp paprika)"), canned diced tomatoes of a named brand (a form and a brand together), two amounts ("1 cup (240 ml) stock"). |
+| 8 | **Chili** | Containers with sizes ("2 (15 oz) cans"), "5 cloves garlic" beside "5 cloves" (the spice), an alternative inside the line ("beef or turkey") and one in brackets ("1 tbsp chili powder (or 2 tsp paprika)"), canned diced tomatoes of a named brand (a form and a brand together), two amounts ("1 cup (240 ml) stock"). |
 | 9 | **A recipe card typed from memory** | "a couple handfuls spinach", "butter, about half a stick", "1 cup plus 2 tbsp flour", "smoked butter" (a form the app doesn't know for that food), the method as one long paragraph, a line that looks like a heading. The source is free text ("Aunt May's card"). Most labels tentative, several lines text only. |
 | 10 | **A spice mix** | Ingredients and no method. Yield "about 1/2 cup". The other half-empty case is a recipe with a method and no ingredients, shown as a variant. |
 | 11 | **Pasta al pomodoro, in Italian** | "200 g di spaghetti", "sale q.b.", "1,5 kg pomodori". Another word order, a decimal comma, units and foods in another language. |
@@ -110,6 +108,10 @@ Each is small enough to mock up in full.
 Not yet shown by an example:
 
 - Times: total only.
+- A time in a step's text ("bake for 40 minutes").
+- Amounts: a plain decimal, "1/2" on an ingredient line, and a range written "2 to 3".
+- Two recipes wanting different forms of one food.
+- The later values: more than one picture, a step that refers to an ingredient line, and a recipe the cook picked for a line.
 - Source: a web address, which appears only in the later example 17.
 - A step whose text runs to several paragraphs.
 - Amounts: "½" and "1 1/2".
@@ -132,7 +134,7 @@ These are the shopping-list cases. Each row plans two of the examples for the sa
 | 4 and 9 | One line labelled and one text only for the same food: what merges, and what the list says it left alone. |
 | 9 and 1 | Two text-only lines with the same words, and two with different words for the same thing. |
 | 3 and 12 | A general food beside a brand of it, and two brands of one food: shown side by side, and what the shopper can combine. |
-| 8 and 11 | Canned tomatoes and "pomodori" with no form: what the list shows for two forms of one food and for a line with no form, as the backlog item decides. |
+| 8 and 11 | Canned tomatoes and "pomodori" with no form: what the list shows for a form of a food beside a line with no form, as the backlog item decides. |
 | 4 and 5 | Chicken thighs and a whole chicken: a food and a part of it, shown together. |
 | 5 and 2 | A line with no amount, and a recipe with no ingredients. |
 | 4 at 4 servings and 4 again at 6 | One recipe planned twice at different sizes. |
@@ -141,12 +143,12 @@ These are the shopping-list cases. Each row plans two of the examples for the sa
 
 ## 4. What each example must show
 
-For every example, the design shows and the build tests these six views. The examples marked *later* are shown by the design only.
+For every example, the design shows and the build tests these six views. The examples marked *later*, and examples 6 and 13 until open question 6 in the roadmap is answered, are shown by the design only.
 
 1. **The plain editor**, as first typed or pasted, before the cook has corrected anything.
 2. **The recipe page**, in the cook's own wording, with tentative and confirmed labels told apart without relying on colour.
 3. **Fixing one line**, by picking words and choosing what they are, with the keyboard alone and on a phone.
-4. **Scaled**, to half and to double, including lines that have no amount, lines that don't scale and amounts that come out awkward (a third of a cup, half an egg). How these cases are treated is an open question in the roadmap.
+4. **Scaled**, as a plan entry at half and at double the recipe's servings needs it, including lines that have no amount, lines that don't scale and amounts that come out awkward (a third of a cup, half an egg). How these cases are treated is an open question in the roadmap.
 5. **On the shopping list**, alone and in the pairs of section 3, including what the list says it could not add up.
 6. **Exported**, as the recipe standard's JSON-LD with the plain ingredient list always present, and in the household export.
 

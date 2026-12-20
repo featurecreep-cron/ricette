@@ -1,8 +1,8 @@
 # Roadmap
 
-What ricette will become. The first release is set out below, with two questions about it still open; the rest is not ordered yet. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
+What ricette will become. The first release is set out below, with some questions about it still open; the rest is not ordered yet. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
 
-This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. The [Later](#later) table is decided as the list of things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on.
+This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. The [Later](#later) table is decided as the main things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on.
 
 ## What ricette is for
 
@@ -236,7 +236,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 | A shopper with no signal | The shopping list works fully offline and catches up afterwards | A home server often can't be reached from a shop | When each line last changed and what changed; merging two people's changes |
 | A household with staples | Foods that are never added to a list ("we always have salt") | Salt and water otherwise land on every list | A mark on a food, per household |
 | A shopper | An order of sections per shop; several lists; lists made by hand | Shops are laid out differently | A shop with its own order of sections; a list with no link to the plan |
-| A shopper | Amounts as bought ("1 bottle", not "3 tbsp") | Shops sell packs | Pack sizes on a food or on one of its forms |
+| A shopper | Amounts as bought ("1 bottle", not "3 tbsp") | Shops sell packs | Pack sizes on a food, or on one of its forms if forms are kept |
 | A shopper | Suggestions from what was bought before; a note, photo or priority on a line; part-bought; hiding an item until a date; sharing a list outside the household | Everyday list habits | Kept history of bought lines; extra fields on a line |
 | A cook who plans loosely | Entries for a period, and a wish list | Not every meal has a night yet | An entry with a day, a period or neither |
 | A cook who batch cooks | One cooking that feeds several meals: leftovers, a batch split over days | People cook once and eat twice | An entry that draws on another entry's cooking. Needs its own design. |
@@ -264,7 +264,7 @@ Ideas the owner has raised and not decided.
 
 *Decided 2026-12-19.*
 
-**The rule.** A feature is paid when it is uniquely useful to a business or an organisation. Three kinds of feature are also paid because they cost money to build or run: everything that uses AI, native apps, and connections to third-party apps. Everything else is free.
+A feature is paid when it is uniquely useful to a business or an organisation. Three kinds of feature are also paid because they cost money to build or run: everything that uses AI, native apps, and connections to third-party apps. Everything else is free.
 
 - The first release has nothing paid in it.
 - Never paid: security, backup, export, accessibility.
