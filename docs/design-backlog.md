@@ -99,9 +99,9 @@ Questions that need a decision before the work that depends on them. New items s
   - They are mostly interchangeable from a cooking point of view.
   - Form or preparation may be a property of the food that says what can be bought.
   - Different forms of one food can be sold in different aisles.
-- The direction taken, to be proved or replaced: the tree holds kinds and parts with names of their own; a food lists the forms it is sold in, drawn from one shared list of form words; any other word on a line is kept as a detail.
+- The direction taken, to be proved or replaced: the tree holds kinds and parts with names of their own; a food lists the forms it is sold in, drawn from one shared list of form words; any other word on a line is kept as a note.
 - The design must answer:
-  - how a form is told from a detail when a line is read, and what happens when the app is wrong
+  - how a form is told from a note when a line is read, and what happens when the app is wrong
   - what a form carries: shopping section, pack size, conversion to other forms, and what is shown when a conversion is not known
   - where the line falls between a form and a food with its own name (tomato paste, ground beef, dried herbs), with the rule written down
   - how a household adds a form it buys, and whether that stays with the household

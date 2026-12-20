@@ -6,10 +6,7 @@ Written 2026-12-19. It follows the roadmap: when a roadmap decision changes, thi
 
 ## How to read it
 
-Section 1 lists the things that can vary, level by level. Multiplying them all out would give millions of combinations, most of them the same case over again, so nothing here tries to. Section 2 gives named example recipes chosen so that:
-
-- every value in section 1 appears in at least one example, and
-- the pairs that are known to interact (section 3) each appear together.
+Section 1 lists the things that can vary, level by level. Multiplying them all out would give millions of combinations, most of them the same case over again, so nothing here tries to. Section 2 gives named example recipes chosen to show the values in section 1. Section 3 plans together the pairs that are known to interact. A value in section 1 with no example is a gap, and should be reported.
 
 Section 4 says what must be shown for each example.
 
@@ -25,7 +22,7 @@ Section 4 says what must be shown for each example.
 | Author | none · a name |
 | Source | none · a web address · a book and page · free text |
 | Tags | none · tags with no parent · a tag under a root the app knows (cuisine, course, diet) · a tag two levels down · a tag under the household's own root · a tag with a colour or icon |
-| Picture | none · one for the recipe |
+| Picture | none · one for the recipe · *later:* more than one |
 | Description and notes | none · a description · a note |
 | State | title only · no ingredients · no method · complete |
 
@@ -36,17 +33,17 @@ Section 4 says what must be shown for each example.
 | Name | none · a name |
 | Ingredient lines | none · one · many |
 | Method | none · one block of text · several steps |
-| Picture | none · one |
+| Picture | none · *later:* one |
 | Times | none · its own times |
 | Note | none · a note |
-| Scale in the view | follows the recipe · set apart ("1.5× the sauce") |
+| Scale in the view | follows the recipe · *later, not decided:* set apart ("1.5× the sauce") |
 
 ### A step
 
 | Thing | Values |
 |---|---|
 | Text | one sentence · several paragraphs |
-| Picture | none · one |
+| Picture | none · *later:* one |
 | A time in the text | none · "bake for 40 minutes" (*later:* labelled, and usable as a timer) |
 | Refers to | nothing · *later:* an ingredient line · *later:* another recipe |
 
@@ -58,16 +55,16 @@ Section 4 says what must be shown for each example.
 | Unit | none ("2 eggs") · a measure (g, cup) · a piece word (clove, sprig) · a vague measure (pinch, dash) · a container (can, jar) · a container with a size ("1 (15 oz) can") · a household's own unit · a spelling the app doesn't know ("Flozs") · a word that is also a food ("5 cloves") |
 | Food | a general food · a variety ("Anjou pears") · a branded product ("Old Raj dry gin") · two foods on one line ("salt and pepper") · a food with a describing word in front ("fresh", "large") · no food the app can find |
 | Form | none · a form the food is sold in ("canned diced tomatoes", "boneless skinless chicken thighs", "dried beans") · a form the app doesn't know for that food · two recipes wanting different forms of one food |
-| Details | none · after a comma · in brackets · before the food ("chopped parsley") · with no punctuation ("2 limes sliced") · "to taste", "for serving" |
+| Notes | none · after a comma · in brackets · before the food ("chopped parsley") · with no punctuation ("2 limes sliced") · "to taste", "for serving" |
 | Alternatives | none · "or" inside the line · "or" in brackets |
 | Flags in the wording | optional ("if desired") · not to buy ("zest of the lemon above") · doesn't scale ("oil for the pan") |
-| Form | ordinary · ALL CAPITALS · stray spacing · noise from a source ("1 w MINT SPRIG") · looks like a heading ("For the sauce:") · another language's word order ("farina 200 g", "sale q.b.") · decimal comma ("1,5 kg") |
+| How it was typed | ordinary · ALL CAPITALS · stray spacing · noise from a source ("1 w MINT SPRIG") · looks like a heading ("For the sauce:") · another language's word order ("farina 200 g", "sale q.b.") · decimal comma ("1,5 kg") |
 
 ### An ingredient line: what the app knows
 
 | Thing | Values |
 |---|---|
-| Labels | none: text only · some: amount and unit, no food · all three · more than three (preparation, alternative, container) |
+| Labels | none: text only · some: amount and unit, no food · amount, unit and food · with a form and notes · *later:* the end of a range, a container, an alternative, preparation |
 | Each label | tentative · confirmed by the cook · corrected by the cook |
 | The food | provisional · a real food in the household's list · matched by an alias · matched to a starter food · placed under a parent · wrongly matched |
 | The unit | built in · the household's own · not recognised |
@@ -86,25 +83,25 @@ Section 4 says what must be shown for each example.
 
 ## 2. The example recipes
 
-Each is small enough to mock up in full. Between them they cover section 1.
+Each is small enough to mock up in full.
 
 | # | Recipe | Why it is here |
 |---|---|---|
 | 1 | **Buttered toast** | The least a recipe can be. One unnamed part, two lines with no amounts, a one-sentence method, nothing else. The plain editor must be no more than this. |
 | 2 | **Title only: "Nonna's ragù"** | Saved with a title and nothing else. Can it be planned, and what does the list do with it? |
 | 3 | **Negroni** | A drink. Three equal fluid-ounce lines, two branded products and a general food, a garnish with no amount, yield "1 drink", no times. Brands under their general foods. |
-| 4 | **Weeknight stir-fry** | Everything understood. Every line has amount, unit and food, confirmed. Prep and cook times, servings 4, tags with no parent. The fully hardened case. |
-| 5 | **Marinated roast chicken** | All five times, with "overnight" typed as a word and ahead kept outside total. "Salt and pepper, to taste", an optional line, a line that doesn't scale. |
-| 6 | **Apple pie** | Two named parts, crust and filling, each with its own lines, steps, picture, times and note. The crust scaled apart. Recipe total typed; and the same recipe with total left blank, added from the parts and shown as approximate. |
-| 7 | **Sourdough loaf** | Named yield ("1 loaf"), all weights in grams, a range ("350-375 g water"), a long passive time, a household's own unit ("1 scoop starter"). |
-| 8 | **Chili** | Containers with sizes ("2 (15 oz) cans"), "5 cloves" of garlic beside "5 cloves", an alternative ("beef or turkey"), a branded tomato, two amounts ("1 cup (240 ml) stock"). |
-| 9 | **A recipe card typed from memory** | "a couple handfuls spinach", "butter, about half a stick", "1 cup plus 2 tbsp flour", the method as one long paragraph, a line that looks like a heading. Most labels tentative, several lines text only. |
+| 4 | **Weeknight stir-fry** | Everything understood. Every line has amount, unit and food, confirmed, including "500 g boneless skinless chicken thighs" (a form the app knows), "fresh ginger" and "1 large onion" (a describing word in front). Prep and cook times, servings 4, tags with no parent. Nothing is left for the cook to confirm. |
+| 5 | **Marinated roast chicken** | A whole chicken. All five times, with "overnight" typed as a word and ahead kept outside total. Serves 4 to 6. "Salt and pepper, to taste", an optional line, a line that doesn't scale, and a line not to buy ("zest of the lemon above"). |
+| 6 | **Apple pie** | Two named parts, crust and filling, each with its own lines, steps, times and note (*later:* a picture each). A variety ("Granny Smith apples"). Recipe total typed; and the same recipe with total left blank, added from the parts and shown as approximate. |
+| 7 | **Sourdough loaf** | Named yield with servings ("1 loaf, 12 slices"), all weights in grams, a range ("350-375 g water"), a long passive time, a household's own unit ("1 scoop starter"). |
+| 8 | **Chili** | Containers with sizes ("2 (15 oz) cans"), "5 cloves" of garlic beside "5 cloves", an alternative inside the line ("beef or turkey") and one in brackets ("1 tbsp chili powder (or 2 tsp paprika)"), canned diced tomatoes of a named brand (a form and a brand together), two amounts ("1 cup (240 ml) stock"). |
+| 9 | **A recipe card typed from memory** | "a couple handfuls spinach", "butter, about half a stick", "1 cup plus 2 tbsp flour", "smoked butter" (a form the app doesn't know for that food), the method as one long paragraph, a line that looks like a heading. The source is free text ("Aunt May's card"). Most labels tentative, several lines text only. |
 | 10 | **A spice mix** | Ingredients and no method. Yield "about 1/2 cup". The other half-empty case is a recipe with a method and no ingredients, shown as a variant. |
 | 11 | **Pasta al pomodoro, in Italian** | "200 g di spaghetti", "sale q.b.", "1,5 kg pomodori". Another word order, a decimal comma, units and foods in another language. |
 | 12 | **An all-capitals bar recipe** | "2 OUNCES PLYMOUTH GIN", ".5 OUNCE COCO LOPEZ", "1 w MINT SPRIG", "11/2 floz Rittenhouse". Leading-point decimals, run-together fractions, noise. |
-| 13 | **Sunday roast** | Three parts where one is unnamed. Tags two levels down a known root (Cuisine, then British, then a region), a tag under the household's own root, a tag with a colour and an icon. Author, and a book-and-page source. |
+| 13 | **Sunday roast** | Three parts where one is unnamed. Tags two levels down a known root (Cuisine, then British, then a region), a tag under the household's own root, a tag with a colour and an icon. A description and a note. Author, and a book-and-page source. |
 | 14 | **Stir-fry, edited** | Recipe 4 after the cook edits three lines: one where the labels still fit, one where a labelled word changed, one rewritten. Shows what happens to confirmed labels. |
-| 15 | *Later:* **Lasagne with the household's pesto** | A line whose food stands for the household's standard recipe. Buy or make, chosen on the list. Scaling through the yield, and the "assumed one batch" case. |
+| 15 | *Later:* **Lasagne with the household's pesto** | A line whose food stands for the household's standard recipe. Buying or making it, and scaling through the yield, as the backlog item decides. |
 | 16 | *Later:* **Pie with the household's shortcrust** | Recipe 6 with the crust part replaced by another recipe. |
 | 17 | *Later:* **A recipe that arrived from a website** | Named sections, steps with pictures, prep, cook and total times where total includes an overnight rest. Kept as it came. |
 
@@ -118,25 +115,27 @@ These are the shopping-list cases. Each row plans two of the examples for the sa
 | 7 and 9 | Flour in grams and flour in cups: shown as two amounts on one entry, never guessed. |
 | 4 and 9 | One line labelled and one text only for the same food: what merges, and what the list says it left alone. |
 | 9 and 1 | Two text-only lines with the same words, and two with different words for the same thing. |
-| 3 and 12 | A general food beside a brand of it, and two brands of one food. Rounding a brand up to its general food. |
+| 3 and 12 | A general food beside a brand of it, and two brands of one food: shown side by side, and what the shopper can combine. |
+| 8 and 11 | Canned tomatoes and fresh tomatoes: two forms of one food, side by side and not added together, each in its own section. |
+| 4 and 5 | Chicken thighs and a whole chicken: two foods under one parent, shown together. |
 | 5 and 2 | A line with no amount, and a recipe with no ingredients. |
 | 4 at 4 servings and 4 again at 6 | One recipe planned twice at different sizes. |
-| 6 with the crust at 1.5× | A part scaled apart from its recipe. |
+| *Later, not decided:* 6 with the crust at 1.5× | A part scaled apart from its recipe. |
 | 10 and anything | A recipe with no servings: planned whole, and saying so. |
 
 ## 4. What each example must show
 
-For every example, the design shows and the build tests these six views:
+For every example, the design shows and the build tests these six views. The examples marked *later* are shown by the design only.
 
 1. **The plain editor**, as first typed or pasted, before the cook has corrected anything.
 2. **The recipe page**, in the cook's own wording, with tentative and confirmed labels told apart without relying on colour.
 3. **Fixing one line**, by picking words and choosing what they are, with the keyboard alone and on a phone.
-4. **Scaled**, to half and to double, including lines that have no amount, lines that don't scale and amounts that come out awkward (a third of a cup, half an egg).
+4. **Scaled**, to half and to double, including lines that have no amount, lines that don't scale and amounts that come out awkward (a third of a cup, half an egg). How these cases are treated is an open question in the roadmap.
 5. **On the shopping list**, alone and in the pairs of section 3, including what the list says it could not add up.
 6. **Exported**, as the recipe standard's JSON-LD with the plain ingredient list always present, and in the household export.
 
 ## What this does not cover
 
-- The meal plan and the shopping list beyond what a recipe contributes to them. Their own shapes come when those areas have been through the same interview.
+- The meal plan and the shopping list beyond what a recipe contributes to them. Their own shapes are not catalogued yet.
 - Accounts, households and members.
 - How well lines are read. That needs real lines and a hand-checked answer key, as the roadmap says.

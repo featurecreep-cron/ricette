@@ -1,8 +1,8 @@
 # Roadmap
 
-What ricette will become, and in what order. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
+What ricette will become. The first release is fixed; the rest is not ordered yet. Design work reads this first: the data model and the shared parts are designed for everything here, and each release builds its own slice.
 
-This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. Anything else is listed under [Open questions](#open-questions) and must not be built on.
+This is a draft for the owner to approve. It records an interview with the owner, area by area. A line marked **Decided** carries the date it was settled. The [Later](#later) table is decided as the list of things the model must leave room for; its order, and the design of each row, are not. What is undecided is under [Maybe](#maybe) and [Open questions](#open-questions) and must not be built on.
 
 ## What ricette is for
 
@@ -31,13 +31,13 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 **The test for what goes in:** does the loop break without it? "Break" means a stranger could not finish the loop, would lose data, would be unsafe, or would get a wrong result. *Decided 2026-12-19.*
 
-**Left out on purpose:** import of any kind. Recipes are typed. Drinks are recipes like any other. No paid feature is in the first release. *Decided 2026-12-19.*
+**Left out on purpose:** import of any kind. Recipes are typed. No paid feature is in the first release. *Decided 2026-12-19.*
 
 **What each step contains.** *Decided 2026-12-19. The reasons are in the sections below.*
 
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up and becomes its administrator and the owner of the first household.
 2. **Accounts and members.** Sign in with email and password. Three roles: owner, editor, read-only. The owner creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the owner, by email, or by a command on the server.
-3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. The app labels what it can read in each line, and the cook can correct a line by picking words. One picture per recipe. Yield, times, author and source. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
+3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. One picture per recipe. Yield, times, author and source. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
 4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe with servings or a line of text, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
 5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Typed items. Seen by section or by recipe. A ticked line leaves at once, with an undo and a row of recently bought items. An open list refreshes itself every few seconds. Copy as text and print.
 6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
@@ -46,17 +46,17 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 ### Ingredient lines
 
-*Decided 2026-12-19, except where marked.*
+*Decided 2026-12-19.*
 
 - A line is the text the cook typed. Every line is valid as typed, and it is always shown in the cook's own words and word order.
-- Data is a set of labels on parts of that text: amount, unit, food, the form the food is in, and detail, which is any other word the cook wrote about the food. No label is required.
+- Data is a set of labels on parts of that text: amount, unit, food, note. No label is required. A label for the form a food is sold in is the direction taken for similar foods; see [Foods](#foods).
 - More kinds of label come later without changing what is stored: the upper end of a range, a container and its size, an alternative food, and preparation, if the design of forms finds it must be told apart from other details. Unlabelled words are just words.
 - A label the app worked out and nobody has confirmed is **tentative**, and is shown differently from a confirmed one.
 - The app tries to label a line when it is typed, and again whenever it learns something new. It never blocks a save.
 - Editing is by picking: select one or more words and choose what they are, or move a label from one kind to another. Colour is never the only sign of a label's kind, and every action works without dragging.
 - A feature that needs data a line lacks says so where the cook is, and the line can be fixed there.
 
-*Measured 2026-12-19:* simple built-in rules found an amount in 96% and a unit in 90% of the owner's 15,278 real lines, and were right in every part on about nine sampled lines in ten. The errors were small: one label on the wrong word. The findings are in `docs/proposals/002-ingredient-matching-spike.md`, on its own branch until merged.
+*Measured 2026-12-19:* simple built-in rules found an amount in 96% and a unit in 90% of the owner's 15,278 real lines, and were right in every part on about nine sampled lines in ten. The errors were small: one label on the wrong word. The findings are in `docs/proposals/002-ingredient-matching-spike.md`.
 
 ### Foods
 
@@ -66,9 +66,12 @@ A household runs its own installation and keeps its recipes there. Members plan 
 - A provisional food is kept out of the foods list and out of suggestions. It becomes a real food when someone confirms it, is folded into a real food by an alias, and goes away when nothing uses it.
 - Foods form one tree. A food may sit under a more general one: "rum" over "aged rum" over a named bottle. *Decided 2026-12-19, as a starting point.*
 - Each food is marked as a general food, a variety or part with a name of its own (chicken thigh, cherry tomato), or a branded product. Branded products stay out of the foods list and out of suggestions unless asked for. When a line names an unknown brand of a known food, the app can place it under that food by itself. *Decided 2026-12-19, as a starting point.*
-- A food carries the forms it is sold in: chicken whole, quartered, or boneless and skinless; tomatoes fresh, canned whole or canned diced; beans dried or canned. A form is not a food of its own. It can carry what differs when the food is bought that way: the shopping section, since forms of one food are sold in different aisles; a usual pack size; and how it converts to the food's other forms. *Decided 2026-12-19 as the direction; the design is in the design backlog.*
-- On a line, the app matches the most specific food it knows. A word that names one of that food's forms is labelled as the form. Every other word is kept as a detail, in the cook's wording. No combination of details ever creates a food.
-- Foods near each other in the tree, and forms of one food, are mostly interchangeable in cooking. The tree is used for that nearness: in search, on the shopping list, and later for the pantry and for substitutions. The shopping list adds lines up only when the food and the form are the same, and shows the rest side by side.
+- For foods that are nearly the same (chicken, quartered chicken, chicken thigh, boneless skinless chicken thigh), a direction has been taken and not yet designed. *Decided 2026-12-19 as the direction only. The design, which may prove or replace it, is the backlog item "Similar foods and the forms a food is sold in".* The direction:
+  - A food carries the forms it is sold in: chicken whole, quartered, or boneless and skinless; tomatoes fresh, canned whole or canned diced; beans dried or canned. A form is not a food of its own.
+  - A form can carry what differs when the food is bought that way: the shopping section, since forms of one food are sold in different aisles; a usual pack size; and how it converts to the food's other forms.
+  - On a line, the app matches the most specific food it knows. A word that names one of that food's forms is labelled as the form. Every other word is kept as a note, in the cook's wording. No combination of words ever creates a food.
+  - Foods near each other in the tree, and forms of one food, are mostly interchangeable in cooking. The tree is used for that nearness: in search, on the shopping list, and later for the pantry and for substitutions.
+  - The shopping list adds lines up only when the food and the form are the same, and shows the rest side by side.
 - A food has aliases. When a typed name is close to a food the household already has, the app suggests that food, and the answer is remembered as an alias. The aim is a foods list with no junk in it.
 
 ### Units
@@ -84,7 +87,7 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 *Decided 2026-12-19.*
 
-- ricette ships a high quality starter set of foods with aliases.
+- ricette ships a starter set of foods with aliases.
 - It is the project's own list, built from the owner's real ingredient lines, the US Department of Agriculture's public-domain food data and items drafted with AI, each checked before it ships.
 - The set holds 5,000 to 10,000 foods, with some national brands. Each food has the names it goes by, a parent where it has one, and a shopping section. The owner's lines hold about 3,900 distinct foods, more than half seen once, and most of the rare ones are a common food with a brand or variety in front, so the other names and parents matter as much as the count.
 
@@ -105,11 +108,13 @@ A household runs its own installation and keeps its recipes there. Members plan 
 - A recipe's fields follow the schema.org Recipe standard, with the same names and meanings where the standard has one. Storage is ricette's own tables, not JSON-LD documents.
 - Any recipe can be written out as JSON-LD. What the standard cannot hold travels as clearly marked additions. An export always includes the plain ingredient list, so other tools can read it.
 - A recipe has a yield, an author and a source.
+- Tools and equipment are left for later. When they come, a tool named in a step is labelled in place, the way a food is, with no separate list to keep.
 
 **Parts**
 
 - A recipe is made of one or more parts. A part has an optional name, its own ingredient lines, its own method as one or more steps, and optionally a picture, times and a note. Every ingredient line still belongs to the recipe, so nothing that lists a recipe's ingredients needs to know about parts.
 - A plain recipe is one unnamed part, and its editor is no more than an ingredient box and a method box. Parts must never make the plain recipe harder to write.
+- Pictures are part of the product from the first release, which stores one picture per recipe. The model is designed for the full set: pictures on recipes, parts and steps, and more than one of each. Install includes a place for files, and the export holds the files as well as the data.
 - The shapes a recipe can take, and the example recipes that show them, are in `docs/proposals/003-recipe-shapes-to-demonstrate.md`.
 
 **Times**
@@ -120,17 +125,9 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 **Tags**
 
-- Cuisine, category, keywords and diet are all tags. Tags form a tree, like foods. A tag needs no parent. A tag, or a parent, can carry a colour or an icon.
+- Cuisine, course (the standard calls it category), keywords and diet are all tags. Tags form a tree, like foods. A tag needs no parent. A tag, or a parent, can carry a colour or an icon.
 - ricette ships with a starting tree of tags. A few of its roots are known to the app (cuisine, course, diet), which is how an export knows which of the standard's fields a tag belongs in. Other tags export as keywords.
 - A diet tag is set by hand. Working a diet out from ingredients would be a separate, later feature.
-
-**Pictures**
-
-- Pictures are part of the product from the first release, which stores one picture per recipe. The model is designed for the full set: pictures on recipes, parts and steps, and more than one of each. Install includes a place for files, and the export holds the files as well as the data.
-
-**Tools and equipment**
-
-- Left for later. When they come, a tool named in a step is labelled in place, the way a food is, with no separate list to keep.
 
 **Deleting**
 
@@ -142,7 +139,7 @@ A household runs its own installation and keeps its recipes there. Members plan 
 *Decided 2026-12-19.*
 
 - A plan entry is a recipe with a number of servings, or a line of typed text ("leftovers", "pizza night"). A text entry adds nothing to the shopping list. An entry can carry a note.
-- An entry has a date. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
+- An entry has a date and a number of servings, and the servings set how much its recipe adds to the shopping list. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
 - A meal on a day can hold several dishes, in an order the cook sets.
 - There is no separate part of the day: the meal is the part of the day. A meal may have a usual time, and an entry may have its own in its place. Both are optional. The first release builds meals without times.
 - In the first release a recipe reaches the plan from a day on the plan or from the recipe's own page, and an entry can be moved or copied to another day.
@@ -155,6 +152,15 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 *Decided 2026-12-19.*
 
+- An item typed onto a list is plain text. It never has to be a food.
+- A list line shows which recipes it is needed for.
+- The list can be seen two ways. By section, which is how it opens: a short built-in set (produce, dairy, meat and fish, bakery, tins and dry goods, frozen, drinks, household, other), where each starter food carries its section, a line the app can't place goes under "other", and moving a line is remembered for those words. By recipe: each dish's lines together, each showing that dish's share.
+- A ticked line leaves the list at once. An undo is offered for a few seconds. A collapsed row at the foot of the list shows how many items were bought recently; opening it shows them, and tapping one puts it back.
+- There is no "done shopping" step: each tick records when it happened, and that is the record of the trip.
+- Two people can use a list at once. A save changes only its own line, so nobody's change is lost. In the first release an open list refreshes itself every few seconds. Later the server pushes changes to open lists as they happen, and the refresh stays as the fallback where the connection can't be held.
+- The first release's list needs a connection to the server. Later the list works fully with no signal and catches up when the connection returns. The model is built for that from the start: each line records when it last changed and what changed.
+- A list can be copied as text and printed.
+
 **What a list covers**
 
 - A shopping list covers the days of the plan that the cook picks, any days and not only a run of them. It adds up what each day's entries need and stays linked to them. A day belongs to one list at most.
@@ -166,28 +172,11 @@ A household runs its own installation and keeps its recipes there. Members plan 
 - When the plan is changed, the list changes with it. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
 - What the cook does to the list by hand survives those changes. Items the cook typed are never touched. A removed item stays removed. A ticked item stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
-**Lines**
-
-- An item typed onto a list is plain text. It never has to be a food.
-- A list line shows which recipes it is needed for.
-- The list can be seen two ways. By section, which is how it opens: a short built-in set (produce, dairy, meat and fish, bakery, tins and dry goods, frozen, drinks, household, other), where each starter food carries its section, a line the app can't place goes under "other", and moving a line is remembered for those words. By recipe: each dish's lines together, each showing that dish's share.
-
-**Ticking**
-
-- A ticked line leaves the list at once. An undo is offered for a few seconds. A collapsed row at the foot of the list shows how many items were bought recently; opening it shows them, and tapping one puts it back.
-- There is no "done shopping" step: each tick records when it happened, and that is the record of the trip.
-
-**Sharing and connection**
-
-- Two people can use a list at once. A save changes only its own line, so nobody's change is lost. In the first release an open list refreshes itself every few seconds. Later the server pushes changes to open lists as they happen, and the refresh stays as the fallback where the connection can't be held.
-- The first release's list needs a connection to the server. Later the list works fully with no signal and catches up when the connection returns. The model is built for that from the start: each line records when it last changed and what changed.
-- A list can be copied as text and printed.
-
 ### Export
 
 *Decided 2026-12-19.*
 
-- The household export is one archive, written down and versioned: each recipe as JSON-LD in the recipe standard with ricette's additions, the rest as JSON, and the pictures as ordinary image files. It holds everything the household has, history included, and members without their passwords.
+- The household export is one archive, written down and versioned: each recipe as JSON-LD in the recipe standard with ricette's additions, the rest as JSON, and the pictures as ordinary image files. It holds everything the household has, including bought items and past plan entries, and members without their passwords.
 - Nothing more is promised: ricette does not build exports shaped for other apps.
 - A copy of the database is the installer's backup. The install guide describes it; the app does not build it.
 - A later import and restore read the same archive.
@@ -229,12 +218,11 @@ A household runs its own installation and keeps its recipes there. Members plan 
 
 - Internationalisation is built in from the start: screen text goes through translation keys, and numbers, dates and unit names follow the locale.
 - Reading typed lines is driven by word lists per language from the start, so adding a language does not mean rewriting the matching.
-
 - The first release ships in English, covering American and British words and units. A second language, Italian, is carried through the tests only, so the language machinery is proved. It is not offered to users until someone who speaks it has checked it.
 
 ## Later
 
-Not ordered yet. Each line says what the model must leave room for.
+*Decided 2026-12-19* as the list the model is designed for. The rows are not ordered, and none is designed yet. Each says what the model must leave room for.
 
 | Who | What | Why | The model must allow |
 |---|---|---|---|
@@ -243,13 +231,13 @@ Not ordered yet. Each line says what the model must leave room for.
 | A cook who makes components | Use one recipe inside another, as a food with a recipe behind it or as a step | Stocks, sauces, doughs and syrups are recipes too | A recipe with a yield; a food that can point to a recipe; a step that can point to a recipe. The app never makes these links by itself. See the design backlog. |
 | A cook who wants precise data | More kinds of label: preparation, ranges, containers, alternatives | Scaling and shopping get better as more is known | New label kinds without changing stored lines |
 | A household | A pantry, in a basic form | To know what is in the house before shopping | A food held by a household, with or without an amount |
-| A household that speaks another language | Translation, done by a translation system and not stored per food | To read recipes and screens in its own language | The language a recipe was written in |
+| A household that speaks another language | Translation, done by a translation system and not stored per food. Paid if it uses AI or an outside service. | To read recipes and screens in its own language | The language a recipe was written in |
 | A self-hoster with an identity provider | Sign-in through OpenID Connect | One sign-in for the whole home server | An account with no password; a link to an outside identity |
 | A shopper with no signal | The shopping list works fully offline and catches up afterwards | A home server often can't be reached from a shop | When each line last changed and what changed; merging two people's changes |
 | A household with staples | Foods that are never added to a list ("we always have salt") | Salt and water otherwise land on every list | A mark on a food, per household |
-| A shopper | Grouping by aisle and an order per shop; several lists; lists made by hand | A long flat list is hard to shop from | An aisle on a food; a shop with its own order; a list with no link to the plan |
-| A shopper | Amounts as bought ("1 bottle", not "3 tbsp") | Shops sell packs | Pack sizes on a food |
-| A shopper | Recently bought items and suggestions from history; a note, photo or priority on a line; part-bought; hiding an item until a date; sharing a list outside the household | Everyday list habits | Kept history of bought lines; extra fields on a line |
+| A shopper | An order of sections per shop; several lists; lists made by hand | Shops are laid out differently | A shop with its own order of sections; a list with no link to the plan |
+| A shopper | Amounts as bought ("1 bottle", not "3 tbsp") | Shops sell packs | Pack sizes on a food or on one of its forms |
+| A shopper | Suggestions from what was bought before; a note, photo or priority on a line; part-bought; hiding an item until a date; sharing a list outside the household | Everyday list habits | Kept history of bought lines; extra fields on a line |
 | A cook who plans loosely | Entries for a period, and a wish list | Not every meal has a night yet | An entry with a day, a period or neither |
 | A cook who batch cooks | One cooking that feeds several meals: leftovers, a batch split over days | People cook once and eat twice | An entry that draws on another entry's cooking. Needs its own design. |
 | A household | A "cooked" mark and the past plan as a record | To see what was eaten | A record of cooking apart from the plan. Planned never counts as cooked. |
@@ -257,8 +245,13 @@ Not ordered yet. Each line says what the model must leave room for.
 | A planner | Saved weeks, rotations, repeating meals, copying a week; menus and events | Most weeks resemble another week | An entry that belongs to a series or a group |
 | A cook | Reminders to start ahead, following the meal's date | Marinating starts the day before | The "ahead" time on a recipe; a time on a meal |
 | A household | A calendar feed, a share link and a printed plan | To see the plan elsewhere | A secret address per feed |
-| A household | Collections of recipes | To keep a shortlist | Not designed. A saved search or a hand-picked set is undecided. |
+| A household | Collections of recipes | To keep a shortlist | A named set of recipes. What a collection is, is an open question. |
 | A household with allergies | Warnings for a member's allergies and dislikes | Safety at the table | Foods to avoid per member. Touches health data. |
+| A household | Health and nutrition data for a recipe | To know what is in a meal | Nutrition values on a food, per amount; totals worked out for a recipe |
+| A planner | Automatic meal planning that does not use AI | To fill a week quickly | An entry that records it was placed by the app; rules the household sets |
+| A business (paid) | Costing and price data | To price a dish | A price on a food, per amount and per shop, with a date |
+| A business (paid) | Recipe versioning and a history of who changed what | A kitchen with staff needs to know | Earlier versions of a recipe; who made each change |
+| Anyone (paid) | Features that use AI; native apps; connections to third-party apps | They cost money to build or run | A place in the open core where separate closed code attaches; an interface the browser app and a native app can both use |
 
 ## Maybe
 
@@ -276,7 +269,7 @@ Ideas the owner has raised and not decided.
 - The first release has nothing paid in it.
 - Never paid: security, backup, export, accessibility.
 - Paid features are closed source. They are kept in separate code from the open core, and the open core is complete without them.
-- A self-hosted installation can buy paid features.
+- A self-hosted installation can buy paid features. It shows it has paid with a signed licence file that it checks by itself. No installation is required to contact a central service.
 
 | Free | Paid |
 |---|---|
@@ -297,14 +290,18 @@ Ideas the owner has raised and not decided.
 
 - Keep a recipe private to one member of a household. *Decided 2026-12-19.*
 - Require a food, an amount or a unit on any ingredient line. *Decided 2026-12-19.*
-- Put a level above the household. *Decided 2026-12-19.*
+- Group households under an organisation or a shared account. *Decided 2026-12-19.*
 
 ## Open questions
 
 Each of these blocks the part of the model or the release it names.
 
 1. **How often does the app guess right that an unknown word is a brand, and not a variety?** To be measured against hand-checked lines before the ingredient design is settled.
-2. **How does a self-hosted installation show it has paid?** It can buy paid features (decided 2026-12-19). A signed licence file that the installation checks by itself is decided; no installation is required to contact a central service. Put off by the owner on 2026-12-19: what the file is tied to and how copying is made harder. The proposal on the table has four layers: the paid code and its updates go only to buyers; the file is tied to the installation's identifier and its web address; it expires yearly, with automatic renewal as an option; the licensee's name shows in the administrator's screen. A lapsed licence switches paid features off after warnings and a grace period, and never touches the household's data.
-   The licence chosen for the open core (MPL-2.0) has not had a legal check.
-3. **Which countries' brands go in the starter set, and who keeps them current?** The set is 5,000 to 10,000 foods with some national brands (decided 2026-12-19).
-4. **What do the names mean?** Household, tenant and installation need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
+2. **What is a licence file tied to, and how is copying made harder?** Put off by the owner on 2026-12-19. The proposal on the table has four layers: the paid code and its updates go only to buyers; the file is tied to the installation's identifier and its web address; it expires yearly, with automatic renewal as an option; the licensee's name shows in the administrator's screen. A lapsed licence switches paid features off after warnings and a grace period, and never touches the household's data.
+3. **Has the open core's licence had a legal check?** It has not.
+4. **Which countries' brands go in the starter set, and who keeps them current?**
+5. **What do the names mean?** Household, installation, owner and administrator need fixed meanings before the model is written. So do the names of the time fields ("ahead" is a working name) and of the parts of an ingredient line.
+6. **Does the first release build named parts,** or only the plain one-part recipe?
+7. **How does scaling treat the awkward cases?** A recipe with no servings, a line with no amount, an amount that comes out awkward, and one part scaled apart from its recipe.
+8. **Does the first release enforce the limit of five households,** when nothing can yet be bought?
+9. **What is a collection:** a saved search, or a hand-picked set of recipes?
