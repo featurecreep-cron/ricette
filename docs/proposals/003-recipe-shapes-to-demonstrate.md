@@ -32,9 +32,9 @@ Multiplying these values out would give millions of combinations, most of them t
 | Ingredient lines | none · one · many |
 | Method | none · one block of text · several steps |
 | Picture | none · *later:* one |
-| Times | none · its own times |
-| Note | none · a note |
-| Scale in the view | follows the recipe · *later, not decided:* set apart ("1.5× the sauce") |
+| Times | none · *later:* its own times |
+| Note | none · *later:* a note |
+| Scale in the view | follows the recipe · *later:* set apart ("1.5× the sauce") |
 
 ### A step
 
@@ -77,7 +77,7 @@ Multiplying these values out would give millions of combinations, most of them t
 | How well known | both lines labelled · one labelled and one text only · both text only, same words · both text only, different words for the same thing |
 | How specific | both general · one general and one a brand of it · two brands of one food |
 | Scaling | plan entry at the recipe's own servings · at a different number · a recipe with no servings |
-| Parts | *later, not decided:* a line in a part scaled apart from its recipe |
+| Parts | *later:* a line in a part scaled apart from its recipe |
 
 ## 2. The example recipes
 
@@ -90,7 +90,7 @@ Each is small enough to mock up in full.
 | 3 | **Negroni** | A drink. Three equal fluid-ounce lines, two branded products and a general food, a garnish with no amount, yield "1 drink", no times. Brands under their general foods. |
 | 4 | **Weeknight stir-fry** | Everything understood, with a picture. Every line is fully labelled and confirmed, including "500 g boneless skinless chicken thighs" (a form the app knows), "20 g fresh ginger", "2 cloves garlic" and "1 large onion" (a describing word in front). Prep and cook times, servings 4, tags with no parent. Nothing is left for the cook to confirm. |
 | 5 | **Marinated roast chicken** | A whole chicken. All five times, with "overnight" typed as a word and ahead kept outside total. Serves 4 to 6. "Salt and pepper, to taste", an optional line, a line that doesn't scale, and a line not to buy ("zest of the lemon above"). |
-| 6 | **Apple pie** | Two named parts, crust and filling, each with its own lines, steps, times and note (*later:* a picture each). A variety ("Granny Smith apples"). The recipe's total time is typed. |
+| 6 | **Apple pie** | Two named parts, crust and filling, each with its own lines and steps (*later:* a picture, times and a note each). A variety ("Granny Smith apples"). The recipe's total time is typed. |
 | 7 | **Sourdough loaf** | Named yield with servings ("1 loaf, 12 slices"), all weights in grams, a range ("350-375 g water"), a long passive time, a household's own unit ("1 scoop starter"). |
 | 8 | **Chili** | Containers with sizes ("2 (15 oz) cans"), "5 cloves garlic" beside "5 cloves" (the spice), "1 large onion", an alternative inside the line ("beef or turkey") and one in brackets ("1 tbsp chili powder (or 2 tsp paprika)"), canned diced tomatoes of a named brand (a form and a brand together), two amounts ("1 cup (240 ml) stock"). |
 | 9 | **A recipe card typed from memory** | "a couple handfuls spinach", "an onion", "butter, about half a stick", "1 cup plus 2 tbsp flour", "smoked butter" (a form the app doesn't know for that food), the method as one long paragraph, a line that looks like a heading. The source is free text ("Aunt May's card"). Most labels tentative, several lines text only. |

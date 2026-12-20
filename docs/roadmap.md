@@ -38,7 +38,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up and becomes its administrator and the owner of the first household.
 2. **Accounts and members.** Sign in with email and password. Three roles: owner, editor, read-only. The owner creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the owner, by email, or by a command on the server.
 3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. One picture per recipe. Yield, times, author and source. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
-4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe or a line of text, with servings, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
+4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe or a line of text, with servings or a multiplier, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
 5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Typed items. Seen by section or by recipe. A ticked line leaves at once, with an undo and a row of recently bought items. An open list refreshes itself every few seconds. Copy as text and print.
 6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
 
@@ -123,10 +123,11 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 *Decided 2026-12-20.*
 
-- A recipe can always be scaled by a multiplier: half, double or any number. Where the recipe has a number of servings, the cook can type the servings wanted and the app works out the multiplier.
+- A recipe can always be scaled by a multiplier: half, double or any number. Where the recipe's yield has a number in it (4 servings, 24 cookies), the cook can type the number wanted and the app works out the multiplier.
+- Proposed, taken unless the owner objects: the first release scales on the recipe's page as well as through a plan entry's servings.
 - A recipe with no servings is treated as one batch. The screen says "×1" and never "serves 1". A plan entry for such a recipe carries the multiplier in place of servings.
 - A line with no amount ("salt and pepper") is shown as typed at every scale, with no mark. It goes on the shopping list once, with no amount.
-- A line whose amount the app could not read ("a couple handfuls spinach") is shown as typed and, when the recipe is scaled, carries a quiet "not scaled" mark that opens the line for fixing.
+- Proposed, taken unless the owner objects: a line whose amount the app could not read ("a couple handfuls spinach") is shown as typed and, when the recipe is scaled, carries a quiet "not scaled" mark that opens the line for fixing.
 - A scaled amount is the true figure, written as a kitchen fraction: half of one egg is ½ egg. Where a smaller unit gives a neat figure the app steps down, so ⅛ cup is shown as 2 tbsp. The app does not round the recipe. The line as typed stays one tap away. Rounding up what has to be bought whole belongs to the shopping list's design.
 
 **Times**
@@ -150,7 +151,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 *Decided 2026-12-19.*
 
-- A plan entry is a recipe or a line of typed text ("leftovers", "pizza night"). Either kind has a number of servings. A text entry adds nothing to the shopping list. An entry can carry a note.
+- A plan entry is a recipe or a line of typed text ("leftovers", "pizza night"). Either kind has a number of servings, except a recipe that has none, which carries a multiplier. A text entry adds nothing to the shopping list. An entry can carry a note.
 - An entry has a date. For a recipe, the servings set how much it adds to the shopping list; a recipe with no servings is planned by a multiplier. It may also have a meal, from a list the household can change. A meal is not required. ricette ships with starter meals.
 - A meal on a day can hold several dishes, in an order the cook sets.
 - There is no separate part of the day: the meal is the part of the day. A meal may have a usual time, and an entry may have its own in its place. Both are optional. The first release builds meals without times.
@@ -214,7 +215,8 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 - After set-up nobody can sign up by themselves. The administrator creates further households and names their owners.
 - The administrator looks after the installation; an owner looks after a household. The administrator does not see inside other households.
 - A free installation holds up to five households. Letting people sign up by themselves, and more households, are paid.
-- *Decided 2026-12-20.* The first release enforces the limit, so that nothing has to be taken away later. No setting lifts it, and it is checked where a household is made and not only on the screen. The screen that refuses a sixth household says that five is the free limit and that more can't be bought yet. Passing the limit by changing the code never locks or harms a household's data.
+- *Decided 2026-12-20.* The first release enforces the limit, so that nothing has to be taken away later. The limit is made awkward to get round, accepting that open code can be changed.
+- Proposed, taken unless the owner objects: no setting lifts the limit, and it is checked where a household is made and not only on the screen. Passing it by changing the code never locks or harms a household's data.
 
 ### Finding a recipe
 
@@ -231,7 +233,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 - Internationalisation is built in from the start: screen text goes through translation keys, and numbers, dates and unit names follow the locale.
 - Reading typed lines is driven by word lists per language from the start, so adding a language does not mean rewriting the matching.
-- The first release ships in English, covering American and British words and units. A food has one record and carries its names by usage (zucchini, courgette), so the two are never two foods. A household picks its usage, sees that name, and a line typed with either name finds the same food. How a cup, a pint and a word with two meanings ("biscuit") are read belongs to the design item on units. A second language, Italian, is carried through the tests only, so the language machinery is proved. It is not offered to users until someone who speaks it has checked it.
+- The first release ships in English, covering American and British words and units. *Decided 2026-12-20:* names that differ between the two must not become two foods. Proposed, taken unless the owner objects: a food has one record and carries its names by usage (zucchini, courgette); a household picks its usage, sees that name, and a line typed with either name finds the same food. How a cup, a pint and a word with two meanings ("biscuit") are read belongs to the design item on units. A second language, Italian, is carried through the tests only, so the language machinery is proved. It is not offered to users until someone who speaks it has checked it.
 
 ## Later
 
@@ -258,7 +260,7 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 | A planner | Saved weeks, rotations, repeating meals, copying a week; menus and events | Most weeks resemble another week | An entry that belongs to a series or a group |
 | A cook | Reminders to start ahead, following the meal's date | Marinating starts the day before | The "ahead" time on a recipe; a time on a meal |
 | A household | A calendar feed, a share link and a printed plan | To see the plan elsewhere | A secret address per feed |
-| A household | Collections of recipes | To keep a shortlist | A named set of recipes. Decided 2026-12-20: a collection is either hand-picked or a saved search. A shared saved search says that recipes matching later are shared too. |
+| A household | Collections of recipes | To keep a shortlist | A named set of recipes. Decided 2026-12-20: a collection is either hand-picked or a saved search. Proposed, taken unless the owner objects: a shared saved search says that recipes matching later are shared too. |
 | A household with allergies | Warnings for a member's allergies and dislikes | Safety at the table | Foods to avoid per member. Touches health data. |
 | A household | Health and nutrition data for a recipe | To know what is in a meal | Nutrition values on a food, per amount; totals worked out for a recipe |
 | A planner | Automatic meal planning that does not use AI | To fill a week quickly | An entry that records it was placed by the app; rules the household sets |
