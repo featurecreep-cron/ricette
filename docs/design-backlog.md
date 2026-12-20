@@ -88,3 +88,26 @@ Questions that need a decision before the work that depends on them. New items s
   - a recipe that would contain itself
   - what happens to the users of a recipe when it is deleted or renamed
 - Options: at least two worked designs, each shown on the same three cases: a lasagne that uses the household's pesto, a pie whose crust is its own recipe, and a stock that some dishes buy and others make.
+
+## Similar foods and the forms a food is sold in
+- Status: Proposed
+- Kind: design
+- Trigger: the roadmap interview, 2026-12-19. The owner's example: chicken, quartered chicken, chicken thigh, boneless chicken thigh, boneless skinless chicken thigh. Many foods have the same difficulty.
+- Question: how does the model hold foods that are nearly the same, so that lines are read, searched and shopped for sensibly without anyone managing a list of combinations?
+- What the owner has said:
+  - All of these can be bought, so "bought or done in the kitchen" does not separate them.
+  - They are mostly interchangeable from a cooking point of view.
+  - Form or preparation may be a property of the food that says what can be bought.
+  - Different forms of one food can be sold in different aisles.
+- The direction taken, to be proved or replaced: the tree holds kinds and parts with names of their own; a food lists the forms it is sold in, drawn from one shared list of form words; any other word on a line is kept as a detail.
+- The design must answer:
+  - how a form is told from a detail when a line is read, and what happens when the app is wrong
+  - what a form carries: shopping section, pack size, conversion to other forms, and what is shown when a conversion is not known
+  - where the line falls between a form and a food with its own name (tomato paste, ground beef, dried herbs), with the rule written down
+  - how a household adds a form it buys, and whether that stays with the household
+  - what the shopping list shows for two forms of one food, for a line with no form, and how the shopper combines them
+  - how nearness is used in search, and later by the pantry and by substitutions
+  - how brands fit: a brand of a food, and a brand of one form of a food
+  - how forms and their words work in other languages
+- Options: at least two worked designs, each shown on the same cases: the chicken example, tomatoes (fresh, canned whole, canned diced, paste), beans (dried, canned), and parsley (fresh, dried).
+
