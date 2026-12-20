@@ -158,6 +158,7 @@ How large the set is has not been settled. The measurement above bears on it: th
 - Later: things personal to a member, such as their own lists of the household's recipes and their ratings. Every role can keep these. The model allows data that belongs to a member and not to the household.
 - Finer-grained permissions are a paid feature.
 - A member joins in one of two ways. The owner creates the account with a first password, which the member must change when they first sign in. Or, on an installation with email set up, the app emails an invitation and the member sets their own password. Email is optional for an installation; ricette works fully without it.
+- A forgotten password is reset by the owner, who sets a new first password; by email, where email is set up; and, for an owner who is locked out, by a command run on the server.
 
 ### Languages
 
