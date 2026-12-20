@@ -33,7 +33,7 @@ Something goes in only if the loop breaks without it. "Break" means a stranger c
 
 Import of any kind is left out on purpose: recipes are typed. No paid feature is in the first release. *Decided 2026-12-19.*
 
-What each step contains is below. *Decided 2026-12-19. The reasons are in the sections that follow.*
+What each step contains is below. *Decided 2026-12-19, with parts and scaling added 2026-12-20. The reasons are in the sections that follow.*
 
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up and becomes its administrator and the owner of the first household.
 2. **Accounts and members.** Sign in with email and password. Three roles: owner, editor, read-only. The owner creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the owner, by email, or by a command on the server.
@@ -89,7 +89,8 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 - ricette ships a starter set of foods with aliases.
 - It is the project's own list, built from the owner's real ingredient lines, the US Department of Agriculture's public-domain food data and items drafted with AI, each checked before it ships.
-- The set holds 5,000 to 10,000 foods, with some national brands. *Decided 2026-12-20:* the brands are those of the United States only. They are kept as a set apart from the general foods, and a household can switch the set off, so another country's set can be added later without touching the foods. The owner refreshes the set at releases. Each food has the names it goes by, a parent where it has one, and a shopping section. The owner's lines hold about 3,900 distinct foods, more than half seen once, and most of the rare ones are a common food with a brand or variety in front, so the other names and parents matter as much as the count.
+- *Decided 2026-12-20.* The brands are those of the United States only. They are kept as a set apart from the general foods, and a household can switch the set off, so another country's set can be added later without touching the foods. The owner refreshes the set at releases.
+- The set holds 5,000 to 10,000 foods, with some national brands. Each food has the names it goes by, a parent where it has one, and a shopping section. The owner's lines hold about 3,900 distinct foods, more than half seen once, and most of the rare ones are a common food with a brand or variety in front, so the other names and parents matter as much as the count.
 
 ### Households and recipes
 
@@ -235,7 +236,9 @@ What each step contains is below. *Decided 2026-12-19. The reasons are in the se
 
 - Internationalisation is built in from the start: screen text goes through translation keys, and numbers, dates and unit names follow the locale.
 - Reading typed lines is driven by word lists per language from the start, so adding a language does not mean rewriting the matching.
-- The first release ships in English, covering American and British words and units. *Decided 2026-12-20:* names that differ between the two must not become two foods. Proposed, taken unless the owner objects: a food has one record and carries its names by usage (zucchini, courgette); a household picks its usage, sees that name, and a line typed with either name finds the same food. How a cup, a pint and a word with two meanings ("biscuit") are read belongs to the design item on units. A second language, Italian, is carried through the tests only, so the language machinery is proved. It is not offered to users until someone who speaks it has checked it.
+- The first release ships in English, covering American and British words and units. *Decided 2026-12-20:* names that differ between the two must not become two foods.
+- Proposed, taken unless the owner objects: a food has one record and carries its names by usage (zucchini, courgette); a household picks its usage, sees that name, and a line typed with either name finds the same food. How a cup, a pint and a word with two meanings ("biscuit") are read belongs to the design item on units.
+- A second language, Italian, is carried through the tests only, so the language machinery is proved. It is not offered to users until someone who speaks it has checked it.
 
 ## Later
 

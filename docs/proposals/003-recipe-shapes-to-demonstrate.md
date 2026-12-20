@@ -76,7 +76,7 @@ Multiplying these values out would give millions of combinations, most of them t
 | The same food | same unit · units that convert (g and kg) · units that don't (cups and grams) · one with an amount and one without · one a count and one a weight |
 | How well known | both lines labelled · one labelled and one text only · both text only, same words · both text only, different words for the same thing |
 | How specific | both general · one general and one a brand of it · two brands of one food |
-| Scaling | plan entry at the recipe's own servings · at a different number · a recipe with no servings |
+| Scaling | plan entry at the recipe's own servings · at a different number · a recipe with no number in its yield |
 | Parts | *later:* a line in a part scaled apart from its recipe |
 
 ## 2. The example recipes
@@ -136,7 +136,7 @@ These are the shopping-list cases. Each row plans two of the examples for the sa
 | 5 and 2 | A line with no amount, and a recipe with no ingredients. |
 | 4 at 4 servings and 4 again at 6 | One recipe planned twice at different sizes. |
 | *Later:* 6 with the crust at 1.5× | A part scaled apart from its recipe. |
-| 10 and anything | A recipe with no servings: the plan entry carries a multiplier in place of servings. |
+| 1 and anything | A recipe with no number in its yield: the plan entry carries a multiplier in place of servings. |
 
 ## 4. What each example must show
 
@@ -145,7 +145,7 @@ For every example, the design shows and the build tests these six views. The exa
 1. **The plain editor**, as first typed or pasted, before the cook has corrected anything.
 2. **The recipe page**, in the cook's own wording, with tentative and confirmed labels told apart without relying on colour.
 3. **Fixing one line**, by picking words and choosing what they are, with the keyboard alone and on a phone.
-4. **Scaled**, as a plan entry at half and at double the recipe's servings needs it, and on the recipe's page if that proposal in the roadmap stands, including lines that have no amount, lines that don't scale and amounts that come out awkward (a third of a cup, half an egg). The roadmap's Scaling section says how each is treated; lines flagged as not to be scaled wait on open question 5.
+4. **Scaled**, at half and at double the recipe's servings, as a plan entry needs it. Also on the recipe's page, if that proposal in the roadmap stands. Shown with lines that have no amount, lines that don't scale, and amounts that come out awkward (a third of a cup, half an egg). The roadmap's Scaling section says how each is treated; lines flagged as not to be scaled wait on open question 5.
 5. **On the shopping list**, alone and in the pairs of section 3, including what the list says it could not add up.
 6. **Exported**, as the recipe standard's JSON-LD with the plain ingredient list always present, and in the household export.
 
