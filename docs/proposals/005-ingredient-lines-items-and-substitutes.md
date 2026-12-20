@@ -125,7 +125,7 @@ These were written the plain way and not tuned. They are too slow to work out ea
 | Reading every line of a household | 230 ms | 133 ms | 39 ms |
 | Size with indexes | 99 MB | 153 MB | 70 MB |
 
-**Matching a typed ingredient to 17,842 names**
+**Matching a typed ingredient to 17,842 names** (the 10,000 items and their other names)
 
 | Way | Time a line | A name found |
 |---|---|---|

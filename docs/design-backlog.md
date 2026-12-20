@@ -129,3 +129,30 @@ Questions that need a decision before the work that depends on them. New items s
   - what the first release builds: the text, one amount with its unit, and the ingredient
 - Proof: the nine activities of proposal 005 run against the design's tables and give the right answer on every one of the 36 lines, with the five wrong answers of that test fixed.
 
+## Tests of the desired state, written ahead
+- Status: Proposed
+- Kind: idea
+- Trigger: the owner, 2026-12-20, after the tests in `docs/proposals/005-ingredient-lines-items-and-substitutes.md`.
+- Question: should ricette keep tests of where the product is meant to end up, most of them marked as expected to fail until their feature is in scope?
+- What the owner has said: "I'd also consider writing tests of the desired state with many of them marked as expected to fail until they are in scope."
+- The design must answer:
+  - what the tests are written against before the code exists: the 36 lines of proposal 005 and the answer each activity should give are data, and could be kept as data
+  - how a test is marked as not yet in scope, and what takes the mark off
+  - what happens when a decision changes and a written-ahead test is now wrong
+  - whether they count towards the coverage floor
+- Options: the lines and their expected answers kept as a data file that tests read, each activity switched on when it is built; or full tests written now against an interface that does not exist yet.
+
+## How the code is laid out, and what is built or borrowed
+- Status: Proposed
+- Kind: design
+- Trigger: the owner, 2026-12-20. Nothing yet says where code goes or when a shared part is made.
+- Question: what are ricette's rules for folders, modules, shared components, and choosing between a standard library and code of its own?
+- What the owner has said: "We also need some design guidelines about folder hierarchy, components, reusability, modules, mixins, standard libraries vs what we build ourselves."
+- The design must answer:
+  - the folder layout on the server and in the browser app, and what belongs in each
+  - when something becomes a shared component, who may change its contract, and where the list of them is kept
+  - where mixins and base classes are allowed, and where they are not
+  - the test for taking a library against writing the code: what it costs to keep, what it locks in, and who decides
+  - how the rules are checked, so they do not depend on being remembered
+- These rules belong in `docs/standards.md`, `docs/architecture.md` and `docs/components/`, none of which exists yet.
+
