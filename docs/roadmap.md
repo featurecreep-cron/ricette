@@ -144,10 +144,17 @@ How large the set is has not been settled. The measurement above bears on it: th
 
 *Decided 2026-12-19.*
 
-- The household export is one archive: ricette's own JSON, written down and versioned, with the pictures as ordinary image files. It holds everything the household has, history included, and members without their passwords.
-- Recipes in it use the recipe standard's field names, because ricette's fields already do. Nothing more is promised: ricette does not build exports shaped for other apps.
+- The household export is one archive, written down and versioned: each recipe as JSON-LD in the recipe standard with ricette's additions, the rest as JSON, and the pictures as ordinary image files. It holds everything the household has, history included, and members without their passwords.
+- Nothing more is promised: ricette does not build exports shaped for other apps.
 - A copy of the database is the installer's backup. The install guide describes it; the app does not build it.
 - A later import and restore read the same archive.
+
+### Roles
+
+*Decided 2026-12-19.*
+
+- A household starts with three roles: owner (who administers it), editor and read-only.
+- Finer-grained permissions are a paid feature.
 
 ### Languages
 
