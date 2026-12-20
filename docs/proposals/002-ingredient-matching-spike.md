@@ -52,7 +52,7 @@ Every line that starts with a number gave an amount. 59 lines had a unit and no 
 - A preparation word with no comma: "2 limes sliced".
 - Noise from the source: "1 w MINT SPRIG".
 
-In each, the error was in one part of the line.
+Each mistake was in the unit, the food or both. The amount was right in all 70 cooking lines.
 
 ### How many foods there are
 
@@ -60,7 +60,7 @@ The rules find the food text; they don't say which food it is. In every row belo
 
 | Grouping | Distinct foods | Cover 80% of lines | Cover 95% | Seen once |
 |---|---|---|---|---|
-| Otherwise as written | 3,860 | 1,147 | 3,098 | 2,376 |
+| No other change | 3,860 | 1,147 | 3,098 | 2,376 |
 | Describing words dropped ("fresh", "chopped", "unsalted") | 3,523 | 936 | 2,761 | 2,130 |
 | Last two words only | 2,451 | 524 | 1,689 | 1,278 |
 
@@ -68,14 +68,14 @@ More than half of the distinct foods appear on one line only. Many of those are 
 
 ## What this means
 
-1. Rules read the amount and the unit from English lines like these without AI.
-2. Finding the food is harder, because most distinct foods are rare. Covering 95% of these lines by listing foods would take around 3,000 entries.
+1. Rules read the amount from every sampled line and the unit from most, without AI.
+2. The rules did not say which food a line names. Most distinct foods are rare: a list covering 95% of these lines would need around 3,000 entries.
 3. Many rare foods are a common food with a brand, a variety or a describing word in front. Grouping on the last two words cut the distinct foods from 3,860 to 2,451.
-4. Each mistake seen was in one part of one line.
+4. Each mistake seen in the cooking lines was in the unit, the food or both, and never in the amount.
 
 ## Limits
 
-- About two thirds of these lines are cocktail ingredients, which are regular: a number, an ounce measure, a spirit. The cooking lines did worse (62 of 70, against 58 of 60 for the whole file), and a household that cooks more than it mixes should expect the lower figure.
+- About two thirds of these lines are cocktail ingredients, which are regular: a number, an ounce measure, a spirit. The cooking lines did worse (62 of 70, against 58 of 60 for the whole file).
 - The lines are one household's, in English, and many were imported from sites that write ingredients tidily.
 - Correctness was judged from 130 lines by one reader.
 - Nothing here tested another language.
