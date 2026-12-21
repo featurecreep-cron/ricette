@@ -243,7 +243,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 **Following the plan**
 
-- When the plan is changed, the list changes with it. How the new lines arrive, given the optional review, is open question 7. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
+- When the plan is changed, the list changes with it. *Decided 2026-12-20:* a recipe newly added to the plan, when a list is already made, offers to add its items to the list or to review them first. What is already on the list follows its plan entry without asking. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
 - What the cook does to the list by hand survives those changes. Lines the cook typed are never touched. A removed line stays removed. A ticked line stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
 **What a list line shows**
@@ -256,7 +256,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 - Where a recipe gives a range, the list adds up and shows the upper end. The line's detail shows the range.
 - The list shows the true sum and rounds nothing: "2½ lemons", "½ can (14 oz) coconut milk". Rounding to what is sold comes with purchase sizes and not before.
 - In the end the list is worked out from what is in the house, which needs the pantry. Until then the cook has the option to review, or not, what the plan is about to add. No line and no item carries a "don't buy" mark.
-- Adding to the list has an optional review step before the lines are written. *Proposed:* in it the cook drops what is already at home. See open question 7.
+- Adding to the list has an optional review step before the lines are written. *Proposed:* in it the cook drops what is already at home, and a line dropped there stays dropped when servings change. See open question 7.
 
 ### Export
 
@@ -271,7 +271,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 *Decided 2026-12-19.*
 
-- *Decided 2026-12-20.* Every account in a household is a member. Household admin is a role, and a member who holds it administers the household. The other roles are User and Viewer; both names are placeholders.
+- *Decided 2026-12-20.* Every account in a household is a member. Household admin is a role, and a member who holds it administers the household. More than one member can hold it, and giving it is a deliberate act. *Proposed:* the last household admin cannot be removed or lose the role. The other roles are User and Viewer; both names are placeholders.
 - A Viewer can't change the household's shared records: recipes, the plan, lists, settings. That includes ticking the shopping list. A Viewer can still keep what is personal to them.
 - Later: things personal to a member, such as their own lists of the household's recipes and their ratings. Every role can keep these. The model allows data that belongs to a member and not to the household.
 - Finer-grained permissions are a paid feature.
@@ -395,4 +395,4 @@ Each of these blocks the part of the model or the release it names.
 4. What are the remaining things called? Decided so far are under [Names](#names). Still to choose, from a range of options and with the kitchen as the picture: the two member roles, where User and Viewer are placeholders; the list's built-in groups, where category is a working name; the second way of grouping recipes besides tags; the plan's words (meal, "this week", the wish list); the signal for missing data; "tentative"; the word for the leftover words on a line, where descriptor is a working name; amount or quantity.
 5. Three ways of writing a line have no place in the model yet: alternatives that span lines ("either these two or that one"), a divided line that doesn't give its shares, and an amount per person and not per batch. Five answers in the 2026-12-20 tests were wrong and need the design to fix them. They are listed in proposal 005 under "Wrong answers". Because the first release now reads what changes shopping, the design of sizes and of forms (the backlog item "Similar foods and the forms a food is sold in") is needed before the first release's recipes are built.
 6. Does the line editor hold up on a real phone? Three throwaway editors kept labels on their words at a few milliseconds a keystroke in a desktop browser. None was tried with a phone's keyboard, its autocorrect, or a screen reader.
-7. When the plan changes after a list was made, how do the new lines reach the list, given the optional review before lines are written? This blocks the shopping list's design.
+7. A recipe added to the plan offers to add its items to the list or to review them. What happens when the cook ignores the offer, and does it appear when no list covers that day yet? This blocks the shopping list's design.
