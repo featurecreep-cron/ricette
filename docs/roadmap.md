@@ -273,7 +273,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 *Decided 2026-12-19.*
 
-- *Decided 2026-12-20.* Every account in a household is a member. Household admin is a role, and a member who holds it administers the household. More than one member can hold it, and giving it is a deliberate act. The other roles are User and Viewer; both names are placeholders. *Proposed:* the last household admin cannot be removed or lose the role.
+- *Decided 2026-12-20.* Every account in a household is a member. Household admin is a role, and a member who holds it administers the household. More than one member can hold it, and giving it is a deliberate act. The other roles are User and Viewer; both names are placeholders. A household always has a household admin: the only one cannot give up the role, be removed or delete their account until another member holds it (D102). If that person is gone for good, the ricette admin names a new one.
 - A Viewer can't change the household's shared records: recipes, the plan, lists, settings. That includes ticking the shopping list. A Viewer can still keep what is personal to them.
 - Later: things personal to a member, such as their own lists of the household's recipes and their ratings. Every role can keep these. The model allows data that belongs to a member and not to the household.
 - Finer-grained permissions are a paid feature.
