@@ -33,13 +33,13 @@ Something goes in only if the loop breaks without it. "Break" means a stranger c
 
 Import of any kind is left out on purpose: recipes are typed. No paid feature is in the first release. *Decided 2026-12-19.*
 
-What each step contains is below. *Decided 2026-12-19, with sections, scaling, what a line reads and the review before list lines are written added 2026-12-20. The reasons are below.*
+What each step contains is below. *Decided 2026-12-19, with sections, scaling, what a line reads, the question asked on adding a recipe, the review before list lines are written and help identifying items added 2026-12-20. The reasons are below.*
 
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up. They become the ricette admin, who runs the installation, and the household admin of the first household.
 2. **Accounts and members.** Sign in with email and password. Every account in a household is a member. A member's role is household admin, User or Viewer; the last two names are placeholders. The household admin creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the household admin, by email, or by a command on the server.
 3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. It reads what changes the shopping list: amounts, sizes, and words such as frozen or boneless. It also labels preparations such as chopped. One picture per recipe. Yield, times, author and source. Named sections. Scaling by a multiplier. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
-4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe or a line of text, with servings or a multiplier, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
-5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Lines typed by hand. Before the plan's lines are written to the list, the cook can review them, or not. Seen by category or by recipe. A ticked line leaves at once, with an undo and a row of recently bought lines. An open list refreshes itself every few seconds. Copy as text and print.
+4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe or a line of text, with servings or a multiplier, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo. Adding a recipe asks whether to add it to the shopping list.
+5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries added to it need, follows the plan, and keeps what the cook changed by hand. Where a recipe's lines have no item marked, the cook is helped to identify them or to confirm the app's choices, and can leave them as text. Lines typed by hand. Before the plan's lines are written to the list, the cook can review them, or not. Seen by category or by recipe. A ticked line leaves at once, with an undo and a row of recently bought lines. An open list refreshes itself every few seconds. Copy as text and print.
 6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
 
 ## Decisions that shape the model
@@ -238,13 +238,13 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 **What a list covers**
 
-- A shopping list covers the days of the plan that the cook picks, any days and not only a run of them. It adds up what each day's entries need and stays linked to them. A day belongs to one list at most.
+- A shopping list covers the days of the plan that the cook picks, any days and not only a run of them. It adds up what the entries the cook added to it need, and stays linked to them. How an entry the cook said no to is added later is for the design. A day belongs to one list at most.
 - A list can also be made by hand, with no link to the plan.
 - The first release builds one list that follows the plan. Several lists, hand-made lists and grouping by shop come later; the model is designed for them now.
 
 **Following the plan**
 
-- What is on the list changes with its plan entry without asking: changing an entry's date or servings adjusts the list, and removing an entry removes what it added. *Decided 2026-12-20:* adding a meal to the plan asks whether to add it to the shopping list, and whether to review the list first. This is structure offered at the moment it pays off, and saying no is an answer. Where the recipe's ingredient lines have no item marked, a screen helps the cook identify the items or confirm the provisional choices. *Proposed:* that screen can be skipped, and a line with no item goes on the list as its text; it shows only the lines that need it, and a line confirmed once is not shown again. *Proposed:* the question is asked only when a list already covers that day, and adding everything is one tap.
+- What is on the list changes with its plan entry without asking: changing an entry's date or servings adjusts the list, and removing an entry removes what it added. *Decided 2026-12-20:* adding a recipe to the plan asks whether to add it to the shopping list, and whether to review the list first. The question must be answered, and its defaults do most of the work. Where the recipe's ingredient lines have no item marked, the cook is helped to identify the items or to confirm the provisional choices. This is in the first release: data or free text, at the cook's discretion, is what sets ricette apart. How the question and that help look is not designed yet. *Proposed, for that design:* identifying can be skipped, and a line with no item goes on the list as its text; only the lines that need it are shown; a line confirmed once is not shown again; the question is asked only when a list already covers that day.
 - What the cook does to the list by hand survives those changes. Lines the cook typed are never touched. A removed line stays removed. A ticked line stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
 **What a list line shows**
