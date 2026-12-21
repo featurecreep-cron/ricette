@@ -36,10 +36,10 @@ Import of any kind is left out on purpose: recipes are typed. No paid feature is
 What each step contains is below. *Decided 2026-12-19, with sections, scaling, what a line reads and the review of new list lines added 2026-12-20. The reasons are below.*
 
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up. They become the ricette admin, who runs the installation, and the household admin of the first household.
-2. **Accounts and members.** Sign in with email and password. A household has members, one of whom is the household admin, and each other member is a User or a Viewer; both names are placeholders. The household admin creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the household admin, by email, or by a command on the server.
+2. **Accounts and members.** Sign in with email and password. Every account in a household is a member. A member's role is household admin, User or Viewer; the last two names are placeholders. The household admin creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the household admin, by email, or by a command on the server.
 3. **Recipes.** Typed or pasted: a title, ingredient lines and a method are enough. Drinks are recipes like any other. The app labels what it can read in each line, and the cook can correct a line by picking words. It reads what changes the shopping list: amounts, sizes, and words such as frozen or boneless. One picture per recipe. Yield, times, author and source. Named sections. Scaling by a multiplier. Tags, in a tree, with a starting set. One search box over titles, ingredient text and tags.
 4. **The plan.** A week starting yesterday and a rolling list of days. An entry is a recipe or a line of text, with servings or a multiplier, on a day, optionally in a meal, with several dishes to a meal. Add from a day or from the recipe; move, copy, note, undo.
-5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Lines typed by hand. Lines the plan has just added can be reviewed, or not. Seen by category or by recipe. A ticked line leaves at once, with an undo and a row of recently bought lines. An open list refreshes itself every few seconds. Copy as text and print.
+5. **The shopping list.** One list covering the days the cook picks. It adds up what the entries need, follows the plan, and keeps what the cook changed by hand. Lines typed by hand. Before the plan's lines are written to the list, the cook can review them, or not. Seen by category or by recipe. A ticked line leaves at once, with an undo and a row of recently bought lines. An open list refreshes itself every few seconds. Copy as text and print.
 6. **Export.** One archive: recipes as JSON-LD, the rest as JSON, pictures as image files.
 
 ## Decisions that shape the model
@@ -49,8 +49,8 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 *Decided 2026-12-20.*
 
 - The picture behind the names is the household's kitchen. The names as a whole are not approved yet. These are.
-- A **household** has **members**. One of them is the **household admin**. What a member may do is a role, held apart from membership.
-- Every other member's role is **User** or **Viewer**. Both names are placeholders.
+- A **household** has **members**. A member is an account. What a member may do is a role, held apart from membership.
+- The roles are **household admin**, **User** and **Viewer**. User and Viewer are placeholders.
 - The person who runs the installation is the **ricette admin**.
 - The running copy has no name of its own on screen: it is "ricette". "Server" is used only for the machine, in the install guide.
 - A named block of a recipe is a **section**. It can be a thing (the crust) or a phase (the marinade, the cooking, the assembly).
@@ -118,7 +118,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 - A substitute is something that can stand in for an ingredient. There are three kinds:
   - **By the tree.** A brand stands in for its item. One kind stands in for another where their parent says so. Nothing is stored for these but the tree.
-  - **Universal.** A rule kept on an item, which holds in every recipe that uses the item. *Proposed:* it also holds for anything under the item, and the nearest rule comes first.
+  - **Universal.** A rule kept on an item, which holds in every recipe that uses the item. It also holds for the items under it: a rule on butter works for unsalted butter. *Proposed:* the nearest rule comes first.
   - **Recipe-specific.** A rule that holds in one recipe, from the recipe's own words ("butter or margarine"). It is kept on the ingredient line that names it.
 - A universal and a recipe-specific substitute are the same kind of record: for this much of an item, use these items in these amounts, with a note ("leave out other salt"). Two things together can stand in for one (milk and lemon juice for buttermilk). *The shape is the one tested in proposal 005; the design may change it.*
 - The tree runs one way by itself: a more specific item covers a line that asks for a general one. Unsalted butter is butter.
@@ -187,7 +187,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 - A line with no amount ("salt and pepper") is shown as typed at every scale, with no mark. It goes on the shopping list once, with no amount.
 - *Decided 2026-12-20.* A line whose amount the app could not read ("a couple handfuls spinach") is shown as typed and, when the recipe is scaled, carries the signal described under [When data is missing](#when-data-is-missing).
 - A scaled amount is the true figure, written as a kitchen fraction: half of one egg is ½ egg. Where a smaller unit gives a neat figure the app steps down, so ⅛ cup is shown as 2 tbsp. The app does not round the recipe. The line as typed stays one tap away.
-- *Decided 2026-12-20.* Every amount on a line scales together: "1 cup (227g)" doubled is 2 cups and 454 g. Words do not scale. *Proposed, from the tests:* the size of each one does not scale, so "2 (15 oz) cans" doubled is 4 cans of 15 oz.
+- *Decided 2026-12-20.* Every amount on a line scales together: "1 cup (227g)" doubled is 2 cups and 454 g. Words do not scale. The size of each one does not scale: "2 (15 oz) cans" doubled is 4 cans of 15 oz.
 - *Decided 2026-12-20.* The cook can mark one amount "keep as written", so scaling leaves it alone ("1 bay leaf"). The model holds the mark from the start. The control to set it comes after the first release.
 
 **Times**
@@ -226,7 +226,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 *Decided 2026-12-19.*
 
-- A line typed onto a list is plain text. It never has to match an item ricette knows.
+- A line typed onto a list is plain text. It never has to be an item in the model.
 - A list line shows which recipes it is needed for.
 - The list can be seen two ways. By category, which is how it opens: a short built-in set (produce, dairy, meat and fish, bakery, tins and dry goods, frozen, drinks, household, other), where each starter item carries its category, a line the app can't place goes under "other", and moving a line is remembered for those words. By recipe: each dish's lines together, each showing that dish's share.
 - A ticked line leaves the list at once. An undo is offered for a few seconds. A collapsed row at the foot of the list shows how many lines were bought recently; opening it shows them, and tapping one puts it back.
@@ -256,7 +256,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 - Where a recipe gives a range, the list adds up and shows the upper end. The line's detail shows the range.
 - The list shows the true sum and rounds nothing: "2½ lemons", "½ can (14 oz) coconut milk". Rounding to what is sold comes with purchase sizes and not before.
 - In the end the list is worked out from what is in the house, which needs the pantry. Until then the cook has the option to review, or not, what the plan has just added. No line and no item carries a "don't buy" mark.
-- *Proposed, for the shopping list's design:* lines the plan has just added are marked as new, the cook can go through them and drop what is already at home, and nothing waits on that review.
+- Adding to the list has an optional review step before the lines are written, where the cook can drop what is already at home. How this meets a list that follows the plan, when the plan changes after the list was made, is not decided.
 
 ### Export
 
@@ -271,7 +271,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 *Decided 2026-12-19.*
 
-- A household has members. One of them is the household admin, who administers it. Every other member's role is User or Viewer; both names are placeholders.
+- Every account in a household is a member. Household admin is a role, and a member who holds it administers the household. The other roles are User and Viewer; both names are placeholders.
 - A Viewer can't change the household's shared records: recipes, the plan, lists, settings. That includes ticking the shopping list. A Viewer can still keep what is personal to them.
 - Later: things personal to a member, such as their own lists of the household's recipes and their ratings. Every role can keep these. The model allows data that belongs to a member and not to the household.
 - Finer-grained permissions are a paid feature.
