@@ -63,7 +63,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 *Decided 2026-12-20.*
 
-- ricette has one signal, the same on every screen, for "this isn't right": the action just taken needed data, and there is none. Scaling a line whose amount couldn't be read shows it.
+- ricette has one signal, the same on every screen, for "this isn't right": the action just taken needed data, and there is none. Scaling a line whose amount couldn't be read shows it. The signal reports what was skipped. It does not ask for anything, and the action still finishes.
 - As the second principle says, the fix is easy from where the signal is shown.
 - A blank left on purpose never shows it. A line that says only "salt" has no amount because the cook gave none, and nothing is wrong.
 - What the signal looks like and what it is called are for the design.
@@ -86,7 +86,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 - Joining words carry no data of their own: "preferably", "such as", "or", "from", "and". They show how the other words relate.
 - "Divided" means the line is used in more than one place. The line stays as typed and the shopping list sees one amount; a step can show its share.
 - A heading typed among the lines ("For the sauce:") is a section, not a line.
-- Data the app worked out and nobody has confirmed is **tentative**, and is shown differently from confirmed data.
+- Data the app worked out and nobody has confirmed is **tentative**, and is shown differently from confirmed data. Every feature uses tentative data just as it uses confirmed data.
 - The app tries to read a line when it is typed, and again whenever it learns something new. It never blocks a save.
 - Editing is by picking: select one or more words and choose what they are, or move a label from one kind to another. Colour is never the only sign of a label's kind, and every action works without dragging.
 - A feature that needs data a line lacks says so where the cook is, and the line can be fixed there.
@@ -110,7 +110,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
   - On a line, the app matches the most specific item it knows. A word that names one of that item's forms is read as the form. A word for what the cook does, or for how it should be when used, is a preparation, unless it changes what is bought (toasted, as in toasted almonds), when it belongs to the item. Every other word stays in the cook's text. No combination of words ever creates an item.
   - Items near each other in the tree, and forms of one item, are mostly interchangeable in cooking. The tree is used for that nearness: in search, on the shopping list, and later for the pantry and for [substitutes](#substitutes).
   - The shopping list adds lines up only when the item and the form are the same, and shows the rest side by side.
-- An item has aliases. When a typed name is close to an item the household already has, the app suggests that item, and the answer is remembered as an alias. The aim is an items list with no junk in it.
+- An item has aliases. When a typed name is close to an item the household already has, the app suggests that item, and the answer is remembered as an alias. The suggestion can be ignored, and the line is saved as typed either way. The aim is an items list with no junk in it.
 - *Decided 2026-12-20.* Things that are bought and used up but not eaten (skewers, baking paper) are items too, of the type supply. They go on a shopping list like any ingredient.
 
 ### Substitutes
@@ -244,7 +244,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 **Following the plan**
 
-- What is on the list changes with its plan entry without asking: changing an entry's date or servings adjusts the list, and removing an entry removes what it added. *Decided 2026-12-20:* a recipe newly added to the plan, when a list is already made, offers to add its items to the list or to review them first, and the cook answers the offer before going on. *Proposed:* the offer appears only when a list already covers that day, and adding everything is one tap.
+- What is on the list changes with its plan entry without asking: changing an entry's date or servings adjusts the list, and removing an entry removes what it added. *Decided 2026-12-20:* adding a meal to the plan asks whether to add it to the shopping list, and whether to review the list first. This is structure offered at the moment it pays off, and saying no is an answer. Where the recipe's ingredient lines have no item marked, a screen helps the cook identify the items or confirm the provisional choices. *Proposed:* that screen can be skipped, and a line with no item goes on the list as its text; it shows only the lines that need it, and a line confirmed once is not shown again. *Proposed:* the question is asked only when a list already covers that day, and adding everything is one tap.
 - What the cook does to the list by hand survives those changes. Lines the cook typed are never touched. A removed line stays removed. A ticked line stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
 **What a list line shows**
