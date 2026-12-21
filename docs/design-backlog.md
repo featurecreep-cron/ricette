@@ -1,6 +1,6 @@
 # Design backlog
 
-Questions that need a decision before the work that depends on them. New items start as Proposed. Only the owner marks an item Ready or changes the order. The first Ready item is designed next. Items written before 2026-12-20 say "food" for what is now an item or an ingredient, and "note" for what is now called a descriptor, a working name.
+Questions that need a decision before the work that depends on them. New items start as Proposed. Only the owner marks an item Ready or changes the order. The first Ready item is designed next. Items written before 2026-12-20 say "food" for what is now an item or an ingredient, and "note" for words that are now part of the item, a preparation, or the cook's text.
 
 ## How units work
 - Status: Proposed
