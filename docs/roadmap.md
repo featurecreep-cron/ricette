@@ -33,7 +33,7 @@ Something goes in only if the loop breaks without it. "Break" means a stranger c
 
 Import of any kind is left out on purpose: recipes are typed. No paid feature is in the first release. *Decided 2026-12-19.*
 
-What each step contains is below. *Decided 2026-12-19, with sections, scaling, what a line reads and the review of new list lines added 2026-12-20. The reasons are below.*
+What each step contains is below. *Decided 2026-12-19, with sections, scaling, what a line reads and the review before list lines are written added 2026-12-20. The reasons are below.*
 
 1. **Install.** Docker Compose, from the README. The first person to open the installation sets it up. They become the ricette admin, who runs the installation, and the household admin of the first household.
 2. **Accounts and members.** Sign in with email and password. Every account in a household is a member. A member's role is household admin, User or Viewer; the last two names are placeholders. The household admin creates a member's account, or the app emails an invitation where email is set up. A forgotten password is reset by the household admin, by email, or by a command on the server.
@@ -55,7 +55,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 - The running copy has no name of its own on screen: it is "ricette". "Server" is used only for the machine, in the install guide.
 - A named block of a recipe is a **section**. It can be a thing (the crust) or a phase (the marinade, the cooking, the assembly).
 - What a recipe line names is an **ingredient**, and the line is an **ingredient line**. "Food" is not used on screen.
-- An **item** is a thing a household buys or uses: butter, skewers. In a recipe it is an ingredient. What is on a shopping list is an item, and it can also be just words the cook typed. An item has a type: an ingredient is eaten; a supply is used up and not eaten (skewers, baking paper). Equipment and tools can be further types later.
+- An **item** is a thing a household buys or uses: butter, skewers. In a recipe it is an ingredient. What is on a shopping list is usually an item; a line the cook typed can stay as plain words. An item has a type: an ingredient is eaten; a supply is used up and not eaten (skewers, baking paper). Equipment and tools can be further types later.
 - An **aisle** is a real aisle of a shop ("1A"). Shops and their aisles are in the Later table. Items have an order and a group within an aisle. The list's built-in groups (produce, dairy) are called categories here, as a working name.
 - A recipe has four times: prep, cook, waiting and total.
 
@@ -226,7 +226,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 *Decided 2026-12-19.*
 
-- A line typed onto a list is plain text. It never has to be an item in the model.
+- A line typed onto a list is plain text. It never has to be an item in the model. *Decided 2026-12-20.*
 - A list line shows which recipes it is needed for.
 - The list can be seen two ways. By category, which is how it opens: a short built-in set (produce, dairy, meat and fish, bakery, tins and dry goods, frozen, drinks, household, other), where each starter item carries its category, a line the app can't place goes under "other", and moving a line is remembered for those words. By recipe: each dish's lines together, each showing that dish's share.
 - A ticked line leaves the list at once. An undo is offered for a few seconds. A collapsed row at the foot of the list shows how many lines were bought recently; opening it shows them, and tapping one puts it back.
@@ -243,7 +243,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 **Following the plan**
 
-- When the plan is changed, the list changes with it. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
+- When the plan is changed, the list changes with it. How the new lines arrive, given the optional review, is open question 7. Changing an entry's date or servings adjusts the list, and removing an entry removes what it added.
 - What the cook does to the list by hand survives those changes. Lines the cook typed are never touched. A removed line stays removed. A ticked line stays ticked, and if the plan later needs more, only the extra shows as still to buy. An amount the cook changed is kept, and the line shows that the plan now differs.
 
 **What a list line shows**
@@ -255,8 +255,8 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 - A list never changes what a recipe says. Replacing a line with a substitute writes the choice to the plan entries that needed it.
 - Where a recipe gives a range, the list adds up and shows the upper end. The line's detail shows the range.
 - The list shows the true sum and rounds nothing: "2½ lemons", "½ can (14 oz) coconut milk". Rounding to what is sold comes with purchase sizes and not before.
-- In the end the list is worked out from what is in the house, which needs the pantry. Until then the cook has the option to review, or not, what the plan has just added. No line and no item carries a "don't buy" mark.
-- Adding to the list has an optional review step before the lines are written, where the cook can drop what is already at home. How this meets a list that follows the plan, when the plan changes after the list was made, is not decided.
+- In the end the list is worked out from what is in the house, which needs the pantry. Until then the cook has the option to review, or not, what the plan is about to add. No line and no item carries a "don't buy" mark.
+- Adding to the list has an optional review step before the lines are written. *Proposed:* in it the cook drops what is already at home. See open question 7.
 
 ### Export
 
@@ -271,7 +271,7 @@ What each step contains is below. *Decided 2026-12-19, with sections, scaling, w
 
 *Decided 2026-12-19.*
 
-- Every account in a household is a member. Household admin is a role, and a member who holds it administers the household. The other roles are User and Viewer; both names are placeholders.
+- *Decided 2026-12-20.* Every account in a household is a member. Household admin is a role, and a member who holds it administers the household. The other roles are User and Viewer; both names are placeholders.
 - A Viewer can't change the household's shared records: recipes, the plan, lists, settings. That includes ticking the shopping list. A Viewer can still keep what is personal to them.
 - Later: things personal to a member, such as their own lists of the household's recipes and their ratings. Every role can keep these. The model allows data that belongs to a member and not to the household.
 - Finer-grained permissions are a paid feature.
@@ -395,3 +395,4 @@ Each of these blocks the part of the model or the release it names.
 4. What are the remaining things called? Decided so far are under [Names](#names). Still to choose, from a range of options and with the kitchen as the picture: the two member roles, where User and Viewer are placeholders; the list's built-in groups, where category is a working name; the second way of grouping recipes besides tags; the plan's words (meal, "this week", the wish list); the signal for missing data; "tentative"; the word for the leftover words on a line, where descriptor is a working name; amount or quantity.
 5. Three ways of writing a line have no place in the model yet: alternatives that span lines ("either these two or that one"), a divided line that doesn't give its shares, and an amount per person and not per batch. Five answers in the 2026-12-20 tests were wrong and need the design to fix them. They are listed in proposal 005 under "Wrong answers". Because the first release now reads what changes shopping, the design of sizes and of forms (the backlog item "Similar foods and the forms a food is sold in") is needed before the first release's recipes are built.
 6. Does the line editor hold up on a real phone? Three throwaway editors kept labels on their words at a few milliseconds a keystroke in a desktop browser. None was tried with a phone's keyboard, its autocorrect, or a screen reader.
+7. When the plan changes after a list was made, how do the new lines reach the list, given the optional review before lines are written? This blocks the shopping list's design.

@@ -68,7 +68,7 @@ Questions that need a decision before the work that depends on them. New items s
 - Status: Proposed
 - Kind: design
 - Trigger: the owner decided that a person can delete their account and that their recipes stay with the household. The password-reset log blocks deleting the people it names.
-- Question: what happens to a household admin's household, to authorship shown on recipes, and to the log?
+- Question: what happens to the household they administer, to authorship shown on recipes, and to the log?
 
 ## Recipes used inside other recipes
 - Status: Proposed
