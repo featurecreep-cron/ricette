@@ -3,7 +3,7 @@
 
 ## P1. Using ricette shouldn't feel like work
 Nobody has to tidy, confirm or fill in data in order to use ricette. Where data is missing, a feature does what it can, and ricette offers easy nudges that improve the data a little at a time. Detailed control of the data is always available for those who want it.
-Rationale: casual users are likely to find forced data management annoying.
+Rationale: people who cook casually are likely to find forced data management annoying.
 Implications: everything beyond the plain text of a recipe is optional, and features still work without it. ricette offers structure when it would help with what the cook is doing, and doesn't ask for it beforehand.
 
 ## P2. What the cook typed is kept as typed

@@ -10,9 +10,9 @@ Advantage: ricette has a reason to exist beside the established recipe apps.
 Metric: in what people write about ricette in its first year, the reason given most often for choosing it is that it works from plain text.
 
 ## G3. People who run their own software adopt ricette
-Advantage: enough users to find the bugs and say what is missing.
+Advantage: enough people using it to find the bugs and say what is missing.
 Metric: 500 GitHub stars and 10,000 image downloads within a year of the first release.
 
 ## G4. One person can keep ricette maintained
-Advantage: releases keep coming, so users can rely on it.
+Advantage: releases keep coming, so households can rely on it.
 Metric: every scheduled release ships on its date for a year, with no release skipped.

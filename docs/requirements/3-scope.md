@@ -21,3 +21,4 @@ ricette covers one household's path from a recipe to the store: keeping recipes,
 - Household chores and tasks.
 - Splitting or settling shared expenses.
 - Keeping devices in step with no ricette server between them.
+- Requiring an amount or a unit on an ingredient line. What was typed is enough.

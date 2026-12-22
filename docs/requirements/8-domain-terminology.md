@@ -32,7 +32,7 @@
 | role | What a member may do in a household: household admin, editor or viewer. | permission level |
 | servings | How many portions a recipe makes, or a plan entry is for. | portions |
 | shopping category | One of the groups a shopping list is sorted into, such as produce or dairy. | department, label, category on its own |
-| shopping list | A household's list of what to buy, made from the meal plan and from what members add. | grocery list |
+| shopping list | A household's list of what to buy. Members add to it, from the meal plan or by hand. | grocery list |
 | shopping list line | One thing to buy on the shopping list. A word for documents and code; a screen says "item". | entry, list item |
 | starter set | The items, aliases, shopping categories, units, tags and meals ricette ships with. | defaults, seed data |
 | store | A place where a household buys what is on its shopping list, such as a supermarket, a market or a butcher. | supermarket |
