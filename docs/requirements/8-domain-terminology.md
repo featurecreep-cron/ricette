@@ -39,6 +39,6 @@
 | substitute | An item that can stand in for an ingredient. | replacement |
 | supply | An item that is bought and used up but not eaten, such as skewers or baking paper. | |
 | tag | A word put on a recipe to group it, such as a cuisine, a course or a diet. | keyword, label |
-| viewer | The role of a member who can read what the household shares and tick shopping list lines off, and can change nothing else. | read-only user |
+| viewer | The role of a member who can read what the household shares and can change nothing. | read-only user |
 | waiting | Time in a recipe when nothing needs doing, such as marinating or resting. | inactive time |
 | yield | What a recipe makes, as written, such as "4 servings" or "24 cookies". | |
