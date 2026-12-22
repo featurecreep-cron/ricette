@@ -2,6 +2,7 @@
 name = "ricette"
 version = "0.0.0"
 description = "Self-hosted recipe and household food management"
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "django>=6.0,<6.2",
