@@ -30,7 +30,7 @@ The last column lists words not to write for the term. A definition that ends "N
 | meal | The part of one day on the meal plan that holds that day's plan entries of one meal type, such as Tuesday's dinner. Not the meal type. | |
 | meal plan | A household's calendar of what it means to cook and eat on which day. | menu |
 | meal type | One of the parts a household divides its days into, such as dinner. The household keeps the list. Not the meal, which is on one day. | |
-| member | A user who belongs to a household. One user can be a member of several households. | |
+| member | A user who belongs to a household. After the first release, one user can be a member of several households. | |
 | nudge | A small prompt, shown where missing data is met, that lets a member add it in one step. For documents and code; a screen shows the prompt itself. | warning, alert |
 | package | What an item comes in, with its size where the ingredient line gives one: the can in "1 (14.5 oz) can diced tomatoes", a jar, a bunch, a stick. Not the unit. | |
 | pick list | The items offered when a recipe is written. The member chooses which type of item it offers, and it starts on ingredient. | |

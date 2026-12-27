@@ -8,7 +8,7 @@ The goals decide what is worked on next; the principles decide how it is done. W
 4. A request that changes no count waits, however many people ask for it. Any new feature meets the last count of G3, so that count alone is no reason to choose one.
 
 The project does not pursue:
-- growth paid for with advertising;
+- growth through advertising;
 - income from showing advertising, or from passing on what households keep in ricette;
 - custom from restaurants or commercial kitchens;
 - an audience for recipes made public.

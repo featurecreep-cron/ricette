@@ -67,4 +67,4 @@ AI comes once everything under "Next after the first release" is complete. A hou
 - Keeping an installation reachable. The certificate, the reverse proxy and where the backup file is kept are the ricette admin's.
 - Signing a household up for a hosted ricette. Whoever hosts it does that.
 
-A request that none of these lists names and none of these reasons refuses is not a no. It joins the Backlog, the list of features ricette might have, which promises nothing until the goals choose one.
+A request that is not on these lists, and that none of these reasons refuses, joins the Backlog, the list of features ricette might have. Being on it promises nothing until the goals choose it.
