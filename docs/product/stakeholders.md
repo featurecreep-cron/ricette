@@ -1,7 +1,7 @@
 # Stakeholders
 > Who has a stake in the product, in priority order, with their concerns, influence and interest. For whoever writes a requirement, to know whose need it is and which comes first.
 
-Status: in review
+Status: accepted
 
 In priority order: when needs conflict, the higher row comes first. No need justifies exposing or losing a household's data. The maintainer decides, by this order.
 
@@ -19,4 +19,4 @@ In priority order: when needs conflict, the higher row comes first. No need just
 | Contributor | Offers code, translations or documentation | Clear standards and decisions | Low | High |
 | Maintainer | Designs, builds and supports ricette | Manageable upkeep, a clear scope | High | High |
 
-Decisions: D41, D74, D207.
+Decisions: D41, D74, D207, D208.
