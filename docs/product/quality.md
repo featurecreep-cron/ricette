@@ -1,7 +1,7 @@
 # Quality requirements
 > The how well to the what: qualities that hold for many or all features, each a scenario with a measure, what it applies to and how it is checked. For whoever designs or builds anything, and the reviewer, on every change.
 
-Status: accepted
+Status: draft
 
 These qualities matter most, in order:
 1. What a household keeps is never lost, and never shown to another household it did not share with. This gives way to nothing.

@@ -1,7 +1,7 @@
 # Stakeholders
 > Who has a stake in the product, most important first: the role, what it wants, what it decides or can block, and what the project needs from it. For whoever writes a requirement, to know whose need it is and who decides.
 
-Status: accepted
+Status: draft
 
 People keep recipes in bookmarks, on paper, in phone notes or in an app, and the shopping list somewhere else. Where all of it is plain text, nothing adds up and nothing can be found across recipes. Where an app does those things, somebody has to look after what is in it. One person takes that on, and carries everyone else's lists into it.
 
