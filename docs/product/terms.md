@@ -1,7 +1,7 @@
 # Terms
 > The product's own words, each with one agreed definition, in alphabetical order. Screens, documents and code use these words, and no other word for the same thing. For everyone who writes anything.
 
-Status: in review
+Status: accepted
 
 ## How we choose words
 ricette's words are light and plain. They sound like what people say in a kitchen or a store, and they suggest rather than demand: a nudge can be ignored. On a screen, use the standard words of websites and no conversational labels. A word gets a row if it belongs to cooking, planning or shopping, names a feature, or could be taken for something else.
