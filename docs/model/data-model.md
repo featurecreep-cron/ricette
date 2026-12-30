@@ -54,6 +54,8 @@ The numbers are those in the drawing. The example is a recipe for 4 that is plan
 | `Step` | One step of the method | Recipes |
 | `Photo` | A photo of the dish or of a step | Recipes |
 | `RecipeTag` | One tag on one recipe | Recipes |
+| Rating | A member's score for a recipe. How this is stored is not designed yet | Recipes |
+| Cooking history | One time a recipe was cooked, with its day. How this is stored is not designed yet | Recipes |
 | `RecipeOpening` | When a member last opened a recipe. Not settled, see open question 3 | Recipes |
 | `IngredientLine` | One line of the ingredients, as it arrived | Ingredient lines |
 | `Ingredient` | One item a line names. "Salt and pepper" has two | Ingredient lines |
@@ -98,7 +100,7 @@ The numbers are those in the drawing. The example is a recipe for 4 that is plan
 | `Backup` | One backup of the whole installation | Installation |
 
 ## After the first release
-These are not in the drawing. Each adds tables that refer to the ones above. Other later features are in [Scope](../product/scope.md).
+Of the tables above, `Invitation`, `RoleNotice`, `IngredientChoice` and Kept for later are for features of the second release. The following are not in the drawing, and each adds tables that refer to the ones above. Other later features are in [Scope](../product/scope.md).
 - **Substitutes:** what can stand in for what, such as milk and lemon juice for buttermilk. Their storage is designed now, in Substitutes.
 - **Volume to weight** for an item, such as ounces in a cup of flour (Ingredient lines).
 - **In stock:** what the household has at home.
@@ -110,4 +112,4 @@ These are not in the drawing. Each adds tables that refer to the ones above. Oth
 3. **`RecipeOpening`:** does the app show the recipes a member opened last? If not, this table is left out.
 4. **`MissingInformation`:** may ricette keep the text from a web page that an import could not place, until a member answers? Nothing of the page is kept besides the recipe and its address. Assumed so far is that only what is missing is recorded, without any text. If that is not needed either, this table is left out.
 
-Decisions: D45, D66, D77, D87, D98, D100, D123, D124, D138, D158, D162, D163, D168, D172, D183. Assumed: D136, D150, D154, D157.
+Decisions: D45, D66, D77, D87, D98, D100, D123, D124, D138, D158, D162, D163, D168, D172, D183, D203. Assumed: D136, D150, D154, D157.
