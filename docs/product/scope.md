@@ -1,78 +1,114 @@
 # Scope
-> The product and every neighbour it deals with, person or system, with what passes between them: the line between what the product decides and what it has to live with. For anyone deciding whether something is the product's job.
+> What is in this release and what is not; every person or system the product deals with, and what passes between them; what the product will never do. For anyone deciding whether something is to be built now, or at all.
 
-Status: draft
+Status: in review
 
-## The first release
-It is for the United States only: American words and items, and the units American recipes use, grams and millilitres among them.
-- Getting ricette running: install it and open it for the first time, which makes that person the ricette admin and the first household admin. As ricette admin: upgrade it; change its settings on a page, where a setting given in the environment overrides the page; turn on a check for newer versions; add another household; make any member a household admin; see installation health; back it up and restore it.
-- Joining a household: sign in with a password, a passkey or a one-time code sent by email; add or invite a member, give a role, leave or be removed, delete one's own account; get back in after a forgotten password, by email or, where there is none, only through a ricette admin. A household admin decides who is in. The recipes a member added stay when the member goes.
-- Keeping a recipe: type it, paste it whole, import it from its web address or the page being read, or import one or many from a file; see a possible duplicate; add an introduction, recipe parts, pictures of the dish and of a step, servings, a yield, a source, prep time, cook time, waiting and total time; change it, delete it, and bring a deleted one back.
-- Ingredient lines: put right what ricette read; choose between two items a recipe names, as in "chicken or beef", for the recipe or for one plan entry.
-- Items and other lists: start from the starter set; open a page each for items, units, forms, tags, shopping categories and meal types; sort and filter the items, put one item or tag under another, and merge two that are the same.
-- Finding a recipe: search by title, item or tag, misspelt or not; filter to recipes with, or without, several items or tags.
-- Cooking: scale a recipe, keep the screen on, mark an ingredient line or a step as done, and on a phone take a quick look at the ingredients of the step in hand.
-- Planning: put a recipe, an item such as chicken, or typed text on a day or in a week without a day, in a meal or in none; move, copy or remove one plan entry or a whole meal; choose the day a week starts on.
-- Making the shopping list: add planned recipes and items, as they are planned or later; add anything by hand, eaten or not, such as baking paper; paste a whole list. What a planned recipe added follows changes to the recipe and the meal plan until it is ticked. Amounts of one item in the same form and package add up when both are volumes, both weights or both counts.
-- Shopping: see the shopping list by shopping category or by recipe, filter it, tick one shopping line or all that are shown, keep one for later or for a special trip, shop at the same time as another member, copy it or print it.
-- On every page: open help, undo the last change made on this device, and go on making changes on an open page while the connection is gone, which are sent when it is back.
-- An export for another recipe app: a household admin exports every recipe, an editor the ones they added.
+## In this release
+A household can keep its recipes, plan its week, make a shopping list and shop from it. This release is for the United States only.
 
-A viewer reads the household's recipes, meal plan and shopping list, and cannot change or export them. Scaling and marks made while cooking are each person's own, a viewer's too.
+### Running ricette
+- F1: Install ricette and create the first household in the browser
+- F2: Upgrade to a new version and keep all data
+- F3: Back up everything and restore it
 
-## Later
-The order of the lists here is the plan; the goals order what is inside a list and what is not on this page.
+### Members
+- F4: Sign in with a user name and password; an email address is optional
+- F5: Add members, and make each an admin, editor or viewer
+- F6: Get back in after forgetting a password
+- F7: Leave a household, or remove a member
 
-Next after the first release:
-- moving from another recipe app with everything built up there, such as ratings and items, which ricette can read from the app itself, where a file brings only recipes;
-- a view made for cooking;
-- a shopping list that opens with no connection;
-- ratings and the cooking history.
+### Recipes
+- F8: Type or paste a recipe
+- F9: Import a recipe from its web address
+- F10: Import a recipe from the page open in the browser
+- F11: Import recipes from a file
+- F12: Add a photo, an introduction, servings, a yield, times, an author and a source
+- F13: Change or delete a recipe, and restore a deleted one
+- F14: Correct what ricette read in an ingredient line
+- F15: Search the full text of recipes, misspelled or not, and filter them by an ingredient, a tag or a rating
+- F16: Scale a recipe
+- F17: Keep the screen on while cooking
+- F35: Divide a recipe into named parts, such as crust and filling, each with its own ingredient lines
+- F36: Rate a recipe
+- F37: Log that a recipe was cooked, and see when it was cooked before
+- F38: Tag recipes, with tags in a hierarchy, and choose from the tags a website suggested
 
-After those, in no order:
-- Recipes: one kept as only a title and a link; one from a photograph, a video or Pinterest; notes; scaling amounts inside the method; collections, a member's own among them; a recipe book that a member edits and publishes.
-- Items: what is in stock, and what can be cooked from it; substitutes a recipe does not name itself; tools.
-- Planning: nutrition figures and what a meal costs, and planning a week by either; giving preparation to a member.
-- Shopping: stores, each with its own order of shopping categories; amounts in the units an item is sold in; adding a volume to a weight; several shopping lists; a wishlist; asking a member about a shopping line; changes by voice; ordering from a store or a delivery service.
-- Sharing outside the household: a recipe or a collection with another household; the shopping list or the meal plan by a link.
-- People and places: rights set screen by screen; a person in two households; signing in with an account from another service (OIDC, SAML); other countries and their languages; a hosted ricette; a phone app; other programs working with a household's recipes.
-- On every page: undo of several steps, and redo.
-- With no connection: opening recipes and the meal plan.
-- Running ricette: under a sub-path of another site; backups on a schedule.
-- Advanced: scanning a store receipt for what was purchased; perhaps controlling the appliances used for cooking.
+### Meal plan
+- F18: Plan a recipe for a day, with servings
+- F19: Plan an ingredient, such as chicken, another item, or typed text
+- F20: Move, copy or remove a plan entry
+- F39: Plan something for this week, or another week, without choosing a day
 
-AI comes once everything under "Next after the first release" is complete. A household's own assistant comes first, and AI built into ricette follows. Everything ricette promises works without AI.
+### Shopping list
+- F21: Add planned recipes and items, with the amounts added up
+- F22: Choose which ingredients of a planned recipe go on the shopping list
+- F23: Keep the shopping list in step with changes to the meal plan and its recipes
+- F24: Add an item by hand or paste a whole list, and choose the item where ricette doesn't know it
+- F25: See the shopping list by shopping category or by recipe
+- F26: Tick items, and undo a tick
+- F27: Shop at the same time as another member
+- F28: Copy the shopping list as text to send to someone
+
+### Items
+- F29: Start with 5,000 to 10,000 items in a hierarchy, common US brands among them, each with its aliases, shopping category and forms
+- F30: Find, sort, filter, add, change and remove items on their own page, and put one under another
+- F31: Merge two items that are the same
+- F40: Start with units, packages, shopping categories, preparations and tags
+- F41: Start with meal types, such as breakfast, lunch and dinner, and choose one for a plan entry
+- F42: Add, change and remove units, packages, forms, preparations, tags, shopping categories and meal types, each on a page of its own
+
+### On every page
+- F32: Undo the last change
+- F33: Keep working on an open page when the connection drops
+- F34: Open help
+
+## Not in this release
+The path from recipe to shopping list comes first. The second release follows, then the features under Next. Later and AI come after those, in no set order between them. The goals order what is inside each list.
+
+### Second release
+- **Recipes:** choosing between items, as in "chicken or beef"; several photos, and photos of steps; filtering by several ingredients at once, for recipes with them or without them; possible duplicates; a peek at a step's ingredients; ticking ingredient lines and steps; scaling, planning or shopping for one recipe part; export for another recipe app
+- **Meal plan:** the day a week starts on; moving or copying a whole meal, and setting its servings; notes
+- **Shopping list:** keeping items for later or a special trip; filtering, and ticking all that is shown; printing
+- **Items:** merging units, tags and the other lists
+- **Members:** passkeys and one-time codes; email invitations; deleting an account; a ricette admin making a member an admin
+- **Running ricette:** a settings page; a check for new versions; several households on one installation; installation health, a page that shows what ricette receives from the reverse proxy and what to change
+
+### Next
+- Moving from another recipe app with everything built up there
+- Cook mode
+- A shopping list that opens with no connection
+
+### Later
+- **Recipes:** notes; collections; linked recipes, such as the syrup in a cocktail; import from photographs and videos
+- **Items:** what is in stock; recipes ready to make; substitutes
+- **Meal plan:** batch cooking; nutrition; costs
+- **Shopping list:** regular items, such as milk; the order of shopping categories, which differs by store; purchasable units; conversions, such as a cup of flour to ounces; several shopping lists; a wishlist; ordering from a store
+- **Sharing:** with another household, or by a link
+- **Members:** belonging to several households; rights for each screen; signing in with an outside account
+- **On every page:** undo of several steps, and redo
+- **With no connection:** recipes and the meal plan
+- **Running ricette:** scheduled backups; running under a sub-path of another site, such as example.com/recipes; a hosted ricette; a phone app; access for other programs; other countries and languages
+
+### AI
+AI comes after the three next features and is never required: a household's own assistant first, then AI built into ricette.
 
 ## Context
 | Neighbour | What it gives the product | What the product gives it |
 | --- | --- | --- |
-| Website with a recipe | The recipe, from its web address or the page a member is reading | Its full address, shown as the source |
-| Book or handwritten recipe | Its text, read by the phone and pasted | Nothing |
-| Text message | A list, pasted | The shopping list |
-| Paper | Nothing | The shopping list |
-| Another recipe app | A file of recipes | An export |
-| Backup file | Everything, at a restore | Everything |
+| Website with a recipe | The recipe, from its address or the open page | Its address, shown as the source |
+| Another recipe app | A file of recipes | Second release: an export |
+| Person who sends or is sent a list | A list as text | The shopping list as text |
+| Email service, if set up | Nothing | A way back in after a forgotten password; second release: invitations and one-time codes |
 | Reverse proxy | The address ricette was reached at | Nothing |
-| Email service, if set up | Nothing | An invitation, a one-time code to sign in, or a way back in |
-| List of ricette's versions, if the check is on | The number of the newest version | Nothing of a household |
-| Sources of the starter set | Items, when ricette is built and never while it runs | Nothing |
-| Later: app a household is moving from | Everything built up there | Nothing |
-| Later: program a member lets in | Changes to the meal plan | Recipes |
-| Later: assistant | Changes a member asks for | Recipes, meal plan and shopping list |
-| Later: person sent a link | Ticks on the shopping list | The shopping list or the meal plan |
-| Later: store or delivery service | Nothing | An order |
-| Later: store receipt | What was purchased | Nothing |
-| Perhaps later: appliance used for cooking | Nothing | What it is to do |
 
 ## Not the product's job
-- Keeping a record of what a person ate, or advising on a diet. ricette knows what a household keeps and plans, not what anyone ate.
-- Saying that a recipe is safe for someone with an allergy. What ricette reads can be wrong, and it does not know what is in a package.
-- Being a public place for recipes, with followers and strangers' ratings. Only members see a household's recipes, unless it shares them.
-- Getting past a website that asks for a sign-in or refuses ricette. A member can send the page they are reading.
-- Running a restaurant or a commercial kitchen. ricette is for a household.
-- Keeping an installation reachable. The certificate, the reverse proxy and where the backup file is kept are the ricette admin's.
-- Signing a household up for a hosted ricette. Whoever hosts it does that.
+- Recording what a person ate, or advising on a diet: ricette knows what a household cooks, not what each person eats.
+- Saying that a recipe is safe for an allergy: ricette can misread a recipe, and does not know what is in a package.
+- Being a public place for recipes, with followers and strangers' ratings: only members see a household's recipes, unless it shares them.
+- Getting past a website that asks for a sign-in or refuses ricette: the website decides which programs may fetch its pages. A member can still import a page open in their own browser.
+- Running a restaurant or commercial kitchen: ricette is for households.
+- Keeping an installation reachable: the certificate, reverse proxy and backup storage are the ricette admin's.
 
-A request that is not on these lists, and that none of these reasons refuses, joins the Backlog, the list of features ricette might have. Being on it promises nothing until the goals choose it.
+Any other request joins the Backlog, the list of possible features, unless one of these reasons refuses it. The goals choose from it.
 
-Decisions: D3, D6, D7, D8, D10, D11, D12, D14, D15, D16, D18, D19, D20, D26, D29, D35, D39, D59, D61, D66, D69, D79, D82, D84, D87, D90, D96, D97, D109, D110, D114, D120, D123, D124, D127, D128, D138, D141, D162, D168, D170, D171, D172, D174, D176. Assumed: D9, D43.
+Decisions: D3, D4, D6, D7, D8, D10, D11, D12, D15, D16, D18, D19, D20, D29, D39, D53, D69, D79, D84, D90, D105, D109, D110, D114, D119, D120, D123, D124, D128, D138, D141, D162, D168, D170, D171, D172, D174, D176, D190, D195, D201, D203, D204. Assumed: D9, D43, D205.
