@@ -49,7 +49,7 @@ The last column lists words not to write for the term. A definition that ends "N
 | rating | A member's own score for a recipe. After the first release. | |
 | recipe | A dish or a drink as a household keeps it: a title, ingredient lines and a method. It can also have a yield, servings, both or neither. | |
 | recipe part | A named part of a recipe with its own ingredient lines, such as the crust. | group |
-| restore | To bring back something that was deleted, within the restore period. Also to put a backup onto a fresh installation so every household has what it had. | recovery |
+| restore | To bring back something that was deleted, within the restore period, or something that ships with ricette and was removed, at any time. Also to put a backup onto a fresh installation so every household has what it had. | recovery |
 | restore period | How long something that was deleted or merged can be brought back, a deleted account included. The ricette admin sets it for the installation. It does not concern a backup. | |
 | ricette admin | A user who runs an installation, and who need not be a member of a household. Not the household admin. | superuser, site admin |
 | role | What a member may do in a household: household admin, editor or viewer. | permission level |
@@ -75,4 +75,4 @@ The last column lists words not to write for the term. A definition that ends "N
 
 A recipe has four times: prep time, cook time, waiting and total time. All four are in the first release, and a member can edit each of them, the total included.
 
-Decisions: D12, D32, D33, D34, D35, D37, D38, D47, D59, D62, D63, D84, D92, D93, D107, D121, D123, D124, D145, D162, D163, D166, D174. Assumed: D36.
+Decisions: D12, D32, D33, D34, D35, D37, D38, D47, D59, D62, D63, D84, D92, D93, D107, D121, D123, D124, D145, D162, D163, D166, D174, D181. Assumed: D36.

@@ -1,5 +1,5 @@
 # Items: catalog, hierarchy and merging
-Status: draft
+Status: in review
 Features: all
 
 ## Summary
@@ -123,7 +123,7 @@ Recipe.objects.filter(pk__in=used.values("line__recipe_part__recipe"))
 
 A household's value on an ancestor beats the catalog's value on the item itself. Even if the catalog put cheddar in Dairy, it would follow cheese to Deli counter here. The item's parent and its brand flag are not inherited. A removed shopping category counts as not set, and a merged one as the surviving one. An ingredient's category can differ, as for frozen peas (see Ingredient lines).
 
-`GET /api/items` returns catalog items and the household's own as one list, without draft items. The items page has search by name, sorting by name, type and category, and filters for these, for everything below an item, for brands and for the items the household uses (this selection is assumed). Sorting and filtering happen in Python; the full rows of the page shown are then loaded by ID. Removed and merged items are listed separately.
+`GET /api/items` returns catalog items and the household's own as one list, without draft items. A brand is in it only if it is in a recipe, the meal plan or the shopping list, or a member added or changed it; searching for its name finds it, and a filter shows them all. The items page has search by name, sorting by name, type and category, and filters for these, for everything below an item and for the items the household uses (assumed). Sorting and filtering happen in Python; the full rows of the page shown are then loaded by ID. Removed and merged items are listed separately.
 
 The pick list holds the items of one type, at first ingredients, and leaves out brands until a member asks for them.
 
@@ -135,7 +135,7 @@ Edits use an optimistic concurrency check: the request carries what the househol
 - **Move.** If the new parent is the item itself or one of its descendants, the move is rejected with 400 `parent_below_item`. Otherwise `parent` and `parent_set` are saved. Moving to the top level sets `parent` to null and `parent_set` to true.
 - **Reset.** The value becomes null and its `_set` flag false. For `parent`, the check of a move applies.
 - **Rename.** Changing or hiding a catalog name saves an `ItemName` with `shipped_name`. If a new alias is the main name of another item, a draft item included, the client offers to merge the two.
-- **Remove.** A catalog item gets `removed_at` (see open question 2). An item the household added is soft-deleted. Recipes go on using either (assumed). Its children keep their `parent` value, but are shown under, and inherit from, the next ancestor that isn't removed, or else at the top level.
+- **Remove.** A catalog item gets `removed_at`. It is only hidden, so a member can restore it at any time. An item the household added is soft-deleted. Recipes go on using either (assumed). Its children keep their `parent` value, but are shown under, and inherit from, the next ancestor that isn't removed, or else at the top level.
 - **Add.** An item needs only a name. Without a parent it starts at the top level with no category. Nothing is inferred from its name, but items with similar names are suggested, also for a draft item. A quiet question that can be ignored may ask for its parent (assumed) or, where items of its kind often come in several forms, for its form.
 - **A name that is taken.** The member is shown the item that has it, and takes that item or adds a second one (assumed). A removed item returns with what the household had set on it (assumed); a draft item is confirmed.
 
@@ -161,7 +161,7 @@ A daily django-q2 job purges the merges, then the deletions, that are older than
 - **Deleted items.** Children move to the deleted item's own `parent`. Ingredients and rows of the shopping list move to the item its name now means, or to a draft item of that name. Plan entries keep the name as text. What had a deleted tag, shopping category or meal type has none afterwards. Deleted names go after the same period.
 
 ### Releases
-The catalog is files in the repository, based on USDA FoodData Central. Items and units of the United Kingdom and Italy are loaded only by the tests. When a new version starts, the loader runs after the migrations and writes the catalog in one transaction. If it stops partway, it runs again at the next start.
+The catalog is files in the repository, based on USDA FoodData Central. Its brands are major national ones, where that makes sense, mostly as good examples. Items and units of the United Kingdom and Italy are loaded only by the tests. When a new version starts, the loader runs after the migrations and writes the catalog in one transaction. If it stops partway, it runs again at the next start.
 
 Loading a catalog only adds items and names and corrects values that a household has not set. It writes to no household row. If the household already has an item of the same name, both stay, and a member can merge them. Until moving, joining and withdrawing items is designed, a CI check refuses a release that changes a parent, or in which a catalog row of the last release is missing. It also refuses a cycle.
 
@@ -214,7 +214,6 @@ The chosen form is an adjacency list. It costs at most 75 lines of our own code 
 Updating every ingredient at merge time blocks the household's other writes: 1.3 s for 1,188 ingredients and up to 6.6 s for 5,044. Undo then needs a log of every changed row, and wasn't exact after a second merge. The redirect makes searches slower, 58 ms against 8 ms in a separate trial.
 
 ## Open questions
-1. **Brands:** which brands does the items page show at first: all, none, or only those the household uses, added or changed? Typing a brand's name always finds it, and a filter shows or hides brands.
-2. **Removed catalog items:** can a member bring one back at any time, or only during the restore period, like everything else that is deleted? In both cases adding its name brings it back.
+None.
 
-Decisions: D6, D8, D21, D23, D47, D61, D62, D68, D71, D84, D92, D93, D95, D98, D100, D102, D158, D164, D166, D175, D178, D179. Assumed: D153.
+Decisions: D6, D8, D21, D23, D47, D61, D62, D68, D71, D84, D92, D93, D95, D98, D100, D102, D158, D164, D166, D175, D178, D179, D180, D181. Assumed: D153.
