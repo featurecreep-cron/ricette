@@ -14,12 +14,12 @@ The numbers are those in the drawing. The example is a recipe for 4 that is plan
 3. **`Amount`** says how much: 2, with the unit cup.
 4. **`PlanEntry`** puts the recipe on Tuesday, for 8.
 5. **`ListedPlanEntry`** says that a member put this plan entry on the shopping list.
-6. When the list is opened, ricette adds up the ingredients of all listed plan entries: 4 cups heavy cream, under Dairy, the shopping category of the item. What a member typed or changed by hand is added, and what was left out or ticked is taken off.
+6. When the shopping list is opened, ricette adds up the ingredients of all listed plan entries: 4 cups heavy cream, under Dairy, the shopping category of the item. What a member typed or changed by hand is added, and what was left out or ticked is taken off.
 
 ## What holds for all tables
 - **Household data carries its household.** Every table with a household's data has a `household` column, and every query is limited to one household.
 - **The catalog is shared and read-only.** What ricette ships is in tables whose names begin with `Catalog`. Only a release writes them. A household's row refers to the catalog row and stores only what the household set.
-- **The shopping list is worked out, not stored.** Stored is what members did: put on the list, left out, typed, changed or ticked. A change to a recipe or the plan therefore reaches by itself whatever isn't ticked yet.
+- **The shopping list is worked out, not stored.** Stored is what members did: put on the shopping list, left out, typed, changed or ticked. A change to a recipe or the plan therefore reaches by itself whatever isn't ticked yet.
 - **Keys.** Whatever a member can create has a UUID, which the device can assign without a connection. Catalog rows have a permanent UUID. Rows that only the server creates have a sequential number.
 
 ## Tables by area
@@ -52,7 +52,7 @@ The numbers are those in the drawing. The example is a recipe for 4 that is plan
 | `Recipe` | A dish or a drink, with its title, servings, times and source | Recipes |
 | `RecipePart` | A part of a recipe, such as the crust. A simple recipe has one without a name | Recipes |
 | `Step` | One step of the method | Recipes |
-| `Picture` | A picture of the dish or of a step | Recipes |
+| `Photo` | A photo of the dish or of a step | Recipes |
 | `RecipeTag` | One tag on one recipe | Recipes |
 | `RecipeOpening` | When a member last opened a recipe. Not settled, see open question 3 | Recipes |
 | `IngredientLine` | One line of the ingredients, as it arrived | Ingredient lines |
@@ -72,7 +72,7 @@ The numbers are those in the drawing. The example is a recipe for 4 that is plan
 | Table | One row is | Defined in |
 | --- | --- | --- |
 | `ListedPlanEntry` | A plan entry that is on the shopping list: the ingredients of its recipe, or its item | Shopping list |
-| `LeftOutIngredient` | An ingredient of a listed plan entry that a member took off the list | Shopping list |
+| `LeftOutIngredient` | An ingredient of a listed plan entry that a member did not want on the shopping list | Shopping list |
 | `TypedLine` | A line that a member typed or pasted. Its words are stored as an `IngredientLine` | Shopping list |
 | `AmountChange` | How much a member raised or lowered an amount on the shopping list | Shopping list |
 | `AmountChangeForm`, `AmountChangePart` | A form the changed amount was shown with; a plan entry or ingredient the change was made on | Shopping list |
@@ -85,8 +85,8 @@ The numbers are those in the drawing. The example is a recipe for 4 that is plan
 | --- | --- | --- |
 | `Import` | One file or other source with many recipes | Recipes |
 | `ImportResult` | What became of one recipe in it | Recipes |
-| `ImportedWord` | A word from the source that is none of the household's tags, kept for a while so that a member can make it one | Recipes |
-| `ImportGap` | Something an import did not find, such as the servings, until a member answers. Not settled, see open question 4 | Recipes |
+| `SuggestedTag` | A suggested tag: a word that came with an imported recipe and is not one of the household's tags, kept for a while so that a member can make it one | Recipes |
+| `MissingInformation` | One piece of missing information, such as the servings, until a member answers. Not settled, see open question 4 | Recipes |
 
 ### Installation
 | Table | One row is | Defined in |
@@ -108,6 +108,6 @@ These are not in the drawing. Each adds tables that refer to the ones above. Oth
 1. **Meal:** a meal can have its own servings, and is moved, copied and removed whole. Is it a row of its own, or only the plan entries of one day and meal type? The draft so far has no row for it.
 2. **Default form:** an item with forms always has a default. Can that default be the plain item, as for chicken thighs, which are also sold boneless? Assumed so far is that it can, and that it is until a member sets a form.
 3. **`RecipeOpening`:** does the app show the recipes a member opened last? If not, this table is left out.
-4. **`ImportGap`:** may ricette keep the text from a web page that an import could not place, until a member answers? Nothing of the page is kept besides the recipe and its address. Assumed so far is that only what is missing is recorded, without any text. If that is not needed either, this table is left out.
+4. **`MissingInformation`:** may ricette keep the text from a web page that an import could not place, until a member answers? Nothing of the page is kept besides the recipe and its address. Assumed so far is that only what is missing is recorded, without any text. If that is not needed either, this table is left out.
 
 Decisions: D45, D66, D77, D87, D98, D100, D123, D124, D138, D158, D162, D163, D168, D172, D183. Assumed: D136, D150, D154, D157.

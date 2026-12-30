@@ -35,7 +35,7 @@
 <rect class="own" x="30" y="240" width="142" height="36" rx="4"/><text class="n" x="40" y="263">IngredientLine</text>
 <rect class="own" x="30" y="294" width="142" height="36" rx="4"/><text class="n" x="40" y="317">Ingredient</text>
 <rect class="own" x="30" y="348" width="142" height="36" rx="4"/><text class="n" x="40" y="371">Amount</text>
-<text class="s" x="30" y="403">Also steps, pictures</text>
+<text class="s" x="30" y="403">Also steps, photos</text>
 <path class="r" d="M101 186 V170"/>
 <path class="r" d="M101 240 V224"/>
 <path class="r" d="M101 294 V278"/>
@@ -77,7 +77,7 @@
 <path d="M188 722 H210 L199 735 z" fill="#1a7f37"/>
 <rect class="out" x="18" y="738" width="362" height="58" rx="6"/>
 <text class="h" x="30" y="762">What is still to buy</text>
-<text class="s" x="30" y="782">Worked out when the list is opened, not stored</text>
+<text class="s" x="30" y="782">Worked out when the shopping list is opened, not stored</text>
 
 <g>
 <circle class="c" cx="158" cy="258" r="9"/><text class="d" x="158" y="262">1</text>
