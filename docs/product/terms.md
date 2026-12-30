@@ -99,12 +99,12 @@ Where a screen shows another word, the row gives it after "On screen".
 | store | A place where a household shops. Two branches of one chain are two stores. | supermarket |
 | substitute | What can be used in place of an item: another item, another form, or several items together, such as milk and lemon juice for buttermilk. One group of items can also stand for another. An alias is the same item. | replacement |
 | suggested tag | A word that came with an imported recipe and is not one of the household's tags, but could become one. | |
-| supply | The type of item that is bought and used up but not eaten or drunk, such as skewers, baking paper or batteries. | consumable |
+| supply | The type of item that is bought and used up but not eaten or drunk, such as skewers, baking paper or batteries. What is not used up is not a supply. | consumable |
 | tag | A word put on a recipe to group it, such as a cuisine or a diet. A word that a website put on a recipe is not a tag until a member takes it. | keyword, label, "category" for a tag |
 | tick | To mark a shopping item as purchased, or an ingredient line or a step as dealt with while cooking. On screen: check off. | done, complete |
 | tool | The type of item that is kept and used again, such as a vegetable peeler. A supply is used up. | equipment |
 | total time | The whole time a recipe takes, the waiting included: "45 min, plus 12 h waiting" is 12 h 45 min in all. | |
-| type | What an item is for: ingredient, supply or tool. The type of aged rum is ingredient; that it is a kind of rum is not its type. | "kind" for what an item is for |
+| type | What happens to an item: it is eaten or drunk (ingredient), used up (supply) or kept (tool). The type of aged rum is ingredient; that it is a kind of rum is not its type. | "kind" for whether an item is an ingredient, a supply or a tool |
 | uncategorized | Said of an item that has no shopping category. A new item is one that is neither in the catalog nor on the household's list yet. | not sorted, "Other" as a heading |
 | undo | To take back a change just made on this device. To restore is to bring back something deleted, merged or removed earlier. | revert, "bring back" for undoing a change |
 | unit | What an amount is measured in, such as cup, ounce or sprig. A can or a stick is a package. | |
@@ -117,4 +117,4 @@ Where a screen shows another word, the row gives it after "On screen".
 | wishlist | Things to buy when they are found, such as a spirit that is hard to get, kept apart from the shopping list. | |
 | yield | What a recipe makes, in its own terms, such as 24 cookies or one 9-inch pie. How many people it feeds is its servings. | |
 
-Decisions: D12, D14, D15, D16, D18, D20, D28, D30, D32, D33, D34, D37, D38, D47, D49, D52, D53, D55, D57, D59, D64, D68, D69, D92, D93, D95, D97, D107, D119, D120, D121, D123, D124, D145, D163, D166, D168, D169, D171, D174, D176, D181, D183, D184, D185, D186, D187, D188, D189, D190, D191, D192. Assumed: D36, D136.
+Decisions: D12, D14, D15, D16, D18, D20, D28, D30, D32, D33, D34, D37, D38, D47, D49, D52, D53, D55, D57, D59, D64, D68, D69, D92, D93, D95, D97, D107, D119, D120, D121, D123, D124, D145, D163, D166, D168, D169, D171, D174, D176, D181, D183, D184, D185, D186, D187, D188, D189, D190, D191, D192, D193. Assumed: D36, D136, D194.
