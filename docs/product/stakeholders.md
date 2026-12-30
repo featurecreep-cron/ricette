@@ -17,6 +17,8 @@ When two needs conflict in a piece of work, this order says whose comes first. T
 | Household that uses a hosted ricette, after the first release | Nothing to install, and someone who answers when it fails | Whether to stay | Word of a failure when it happens |
 | ricette admin | An installation that starts, upgrades and restores without guessing, the reverse proxy above all | Whether an installation exists, and when it is upgraded | What their reverse proxy did not pass on |
 | Website or writer whose recipe is saved | To stay named as its source, and not to see it published again | Can refuse to let ricette fetch a page | Pages that ricette may read |
-| Maker of another program that works with a household's recipes, after the first release | A way in that does not break from one release to the next | Whether their program works with ricette | What their program reads and changes |
+| Maker of another program that works with a household's recipes, after the first release | A way in | Whether their program works with ricette | What their program reads and changes |
 | Contributor | To know what has been decided, and why, before writing anything | Whether to offer work, such as code or a translation | Agreement to the project's written terms, which let it host ricette and publish the work in any form, a phone app included. The terms are written before the first offer |
 | Maintainer, who also runs the hosted ricette once there is one | Upkeep that stays small | What ricette is and what each release holds | Decisions written down with their reasons |
+
+Decisions: D41, D74.

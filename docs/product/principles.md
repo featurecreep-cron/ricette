@@ -3,9 +3,9 @@
 
 Status: draft
 
-**A recipe app that works the way each of you does.**
+**Recipes, meal plans and shopping, your way.**
 
-One of you saves a recipe and stops there. Another gets every detail right. You share the recipes, meal plan and shopping list, so one person's care helps everyone, and fewer shopping trips end an onion short. Plan your meals and ricette works out what to buy, even from recipes nobody has checked, and says where it's unsure.
+Store your recipes, and plan the week or just tonight.
 
 Where two principles pull against each other, the earlier one wins. None of them is a reason to lower security or to risk losing what a household keeps.
 
@@ -16,11 +16,11 @@ This stops at what is not the household's: the words a website put on a recipe t
 
 Cost: what arrives is kept as it came, so recipes and items are less tidy and the code is less simple.
 
-- ricette keeps the original of every ingredient line, whatever it reads in it.
+- ricette keeps the original of every ingredient line that arrives as text, whatever it reads in it.
 - Importing a recipe adds no tag to the household's tags unless a member takes it.
 
 ## P2. Offer a draft, and leave the deciding to people
-ricette puts what it worked out to use at once, shows it as its own and leaves it open to change. Only a person makes it a fact, because a wrong fact nobody saw spreads into everything built on it. A new item, unit or tag, or a recipe on the meal plan or the shopping list, waits for a member's choice. Until then a new item is used as a draft, and it joins the household's items only when a member takes it.
+ricette puts what it worked out to use at once, shows it as its own and leaves it open to change. Only a person makes it a fact, because a wrong fact nobody saw spreads into everything built on it. A new item or unit is used as a draft. A new tag, or a recipe on the meal plan or the shopping list, waits for a member's choice.
 
 What a member decides about an item holds wherever that item is used, and for the items under it until one is given its own. What they decide about the reading of one ingredient line, such as which item it means, reaches other recipes, now or later, only as a draft, and never changes what a member set by hand.
 
@@ -28,7 +28,7 @@ This stops at arithmetic: a sum or a total time is not a draft, but one that res
 
 Cost: every draft is kept apart from what people confirmed, everywhere it shows.
 
-- A word ricette does not know in an ingredient line shows as a draft of a new item, and still adds up on the shopping list.
+- An item ricette does not know, named in an ingredient line, shows as a draft of a new item, and still adds up on the shopping list.
 - Two recipes that may be the same are shown side by side, and both stay until a member decides.
 
 ## P3. Work with whatever is there
@@ -47,17 +47,17 @@ This stops where the choice is the household's own.
 Cost: fewer features, later, each with more code to look after.
 
 - The starter set holds 5000 to 10000 items, so no household builds its own.
-- An upgrade brings stored data up to date with no command.
+- An upgrade brings the database up to date with no command.
 
 ## P5. Give everyone the simple version first, and keep the rest within reach
 An addition passes when someone who will never use it can go on without filling in, choosing or dismissing anything new, and someone who wants it finds it from where they are. The person least willing to adapt decides whether a household uses ricette at all.
 
-ricette has one behaviour for all and no setting that switches it, except to turn on a feature that sends what a household keeps to an outside service. Each household and person uses as much of it as they want. A household arranges what is its own, such as its tags and meal types.
+Where people want different things, ricette can offer both, starting from the one that suits most. The other is found where it is needed, and nobody has to choose before they can begin. Each household and person uses as much of ricette as they want. A household arranges what is its own, such as its tags and meal types.
 
-Cost: the people who want the most take an extra step, and no household can have planned recipes go on the shopping list without being asked.
+Cost: the people who want the most take an extra step.
 
 - There is a page for items, and nobody has to open it.
-- Planning a recipe shows every household the same small offer to add it to the shopping list. It can be left alone, and the whole week added later.
+- Planning a recipe offers to add it to the shopping list. The offer can be left alone, and the whole week added later.
 
 ## P6. Add new concepts sparingly
 A new capability is built from the things people already understand. A new sort of thing is added only when those are shown not to do the job, because everyone has to learn it.
@@ -74,3 +74,5 @@ Cost: fewer features at any moment.
 
 - Items and units from the United Kingdom and Italy are tested from the start, though the first release is American.
 - A household cannot order its shopping categories until each store can have its own order, because one for all stores suits none.
+
+Decisions: D3, D8, D10, D11, D18, D23, D25, D30, D42, D44, D47, D54, D58, D63, D75, D118, D127. Assumed: D9.

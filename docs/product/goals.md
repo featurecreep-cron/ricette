@@ -36,3 +36,5 @@ Metric: all three of these hold over the twelve months to 31 December 2027, or s
 - Every release upgraded a test installation from the release before it, with nothing done by hand but replacing the version and starting it.
 - Every confirmed security fault was fixed in a release within 14 days of being reported. This needs no second person, because the maintainer can make a release from anywhere.
 - No three months passed without a release that lets a person do something new.
+
+Decisions: none.

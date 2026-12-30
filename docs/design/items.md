@@ -18,7 +18,7 @@ Catalog rows and household rows are in separate tables. A household row is a **s
 **Non-goals**
 - Multiple parents. An item has one parent or none.
 - Item names in several languages within one household.
-- Substitutes and stock, which come after the first release.
+- Substitutes, which are covered in Substitutes, and stock. Both come after the first release, except the choice between two items that a recipe names.
 - Forms (dried, canned), units and ingredient-line parsing. They are covered in Ingredient lines.
 
 ## Data model
@@ -30,6 +30,7 @@ Catalog rows and household rows are in separate tables. A household row is a **s
 | | `parent` | FK to `ShippedItem`, nullable |
 | | `shopping_category` | FK to `ShippedShoppingCategory`, nullable |
 | | `type` | `ingredient`, `consumable` or `tool`, nullable. An item for which none is found, on it or above it, is an `ingredient` |
+| | `is_liquid` | Boolean, nullable. An ounce of a liquid is a fluid ounce (see Ingredient lines). An item for which none is found, on it or above it, isn't a liquid. That it is stored this way is assumed |
 | | `is_brand`, `retired` | Booleans. One maker's product, such as a named rum; an item that a release withdrew |
 | | `replaced_by` | FK to `ShippedItem`, nullable. Set when a release joins two catalog items |
 | `ShippedItemName` | `shipped`, `word_list` | FK to `ShippedItem`; the language and country the name belongs to, such as `en-US` |
@@ -37,10 +38,10 @@ Catalog rows and household rows are in separate tables. A household row is a **s
 | | `normalized` | `name` without case, accents, spaces and hyphens. B-tree and trigram index |
 | `Item` | `id`, `household` | UUID; FK to `Household` |
 | | `shipped` | FK to `ShippedItem`, unique per household. Null for an item the household added |
-| | `status` | `draft` for a name read from a recipe that nobody has confirmed, otherwise `confirmed` |
+| | `status` | `draft` for a name read from a recipe that is not in the catalog and that nobody has confirmed, otherwise `confirmed`. A catalog item is therefore `confirmed` even where no member chose it, which is wider than the word in Terms. What was read in an ingredient line has a status of its own |
 | | `parent`, `parent_set` | FK to `Item`, nullable; boolean |
 | | `shopping_category`, `shopping_category_set` | FK to `ShoppingCategory`, nullable; boolean |
-| | `type`, `type_set`; `is_brand`, `is_brand_set` | As in the catalog, nullable; booleans |
+| | `type`, `type_set`; `is_liquid`, `is_liquid_set`; `is_brand`, `is_brand_set` | As in the catalog, nullable; booleans |
 | | `merged_into`, `merged_at`, `merged_by` | FK to `Item`, nullable; time; FK to `Membership`, null if ricette merged |
 | | `removed`, `deleted_at` | The household hides this catalog item; soft delete, for items the household added |
 | | `purge_started_at` | Time, nullable. Once it is set, the merge or deletion is final |
@@ -92,7 +93,7 @@ green onions      Produce        includes every ingredient that says scallions
 ```
 
 ### The other lists
-Each has the same four tables: `ShippedTag`, `ShippedTagName`, `Tag`, `TagName`, and so on. They have the columns above except `parent`, `shopping_category`, `type`, `is_brand` and `status`. The table lists what each adds. An added value is a column in the catalog table, and a column with a `_set` flag in the household's. What follows about names, removing, merging and releases holds for all six lists, and what it says about the hierarchy for tags too.
+Each has the same four tables: `ShippedTag`, `ShippedTagName`, `Tag`, `TagName`, and so on. They have the columns above except `parent`, `shopping_category`, `type`, `is_liquid`, `is_brand` and `status`. The table lists what each adds. An added value is a column in the catalog table, and a column with a `_set` flag in the household's. What follows about names, removing, merging and releases holds for all six lists, and what it says about the hierarchy for tags too.
 
 | List | Adds | Difference |
 | --- | --- | --- |
@@ -151,7 +152,7 @@ recipes = Recipe.objects.filter(pk__in=used.values("line__recipe_part__recipe"))
 3. the catalog's value on the item
 4. the catalog's value on the nearest ancestor that has one
 
-A household's value on an ancestor beats the catalog's value on the item itself. If the catalog put cheddar in Dairy explicitly, cheddar would still follow cheese to Deli counter here. The item's parent and its brand flag are not inherited. A value that names a merged shopping category means the surviving one; one that names a removed category counts as not set. Sorting and filtering by a resolved value happen in Python; the full rows of the page shown are then loaded by ID. An ingredient's shopping category can differ from its item's, because frozen peas aren't sold beside fresh ones. Code that needs it calls `category_for`, described in Ingredient lines.
+A household's value on an ancestor beats the catalog's value on the item itself. If the catalog put cheddar in Dairy explicitly, cheddar would still follow cheese to Deli counter here. `shopping_category`, `type`, `is_liquid` and `default_form` are inherited; the item's parent and its brand flag are not. A value that names a merged shopping category means the surviving one; one that names a removed category counts as not set. Sorting and filtering by a resolved value happen in Python; the full rows of the page shown are then loaded by ID. An ingredient's shopping category can differ from its item's, because frozen peas aren't sold beside fresh ones. Code that needs it calls `category_for`, described in Ingredient lines.
 
 `GET /api/items` returns catalog items and the household's own as one list, sorted, filtered and paged together. It includes brands, can be filtered by `is_brand`, and leaves out drafts. `household` is an optional filter; without it, the list covers every household the member belongs to. Each entry has its key, its household, the resolved values, and `left_out`, true for an item that `Tree.left_out()` returns because a cycle was cut there. The sort orders, the other filters and the page size are settled with the items page. The pick list, offered while a recipe is written, leaves brands out until a member asks for them.
 
@@ -166,13 +167,13 @@ Editors and household admins can change items (the `change_lists` right). A cata
 | `POST /api/items/<key>/merge`; `POST …/unmerge` | `target`, a key; none | Merge; undo the merge |
 | `POST /api/items/<key>/names`; `PATCH` and `DELETE …/names/<name key>`; `POST …/names/<name key>/restore` | `name`, `plural`, `use`, with `previous` for `PATCH`; none for the others | Add, rename, delete or hide a name; bring it back. A name's key is its catalog ID if it has one |
 
-Each write is one transaction that starts with `SELECT … FOR NO KEY UPDATE` on the `Household` row, so changes within a household are serialized. A wait of more than two seconds returns 503. `Tree` is built after the lock. Edits use an optimistic concurrency check: the server compares `previous` with the current resolved value. If they differ, it returns 409 and saves nothing. ricette's own client always sends `previous`; a request from another program without it is saved as sent. Each write also raises the household's change counter, so that open lists reload. A repeated request with the same request key gets the first answer. Both are covered in Saving changes.
+Each write is one transaction that starts with `SELECT … FOR NO KEY UPDATE` on the `Household` row, so changes within a household are serialized. A wait of more than two seconds returns 503. `Tree` is built after the lock. Edits use an optimistic concurrency check: the server compares `previous` with the current resolved value. If they differ, it returns 409 and saves nothing. The member sees the current value and can choose again. ricette's own client always sends `previous`; a request from another program without it is saved as sent. Each write also raises the household's change counter, so that open lists reload. A repeated request with the same request key gets the first answer. Both are covered in Saving changes.
 
 - **Move.** The value checked is the parent the member saw, the first of `above(key)` or none. If the new parent is the item itself or one of its descendants, the move is rejected with 400 `parent_below_item`. Otherwise the household's rows for both are created if needed, and `parent` and `parent_set` are saved. Moving to the top level sets `parent` to null and `parent_set` to true.
 - **Reset.** Clearing the household's value sets it to null and its `_set` flag to false. The value is then resolved as above. For `parent`, the cycle check of a move applies.
 - **Rename.** Changing or hiding a catalog name saves an `ItemName` with `shipped_name`, so a release doesn't bring the old name back. If a new alias is the name of a draft, the draft is merged into the item in the same transaction.
 - **Remove.** A catalog item gets `removed` set, because its catalog row is shared and would otherwise reappear. An item the household added is soft-deleted, and purged after the restore period. In both cases its children keep their `parent` value, but are shown under, and inherit from, the next ancestor that isn't removed. With none left, they are shown at the top level.
-- **Add.** An item needs only a name. It starts at the top level with no category. Nothing is inferred from its name. While a member types it, items with similar names are suggested, by trigram similarity on `normalized`. If the name already leads to an item in the list, as its main name or an alias, the request is rejected with 400 `item_exists` and that item's key. Until the purge, the names of a merged item count as names of the surviving one. Otherwise the name of a removed catalog item clears `removed`, and a draft of that name is merged into it. If there is only a draft, it is confirmed. The answer has the item's key, which can then differ from the `id` sent. Before sending further changes, the client replaces the sent `id` in them with the key from the answer, also after `item_exists`.
+- **Add.** An item needs only a name. It starts at the top level with no category. Nothing is inferred from its name. Quiet questions that can be ignored may ask what kind of item it is (assumed) and, where items of its kind often come in several forms, such as fresh or dried herbs, which form it is, as described in Ingredient lines. While a member types it, items with similar names are suggested, by trigram similarity on `normalized`. If the name already leads to an item in the list, as its main name or an alias, the request is rejected with 400 `item_exists` and that item's key. Until the purge, the names of a merged item count as names of the surviving one. Otherwise the name of a removed catalog item clears `removed`, and a draft of that name is merged into it. If there is only a draft, it is confirmed. The answer has the item's key, which can then differ from the `id` sent. Before sending further changes, the client replaces the sent `id` in them with the key from the answer, also after `item_exists`.
 
 ### Merging
 A merge works like a soft delete with a redirect: the duplicate is hidden, and its `merged_into` points to the surviving item. Ingredients aren't updated at merge time.
@@ -276,9 +277,9 @@ Updating every ingredient at merge time blocks the household's other writes: 1.3
 1. **Cycle after a release:** is moving the item to the top level and flagging it acceptable? The alternative keeps its old place, at the cost of one more stored value. Assumed so far, not confirmed.
 2. **Workers in a separate container:** the Compose file has to stop them before a release's migrations run. Not tried yet.
 3. **A value only the duplicate had:** is it right that a merge doesn't carry it over? The alternative fills the surviving item's gaps from the duplicate, and a value then appears on an item where nobody set it. Assumed so far, not confirmed.
-4. **Lines added after a merge:** the preference so far was that undoing the merge lists them for the member to choose. With the redirect, those that say scallions return to scallions by themselves, because the word on the line shows where it belongs. Is that acceptable instead? Assumed so far: yes.
+4. **Lines added after a merge:** it is decided that undoing the merge lists the recipes added since, so that the member chooses which item each one means. This page proposes to change that decision: lines that say scallions return to scallions by themselves, because the word on the line already shows which item is meant, and nobody has to go through a list. Is the change accepted? If not, the undo lists the lines created after `merged_at`. Assumed so far: they return by themselves.
 5. **Brands:** does the items page leave brands out until a member asks for them, as agreed earlier, or does the one list of every item include them? Assumed so far: it includes them, and they can be filtered out.
 6. **Household in a request:** otherwise the ID of a record tells which household is meant, but a catalog item has the same ID in all of them. May a request with a catalog ID name the household as `?household=<id>`? The alternative puts it in the body, which a `DELETE` would then need too. Assumed so far: yes.
 7. **A name that is taken:** when a member adds an item whose name is already another item's name or alias, should ricette refuse and show that item, or show it and still let them add a second one? Refusing means that scallions, once merged, can be an item of its own again only after the merge is undone or, once purged, after its alias is deleted. Assumed so far: it refuses.
 
-Decisions: D21, D23, D47, D58, D62, D84, D92, D93, D158, D164, D166. Assumed: D153, D165, D173.
+Decisions: D21, D23, D47, D58, D61, D62, D68, D71, D84, D92, D93, D100, D158, D164, D166, D175. Assumed: D153, D165, D173.

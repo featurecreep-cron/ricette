@@ -10,16 +10,16 @@ These qualities matter most, in order:
 4. It is quick in a store.
 
 Simple code gives way to all four. Two pairs must both hold:
-- The shopping list is right, and nobody is asked for anything: where ricette cannot tell, it shows a draft.
+- The shopping list is right, and nobody is asked for anything: what ricette worked out is used as a draft, and a member can correct it.
 - A tick shows at once and is never lost: the phone keeps it until it can be sent.
 
 Where one maintainer cannot meet every measure, a feature waits and the measure stays.
 
-People check Q2, Q3, Q4, Q16 and Q17 before the first release, and again when a release changes what they cover. A machine checks the rest at every release, except Q12, which says when.
+People check Q2, Q3, Q4, Q16 and Q17 before the first release, and again when a release changes what they cover. A machine checks the rest at every release, except Q12, which says when, and Q19, which is checked once a month and before a major release.
 
 ## Q5. Security
-Scenario: a member of one household asks for, or tries to change, something of another household's.
-Measure: every type of request is tried, and every one is refused.
+Scenario: a person asks for, or tries to change, something of another household's or something their role does not allow.
+Measure: every type of request is tried signed out, in each role and as a ricette admin. Every one that asks for another household's data, or for something that person may not do, is refused.
 
 ## Q12. Security
 Scenario: households that do not know each other share one installation.
@@ -71,7 +71,7 @@ Measure: with 2 processor cores, 2 GB of memory, a home network and three member
 
 ## Q22. Compatibility
 Scenario: a household leaves.
-Measure: another program that reads JSON-LD (schema.org Recipe) finds in every exported recipe the title, original ingredient lines, method in steps and pictures, and any servings, yield, times, source and tags.
+Measure: another program that reads JSON-LD (schema.org Recipe) finds in every exported recipe the title, ingredient lines, method in steps and pictures, and any servings, yield, times, source and tags.
 
 ## Q4. Interaction capability
 Scenario: a person uses a screen reader, a keyboard alone, or text at twice its size.
@@ -80,3 +80,5 @@ Measure: every screen meets WCAG 2.2 at level AA, in a phone's browser and a com
 ## Q10. Flexibility
 Scenario: ricette opens to another country, after the first release.
 Measure: from the first release on, reading, adding up and scaling pass their tests with the units and items of the United States, the United Kingdom and Italy.
+
+Decisions: D3, D26, D46, D47, D54, D63, D68, D90, D111.
