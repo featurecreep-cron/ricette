@@ -1,7 +1,7 @@
 # Goals
 > What the product is to achieve: a few short goals everyone involved can agree on, each with its advantage and the metric that shows it is reached. For the owner, and anyone deciding whether something belongs in the product.
 
-Status: in review
+Status: accepted
 
 | ID | Goal | Advantage | Metric |
 | --- | --- | --- | --- |
@@ -24,4 +24,4 @@ Work is chosen in this order:
 - Serving restaurants or commercial kitchens
 - An audience for recipes made public
 
-Decisions: none.
+Decisions: D206.
