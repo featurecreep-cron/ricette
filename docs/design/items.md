@@ -16,7 +16,7 @@ Catalog rows and household rows are in separate tables. A household row is a **s
 - Searching for cheese finds recipes that use any cheese. 19 of 20 searches show their first results within 1 second, with 5,000 recipes and three members at once on 2 cores and 2 GB (Q19).
 
 **Non-goals**
-- Multiple parents. An item has one parent or none.
+- Multiple parents.
 - Item names in several languages within one household.
 - Substitutes and stock, which come after the first release, except the choice between two items a recipe names.
 - Forms, units and ingredient-line parsing (see Ingredient lines).
@@ -61,7 +61,7 @@ The catalog:
 | s5 | heavy cream | | Dairy |
 | s6 | whipping cream | | Dairy |
 
-One household moved cream cheese to spreads, added pimento cheese, put cheese in Deli counter, and merged whipping cream into heavy cream, because it buys one for both:
+One household moved cream cheese to spreads, added pimento cheese, put cheese in Deli counter, and merged whipping cream into heavy cream:
 
 | Item | `shipped` | `parent` | `parent_set` | `shopping_category` | `merged_into` | Why the row exists |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ One household moved cream cheese to spreads, added pimento cheese, put cheese in
 | i5 | s6 whipping cream | | false | | i6 | Merged |
 | i6 | s5 heavy cream | | false | | | Target of the merge |
 
-`shopping_category_set` is true only on i4. The household has no row for cheddar, because it hasn't used or changed it. It sees the following, and every other household still sees the catalog unchanged:
+`shopping_category_set` is true only on i4. Cheddar has no row, because the household hasn't used or changed it. The household sees:
 
 ```
 cheese            Deli counter   own value on cheese
@@ -84,7 +84,7 @@ heavy cream       Dairy          includes every ingredient that says whipping cr
 ```
 
 ### The other lists
-Tags, units, forms, shopping categories and meal types have the same four tables and the same rules for names, removing and merging. Only tags have a hierarchy, in the same `Tree`, and inherit nothing. Shopping categories and meal types also have a `position`, which a household can set only for meal types; its own categories come last (assumed). In the first release it can't change the size of a catalog unit. Tags, shopping categories and meal types are never drafts.
+Tags, units, forms, shopping categories and meal types have the same four tables and the same rules for names, removing and merging. Unlike items, they can be removed while a recipe uses them, and the recipe keeps its words (for forms, shopping categories and meal types assumed). Only tags have a hierarchy, in the same `Tree`, and inherit nothing. Shopping categories and meal types also have a `position`, which a household can set only for meal types; its own categories come last (assumed). In the first release it can't change the size of a catalog unit. Tags, shopping categories and meal types are never drafts.
 
 ## How it works
 
@@ -102,7 +102,7 @@ A text, such as the name in a new ingredient line, is looked up by `normalized` 
 | --- | --- |
 | `path(key)` | The item and its ancestors, nearest first, removed ones included |
 | `above(key)` | The ancestors a member sees: `path` without the item and without removed ones |
-| `below(key)` | The item and all its descendants, removed ones included, because ingredients can still reference them |
+| `below(key)` | The item and all its descendants, removed ones included, because other items can stand below them |
 | `rows(household, keys)` | A queryset of the household's `Item` rows for those keys, merged rows included |
 
 All recipes that use any cheese:
@@ -115,27 +115,26 @@ Recipe.objects.filter(pk__in=used.values("line__recipe_part__recipe"))
 ```
 
 ### Resolving a value
-`Item.objects.resolved(household)` returns the items the household sees, without merged and removed ones, as Python objects and not a queryset. For each value, the first match wins:
+`Item.objects.resolved(household)` returns the items the household sees, without merged and removed ones, as Python objects. For each value, the first match wins:
 1. the household's value on the item
 2. the household's value on the nearest ancestor that has one
 3. the catalog's value on the item
 4. the catalog's value on the nearest ancestor that has one
 
-A household's value on an ancestor beats the catalog's value on the item itself. Even if the catalog put cheddar in Dairy, it would follow cheese to Deli counter here. The item's parent and its brand flag are not inherited. A removed shopping category counts as not set, and a merged one as the surviving one. An ingredient's category can differ, as for frozen peas (see Ingredient lines).
+A household's value on an ancestor beats the catalog's value on the item itself. The parent and the brand flag are not inherited. A removed shopping category counts as not set, and a merged one as the surviving one. An ingredient's category can differ, as for frozen peas (see Ingredient lines).
 
 `GET /api/items` returns catalog items and the household's own as one list, without draft items. A brand is in it only if it is in a recipe, the meal plan or the shopping list, or a member added or changed it; searching for its name finds it, and a filter shows them all. The items page has search by name, sorting by name, type and category, and filters for these, for everything below an item and for the items the household uses (assumed). Sorting and filtering happen in Python; the full rows of the page shown are then loaded by ID. Removed and merged items are listed separately.
 
 The pick list holds the items of one type, at first ingredients, and leaves out brands until a member asks for them.
 
 ### Writing
-Editors and household admins can change items (the `change_lists` right). The request's body names the household. Each write is one transaction that starts with `SELECT … FOR NO KEY UPDATE` on the `Household` row, so changes within a household are serialized. A wait of more than two seconds returns 503. `Tree` is built after the lock. Every item the write names becomes `confirmed`. Request keys and the household's change counter are covered in Saving changes.
-
-Edits use an optimistic concurrency check: the request carries what the household had set on the item when the member saw it. If the value is already what the request asks for, there is nothing to do. If it has otherwise changed since, the server returns 409 and saves nothing, and the member chooses again. Changes to different items, or to different values of one item, are all kept. A request without the seen value is saved as sent.
+Editors and household admins can change items (the `change_lists` right). The request's body names the household. Each write is one transaction that starts with `SELECT … FOR NO KEY UPDATE` on the `Household` row, so changes within a household are serialized. A wait of more than two seconds returns 503. `Tree` is built after the lock. Every item the write names becomes `confirmed`.
+Edits use an optimistic concurrency check: the request carries what the household had set on the item when the member saw it. If the value is already what the request asks for, there is nothing to do. If it has otherwise changed since, the server returns 409 and saves nothing, and the member chooses again. Changes to different items, or to different values of one item, are all kept. A request without the seen value is saved as sent (see Saving changes).
 
 - **Move.** If the new parent is the item itself or one of its descendants, the move is rejected with 400 `parent_below_item`. Otherwise `parent` and `parent_set` are saved. Moving to the top level sets `parent` to null and `parent_set` to true.
 - **Reset.** The value becomes null and its `_set` flag false. For `parent`, the check of a move applies.
 - **Rename.** Changing or hiding a catalog name saves an `ItemName` with `shipped_name`. If a new alias is the main name of another item, a draft item included, the client offers to merge the two.
-- **Remove.** A catalog item gets `removed_at`. It is only hidden, so a member can restore it at any time. An item the household added is soft-deleted. Recipes go on using either (assumed). Its children keep their `parent` value, but are shown under, and inherit from, the next ancestor that isn't removed, or else at the top level (assumed).
+- **Remove.** A catalog item gets `removed_at` and can be restored at any time. An item the household added is soft-deleted. While a recipe uses the item, or one merged into it (assumed), the answer is 409 `item_in_use` with those recipes; the member changes them or merges the item into another. Deleted recipes, the meal plan and the shopping list don't block (assumed). Saving or restoring a recipe brings back the removed or deleted items its ingredients lead to, merges followed (assumed). The item's children keep their `parent` value, but are shown under, and inherit from, the next ancestor that isn't removed, or else at the top level (assumed).
 - **Add.** An item needs only a name. Without a parent it starts at the top level with no category (assumed). Nothing is inferred from its name, but items with similar names are suggested, also for a draft item. A quiet question that can be ignored may ask for its parent (assumed) or, where items of its kind often come in several forms, for its form.
 - **A name that is taken.** The member is shown the item that has it, and takes that item or adds a second one (assumed). A removed item returns with what the household had set on it (assumed); a draft item is confirmed.
 
@@ -147,23 +146,23 @@ A merge works like a soft delete with a redirect: the duplicate is hidden, and i
 | Merged | `merged_into` = i6 | `item` = i5 |
 | Purged | Deleted; "whipping cream" is an alias of i6 | `item` = i6 |
 
-- **Write.** `POST /api/items/<key>/merge` takes the target's key. A merge that would form a cycle is rejected with 400 `merge_would_form_circle`. Otherwise `merged_into`, `merged_at` and `merged_by` are set.
+- **Write.** `POST /api/items/<key>/merge` takes the target's key and the values to take over. A merge that would form a cycle is rejected with 400 `merge_would_form_circle`. Otherwise `merged_into`, `merged_at` and `merged_by` are set, and the values are saved in the same transaction as an ordinary edit of the surviving item.
 - **Read.** `Tree` follows redirects to the end, so merging heavy cream into a third item later carries whipping cream along. The duplicate's children appear under the surviving item.
-- **Values.** Only the surviving item's values and parent count. A category that only the duplicate had is not carried over, and is lost at the purge (assumed). The client shows it before the merge.
+- **Values.** Only the surviving item's values count. Before the merge, the client offers to take over what the duplicate has and the surviving item lacks: shopping category, parent, type, `is_liquid` and default form. The details are assumed: both sides are compared as resolved, but without the default type, and "deliberately none" isn't lacking. Each value is taken over unless the member switches it off. A parent that the check of a move would reject isn't offered. A value that then comes with the parent isn't saved.
 - **New lines.** A line saved with a name of the duplicate references the duplicate, also when the name was picked from the list.
-- **Undo.** Clearing `merged_into` restores the duplicate with its own values and parent. The lines that reference it follow, also those written since the merge. Names added to the surviving item meanwhile stay with it, and so do their lines. A tag, shopping category or meal type chosen since the merge stays with the surviving one (assumed).
+- **Undo.** Clearing `merged_into` restores the duplicate with its own values and parent. The lines that reference it follow, also those written since the merge. Names added to the surviving item meanwhile stay with it, and so do their lines. Values taken over stay too, because a member chose them (assumed). A tag, shopping category or meal type chosen since the merge stays with the surviving one (assumed).
 
 ### Purging
-A daily django-q2 job purges the merges, then the deletions, that are older than the restore period. Each of its transactions holds the household's lock. The first sets `purge_started_at`, after which undoing is rejected with 400 `purge_started`. The next repoint foreign keys, found through Django's model metadata, 500 per transaction, and the last deletes the row.
+A daily django-q2 job purges what is older than the restore period: deleted recipes, then merges, then the other deletions. Each of its transactions holds the household's lock. The first sets `purge_started_at`, after which undoing is rejected with 400 `purge_started`. The next repoint foreign keys, found through Django's model metadata, 500 per transaction, and the last deletes the row.
 
 - **Merged items.** Everything that references the row moves to the item in its `merged_into`, even if that was itself merged since, so undoing the later merge stays exact. Where only one row per item is allowed, such as its link to a form, the duplicate's is deleted if both have one. The duplicate's names become aliases.
 - **Merged catalog items.** Whipping cream is still in the shared catalog, so deleting i5 alone would bring it back into the list. i6 therefore gets an `ItemName` with the duplicate's main name and s6 in `replaces`, and `Tree` keeps redirecting s6 to i6. If i6 is an item the household added, and is itself deleted and purged, s6 is marked removed.
-- **Deleted items.** Children move to the deleted item's own `parent`. Ingredients and rows of the shopping list move to the item its name now means, or to a draft item of that name. Plan entries keep the name as text. What had a deleted tag or meal type has none afterwards, and a deleted shopping category counts as not set. All this is assumed. Deleted names go after the same period.
+- **Deleted items.** No ingredient is left by then. Children move to the deleted item's own `parent`. Rows of the shopping list, and lines with a deleted unit or form, move to what its name now means, or to a draft of that name. Plan entries keep the name as text. What had a deleted tag or meal type has none afterwards, and a deleted shopping category counts as not set. All this is assumed. Deleted names go after the same period.
 
 ### Releases
-The catalog is files in the repository, based on USDA FoodData Central. Its brands are major national ones, where that makes sense, mostly as good examples. Items and units of the United Kingdom and Italy are loaded only by the tests. When a new version starts, the loader runs after the migrations and writes the catalog in one transaction. If it stops partway, it runs again at the next start.
+The catalog is files in the repository, based on USDA FoodData Central. Its brands are major national ones, mostly as examples. Items and units of the United Kingdom and Italy are loaded only by the tests. When a new version starts, the loader runs after the migrations and writes the catalog in one transaction, repeated at the next start if it stops partway.
 
-Loading a catalog only adds items and names and corrects values that a household has not set. It writes to no household row. If the household already has an item of the same name, both stay, and a member can merge them. Until moving, joining and withdrawing items is designed, a CI check refuses a release that changes a parent, or in which a catalog row of the last release is missing. It also refuses a cycle.
+Loading a catalog only adds items and names and corrects values that a household has not set. It writes to no household row. If the household already has an item of the same name, both stay, and a member can merge them. Until moving, joining and withdrawing items is designed, a CI check refuses a release with a cycle, a changed parent, or a missing row of the last release.
 
 Web and worker processes cache the catalog at first use and never refresh it. A release restarts them. A worker that starts before the loader has finished waits.
 
@@ -171,13 +170,13 @@ Web and worker processes cache the catalog at first use and never refresh it. A 
 
 | Situation | Result |
 | --- | --- |
-| Two members move cheese under spreads and spreads under cheese at the same time | The second waits for the lock, sees the first move, and is rejected with 400. This relies on READ COMMITTED, PostgreSQL's default |
+| Two members move cheese under spreads and spreads under cheese at the same time | The second waits for the lock and is rejected with 400. This relies on READ COMMITTED, PostgreSQL's default |
 | Two members give mint different shopping categories | The second gets 409, and the first category stays until they choose again |
 | A member removes whipping cream, or merges it elsewhere, after someone merged it into heavy cream | 409 |
 | A member merges an item into one that was just removed | 409, because the duplicate would disappear with it |
 | A queued change names an item that was purged meanwhile | 404. A catalog key still works |
 | Undoing a merge would form a cycle | The restored item takes the surviving item's parent |
-| The purge job stops partway | The redirect stays until the last reference has moved, so both routes lead to the same item. The next run continues |
+| The purge job stops partway | The redirect stays until the last reference has moved. The next run continues |
 
 ## Limits and measurements
 Measured on 2026-12-29 with 10,000 catalog items, 500 households and generated data, on Django 6.1 and PostgreSQL 19 with two cores each. The code was a simpler version of `Tree`, without merges, removed items or cycles.
@@ -186,18 +185,18 @@ Measured on 2026-12-29 with 10,000 catalog items, 500 households and generated d
 | --- | --- | --- |
 | Recipes below an item | 16 ms | 5 ms |
 
-**Correctness.** Moves, merges, undos, removals, purges and the lookup of names passed a randomized test in memory with 4,400 made-up households, and no choice of a member was lost. It ran on a longer set of rules; before the build it will be cut to those on this page and run again, and it then stays in CI. Not covered: new lines with a name that both merged items have (changed since), `resolved()`, plurals and `short` names, repointing anything but ingredients, two writes at once, and PostgreSQL.
+**Correctness.** Moves, merges, undos, removals, purges and the lookup of names passed a randomized test in memory with 4,400 made-up households, and no choice of a member was lost. It ran on a longer set of rules; cut to this page, it runs again before the build, then in CI. Not covered: what changed since (new lines with a name both merged items have, removing an item in use, values taken over), `resolved()`, plurals and `short` names, repointing anything but ingredients, two writes at once, and PostgreSQL.
 
 **Must be measured before the build:** search and the shopping list with 50 merged items, UUID keys, several requests at once, sorting 10,000 items by inherited category, and memory within 2 GB.
 
-**What would change this design:** Python becoming the bottleneck when many households search at once, or a need to sort by inherited values in the database. Each row would then also store its ancestors.
+**What would change this design:** Python becoming the bottleneck when many households search at once, or a need to sort by inherited values in the database.
 
 ## Alternatives rejected
 
 ### Storing household changes
 | Option | Why not |
 | --- | --- |
-| Full copy of the catalog per household | A release rewrites every copy. Improving 500 items took 2.6 s for 301 households, against 5 ms for a shared catalog. The copies took 396 MB |
+| Full copy of the catalog per household | A release rewrites every copy. Improving 500 items took 2.6 s for 301 households, against 5 ms for a shared catalog |
 | One table, `household` null for catalog rows | 13 fewer tables. But django-scopes, which restricts every query to one household, drops rows without one, and a release would write to the table that holds household data |
 
 ### Storing the hierarchy
@@ -211,9 +210,9 @@ The chosen form is an adjacency list. It costs at most 75 lines of our own code 
 | django-treebeard, one tree | Adding a household item writes to a shared catalog row, and the library's queries return every household's items. Not tried |
 
 ### Merging
-Updating every ingredient at merge time blocks the household's other writes: 1.3 s for 1,188 ingredients and up to 6.6 s for 5,044. Undo then needs a log of every changed row, and wasn't exact after a second merge. The redirect makes searches slower, 58 ms against 8 ms in a separate trial.
+Updating every ingredient at merge time blocks the household's other writes: 1.3 s for 1,188 ingredients and up to 6.6 s for 5,044. Undo then needs a log of every changed row, and wasn't exact after a second merge. Filling in missing values without asking would set values nobody chose. The redirect makes searches slower, 58 ms against 8 ms in a separate trial.
 
 ## Open questions
 None.
 
-Decisions: D6, D8, D21, D23, D47, D61, D62, D68, D71, D84, D92, D93, D95, D98, D100, D102, D158, D164, D166, D175, D178, D179, D180, D181. Assumed: D152, D153.
+Decisions: D6, D8, D21, D23, D47, D61, D62, D68, D71, D84, D92, D93, D95, D98, D100, D102, D153, D158, D164, D166, D175, D178, D179, D180, D181, D182. Assumed: D152.
