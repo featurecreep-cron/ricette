@@ -1,7 +1,7 @@
 # Risks and assumptions
 > The risks that could stop or change the plan, worst first, and what has been taken as true without proof as the basis for a decision. For the owner, to decide what to test or settle first.
 
-Status: in review
+Status: accepted
 
 ## Risks
 | ID | Risk | Likelihood | Impact | Response |
@@ -27,4 +27,4 @@ Status: in review
 | A12 | Most recipes are on a web page or can be pasted | Import recipes from photos and videos sooner | Reviews of similar apps |
 | A5 | Phones have a connection in the store | Open the shopping list offline sooner | The first households |
 
-Decisions: D10, D20, D38, D45, D54, D109, D114, D177, D197, D198, D199, D201.
+Decisions: D10, D20, D38, D45, D54, D109, D114, D177, D197, D198, D199, D201, D202.
