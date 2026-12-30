@@ -37,7 +37,7 @@ The last column lists words not to write for the term. A definition that ends "N
 | meal plan | A household's calendar of what it means to cook and eat, on which day or only in which week. The place in ricette that shows it is called "This week". | menu |
 | meal type | One of the parts a household divides its days into, such as dinner. The household keeps the list. Not the meal, which is on one day. | |
 | member | A user who belongs to a household. After the first release, one user can be a member of several households. | |
-| merge | To make two items that are the same into one, such as scallions and green onions, so that whatever names either has the one that stays. Units, forms, tags, shopping categories and meal types can be merged too. | |
+| merge | To make two items that are the same into one. Every recipe, plan entry and shopping line that names either then uses the one that stays, and a recipe keeps its words. Units, forms, tags, shopping categories and meal types can be merged too. | |
 | new item | An item named in an ingredient line or a shopping line that no list has yet. It is a draft until a member creates it or selects a known item instead. A new unit is the same, for units. Not unrecognized words. | |
 | nudge | A small prompt, shown where missing data is met, that lets a member add it in one step. For documents and code; a screen shows the prompt itself. | warning, alert |
 | package | What an item comes in, with its size where the ingredient line gives one: the can in "1 (14.5 oz) can diced tomatoes", a jar, a bunch, a stick. Not the unit. | |
