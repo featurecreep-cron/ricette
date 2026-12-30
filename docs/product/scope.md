@@ -1,7 +1,7 @@
 # Scope
 > What is in this release and what is not; every person or system the product deals with, and what passes between them; what the product will never do. For anyone deciding whether something is to be built now, or at all.
 
-Status: in review
+Status: accepted
 
 ## In this release
 A household can keep its recipes, plan its week, make a shopping list and shop from it. This release is for the United States only.
@@ -111,4 +111,4 @@ AI comes after the three next features and is never required: a household's own 
 
 Any other request joins the Backlog, the list of possible features, unless one of these reasons refuses it. The goals choose from it.
 
-Decisions: D3, D4, D6, D7, D8, D10, D11, D12, D15, D16, D18, D19, D20, D29, D39, D53, D69, D79, D84, D90, D105, D109, D110, D114, D119, D120, D123, D124, D128, D138, D141, D162, D168, D170, D171, D172, D174, D176, D190, D195, D201, D203, D204. Assumed: D9, D43, D205.
+Decisions: D3, D4, D6, D7, D8, D10, D11, D12, D15, D16, D18, D19, D20, D29, D39, D53, D69, D79, D84, D90, D105, D109, D110, D114, D119, D120, D123, D124, D128, D138, D141, D162, D168, D170, D171, D172, D174, D176, D190, D195, D201, D203, D204, D205, D209. Assumed: D9, D43.

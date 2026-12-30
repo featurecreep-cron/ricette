@@ -17,14 +17,14 @@ Where a screen shows another word, the row gives it after "On screen".
 | --- | --- | --- |
 | add up | To make one amount out of several for the same item in the same form and package. The ingredient lines stay as they are. To merge is to make one item out of two. | combine, "merge" for amounts |
 | admin | The role of a member who decides who is in the household and what each may do, and who can also change everything an editor can. The ricette admin, always said in full, looks after the installation. On screen: Admin. | household admin |
-| alias | Another name for the same item, unit, package, form, tag, shopping category or meal type, such as "scallion" for the item green onion or "main course" for the tag entree. A substitute is something else used in an item's place. | synonym |
+| alias | Another name for the same item, unit, package, form, preparation, tag, shopping category or meal type, such as "scallion" for the item green onion or "main course" for the tag entree. A substitute is something else used in an item's place. | synonym |
 | amount | The number in an ingredient line or a shopping item that says how much of an item is asked for, or words such as "a little". The unit beside it, such as cup, is not part of the amount. "To taste" is not an amount. | quantity |
 | any day | Where a plan entry stands that is planned for a week but not for a day. A plan entry that is in no meal can still have a day. | unscheduled, someday |
 | author | Who wrote a recipe, such as a cook, a magazine or a relative. The member who adds a recipe is not its author, unless they also wrote it. | writer |
 | backup | A copy of a whole installation, every household and photo included, from which it can be restored. An export holds only recipes. | |
 | batch cooking | Cooking a dish once, on purpose, for several meals. Leftovers are what happens to remain. | |
 | brand | An item that is one maker's product, such as a named bottle of rum. Rum itself is not a brand. | branded product |
-| catalog | What comes with ricette: items, units and packages, forms, tags, shopping categories and meal types, with their aliases. All households on an installation share the one copy, and only a new release of ricette changes it. | starter set, defaults, seed data |
+| catalog | What comes with ricette: items, units and packages, forms, preparations, tags, shopping categories and meal types, with their aliases. All households on an installation share the one copy, and only a new release of ricette changes it. | starter set, defaults, seed data |
 | collection | A named set of recipes, picked by hand or kept as a saved search. A tag says something about a recipe; a collection only holds recipes together. | cookbook, recipe book, folder |
 | compare | To see two versions side by side with what differs, such as possible duplicates, or two members' changes to one recipe. A review goes through what ricette worked out. | |
 | confirm | To accept or change what ricette worked out, so that it is no longer a draft. | approve, verify |
@@ -51,13 +51,13 @@ Where a screen shows another word, the row gives it after "On screen".
 | leftovers | What remains of a dish after the meal it was cooked for. Cooking enough for several meals on purpose is batch cooking. | |
 | line part | Words of an ingredient line that belong together, such as "olive oil" or "finely chopped". A recipe part is a named part of a whole recipe. | "part" alone |
 | linked recipe | The recipe by which an ingredient of another recipe is made, such as the syrup in a cocktail. A recipe part belongs to one recipe only. | sub-recipe |
-| list | The items, units and packages, tags, shopping categories or meal types a household chooses from, each a list of its own; forms are listed on each item. The shopping list is not one of these and is always named in full. | |
-| main name | The one name under which an item, unit, package, form, tag, shopping category or meal type is shown. Every other name for it is an alias. | |
+| list | The items, units, packages, forms, preparations, tags, shopping categories or meal types a household chooses from, each a list of its own. Which forms an item is sold in is set on the item. The shopping list is not one of these and is always named in full. | |
+| main name | The one name under which an item, unit, package, form, preparation, tag, shopping category or meal type is shown. Every other name for it is an alias. | |
 | meal | What is planned for one time of one day, such as Tuesday's dinner or Saturday's party. It holds plan entries. Dinner is the meal type; Tuesday's dinner is the meal. | |
 | meal plan | What a household means to cook and eat, on which day or only in which week. The cooking history says what it cooked. On screen: This week. | menu |
 | meal type | One of the parts a household divides its days into, such as dinner. Tuesday's dinner is a meal. | |
 | member | A user who belongs to a household. One user can be a member of several households. | |
-| merge | To make one out of two items that are the same thing, or out of two units, packages, forms, tags, shopping categories or meal types. Recipes are not merged. Putting one item under another, as aged rum under rum, keeps both. | |
+| merge | To make one out of two items that are the same thing, or out of two units, packages, forms, preparations, tags, shopping categories or meal types. Recipes are not merged. Putting one item under another, as aged rum under rum, keeps both. | |
 | method | What a recipe says to do, as steps in order. | instructions, directions |
 | missing information | What an import looked for and did not find, such as the servings. Words it found but could not place in an ingredient line are unrecognized. | gap, error |
 | new item | An item, named in an ingredient line or a shopping item, that is neither in the catalog nor on the household's list yet, such as "oleo" in "2 T. oleo" if no item has that alias. It is a draft. A new unit is the same for units. | draft item |
@@ -117,4 +117,4 @@ Where a screen shows another word, the row gives it after "On screen".
 | wishlist | Things to buy when they are found, such as a spirit that is hard to get, kept apart from the shopping list. | |
 | yield | What a recipe makes, in its own terms, such as 24 cookies or one 9-inch pie. How many people it feeds is its servings. | |
 
-Decisions: D12, D14, D15, D16, D18, D20, D28, D30, D32, D33, D34, D37, D38, D47, D49, D52, D53, D55, D57, D59, D64, D68, D69, D92, D93, D95, D97, D107, D119, D120, D121, D123, D124, D145, D163, D166, D168, D169, D171, D174, D176, D181, D183, D184, D185, D186, D187, D188, D189, D190, D191, D192, D193. Assumed: D36, D136, D194.
+Decisions: D12, D14, D15, D16, D18, D20, D28, D30, D32, D33, D34, D37, D38, D47, D49, D52, D53, D55, D57, D59, D64, D68, D69, D92, D93, D95, D97, D107, D119, D120, D121, D123, D124, D145, D163, D166, D168, D169, D171, D174, D176, D181, D183, D184, D185, D186, D187, D188, D189, D190, D191, D192, D193, D205. Assumed: D36, D136, D194.
