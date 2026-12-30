@@ -15,7 +15,7 @@ It is for the United States only: American words and items, and the units Americ
 - Planning: put a recipe, an item such as chicken, or typed text on a day or in a week without a day, in a meal or in none; move, copy or remove one plan entry or a whole meal; choose the day a week starts on.
 - Making the shopping list: add planned recipes and items, as they are planned or later; add anything by hand, eaten or not, such as baking paper; paste a whole list. What a planned recipe added follows changes to the recipe and the meal plan until it is ticked. Amounts of one item in the same form and package add up when both are volumes, both weights or both counts.
 - Shopping: see the shopping list by shopping category or by recipe, filter it, tick one shopping line or all that are shown, keep one for later or for a special trip, shop at the same time as another member, copy it or print it.
-- On every page: open help, and undo the last change made on this device.
+- On every page: open help, undo the last change made on this device, and go on making changes on an open page while the connection is gone, which are sent when it is back.
 - An export for another recipe app: a household admin exports every recipe, an editor the ones they added.
 
 A viewer reads the household's recipes, meal plan and shopping list, and cannot change or export them. Scaling and marks made while cooking are each person's own, a viewer's too.
@@ -75,4 +75,4 @@ AI comes once everything under "Next after the first release" is complete. A hou
 
 A request that is not on these lists, and that none of these reasons refuses, joins the Backlog, the list of features ricette might have. Being on it promises nothing until the goals choose it.
 
-Decisions: D3, D6, D7, D8, D10, D11, D12, D14, D15, D16, D18, D19, D20, D29, D35, D39, D59, D61, D66, D79, D82, D84, D87, D90, D96, D97, D109, D110, D114, D120, D123, D124, D127, D128, D138, D141, D162, D168, D170, D171, D172, D174, D176. Assumed: D9, D43.
+Decisions: D3, D6, D7, D8, D10, D11, D12, D14, D15, D16, D18, D19, D20, D26, D29, D35, D39, D59, D61, D66, D69, D79, D82, D84, D87, D90, D96, D97, D109, D110, D114, D120, D123, D124, D127, D128, D138, D141, D162, D168, D170, D171, D172, D174, D176. Assumed: D9, D43.
