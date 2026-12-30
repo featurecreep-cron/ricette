@@ -1,5 +1,5 @@
 # Data model: all tables at a glance
-Status: in review
+Status: draft
 Features: all
 
 This page shows which tables ricette has and how they relate. It defines none of them: columns and rules are in the document named beside each table. A document without a link is not written yet. Tables that come with a library, such as sessions, are left out.
@@ -40,7 +40,7 @@ The numbers are those in the drawing. The example is a recipe for 4 that is plan
 | --- | --- | --- |
 | `Item` | An item the household uses, changed or added | [Items](../design/items.md) |
 | `Tag`, `ShoppingCategory`, `MealType` | The same for a tag, a shopping category or a meal type | [Items](../design/items.md) |
-| `Unit`, `Form` | The same for a unit such as cup, or a form such as frozen | Ingredient lines |
+| `Unit`, `Form` | The same for a unit such as cup or a package such as can, which share the table `Unit`, or for a form such as frozen | Ingredient lines |
 | `ItemName`, and one such table for each list | One name or alias, such as "scallions" | [Items](../design/items.md) |
 | `CatalogItem`, `CatalogItemName`, and two such tables for each list | An item, or one of its names, as ricette ships it | [Items](../design/items.md) |
 | `ItemForm`, `CatalogItemForm` | One form that one item is sold in, such as frozen for peas. Which form is the default is a value of the item, see open question 2 | Ingredient lines |
@@ -71,12 +71,14 @@ The numbers are those in the drawing. The example is a recipe for 4 that is plan
 ### Shopping list
 | Table | One row is | Defined in |
 | --- | --- | --- |
-| `ListedPlanEntry` | A plan entry whose ingredients are on the list | Shopping list |
+| `ListedPlanEntry` | A plan entry that is on the shopping list: the ingredients of its recipe, or its item | Shopping list |
 | `LeftOutIngredient` | An ingredient of a listed plan entry that a member took off the list | Shopping list |
 | `TypedLine` | A line that a member typed or pasted. Its words are stored as an `IngredientLine` | Shopping list |
-| `AmountChange` | How much a member raised or lowered an amount on the list. Two smaller tables say for which forms and ingredients | Shopping list |
-| `Tick` | One thing that was ticked: an ingredient of one plan entry, a planned item or a typed line, with the item and amount shown then. A smaller table holds the forms | Shopping list |
-| Kept for later | An ingredient that a member keeps on the list after its week; the others leave with it (assumed). How this is stored is not designed yet | Shopping list |
+| `AmountChange` | How much a member raised or lowered an amount on the shopping list | Shopping list |
+| `AmountChangeForm`, `AmountChangePart` | A form the changed amount was shown with; a plan entry or ingredient the change was made on | Shopping list |
+| `Tick` | One thing that was ticked: an ingredient of one plan entry, a planned item or a typed line, with the item and amount shown then | Shopping list |
+| `TickForm` | One form that was shown with what was ticked | Shopping list |
+| Kept for later | An ingredient or a planned item that a member keeps on the shopping list after its week, for later or for a special trip. The others leave with their week (assumed). How this is stored is not designed yet | Shopping list |
 
 ### Imports
 | Table | One row is | Defined in |
@@ -84,7 +86,7 @@ The numbers are those in the drawing. The example is a recipe for 4 that is plan
 | `Import` | One file or other source with many recipes | Recipes |
 | `ImportResult` | What became of one recipe in it | Recipes |
 | `ImportedWord` | A word from the source that is none of the household's tags, kept for a while so that a member can make it one | Recipes |
-| `ImportGap` | Something an import did not find or could not place, until a member answers | Recipes |
+| `ImportGap` | Something an import did not find, such as the servings, until a member answers. Not settled, see open question 4 | Recipes |
 
 ### Installation
 | Table | One row is | Defined in |
@@ -106,5 +108,6 @@ These are not in the drawing. Each adds tables that refer to the ones above. Oth
 1. **Meal:** a meal can have its own servings, and is moved, copied and removed whole. Is it a row of its own, or only the plan entries of one day and meal type? The draft so far has no row for it.
 2. **Default form:** an item with forms always has a default. Can that default be the plain item, as for chicken thighs, which are also sold boneless? Assumed so far is that it can, and that it is until a member sets a form.
 3. **`RecipeOpening`:** does the app show the recipes a member opened last? If not, this table is left out.
+4. **`ImportGap`:** may ricette keep the text from a web page that an import could not place, until a member answers? Nothing of the page is kept besides the recipe and its address. Assumed so far is that only what is missing is recorded, without any text. If that is not needed either, this table is left out.
 
-Decisions: D66, D87, D98, D158, D163, D168, D183. Assumed: D136, D150, D154, D157.
+Decisions: D45, D66, D77, D87, D98, D100, D123, D124, D138, D158, D162, D163, D168, D172, D183. Assumed: D136, D150, D154, D157.
