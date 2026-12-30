@@ -22,37 +22,47 @@ Catalog rows and household rows are in separate tables. A household row is a **s
 - Forms, units and ingredient-line parsing (see Ingredient lines).
 
 ## Data model
-`ShippedItem` is the catalog and `Item` holds the household rows. Names are stored the same way, in `ShippedItemName` and `ItemName`.
+`CatalogItem` is the catalog and `Item` holds the household rows. `Item` has more columns because it also records what the household did: which values it set, what it merged, and what it removed or deleted. Names have tables of their own, `CatalogItemName` and `ItemName`, because an item has one main name and any number of aliases, and a household changes or hides each by itself. [Data model](../model/data-model.md) shows all tables.
 
 | Table | Column | Definition |
 | --- | --- | --- |
-| `ShippedItem` | `id` | UUID, assigned in the repository, never reused |
+| `CatalogItem` | `id` | UUID, assigned in the repository, never reused |
 | | `parent`, `shopping_category` | FKs, nullable |
 | | `type`, `is_liquid`, `is_brand` | Ingredient or consumable, nullable, ingredient if none is found; nullable, an ounce of it is a fluid ounce; one maker's product, such as a named rum |
-| `ShippedItemName` | `id`, `shipped`, `word_list` | UUID, never reused; FK to `ShippedItem`; language and country, such as `en-US` |
+| `CatalogItemName` | `id`, `owner`, `word_list` | UUID, never reused; FK to `CatalogItem`; language and country, such as `en-US` |
 | | `name`, `plural`, `use` | `use` is `main`, `short` (an abbreviation) or `other` (an alias) |
 | | `normalized` | `name` in the singular, without case, accents, spaces and hyphens |
 | `Item` | `id`, `household` | UUID, which the client can set; FK to `Household` |
-| | `shipped` | FK to `ShippedItem`, unique per household. Null for an item the household added |
-| | `status` | `draft` until a member changes or accepts the item, then `confirmed`. A draft without `shipped` is a **draft item**, a name that means no item yet |
+| | `catalog_row` | FK to `CatalogItem`, unique per household. Null for an item the household added |
+| | `status` | `draft` until a member changes or accepts the item, then `confirmed`. A draft without `catalog_row` is a **draft item**, a name that means no item yet |
 | | `parent`, `parent_set` | FK to `Item`, nullable; boolean |
 | | `shopping_category`, `type`, `is_liquid`, `is_brand` | As in the catalog, nullable, each with its own `_set` boolean |
 | | `merged_into`, `merged_at`, `merged_by` | FK to `Item`, nullable; time; FK to `Membership` |
 | | `removed_at`, `deleted_at` | Times. The household hides this catalog item; soft delete, for items it added |
 | | `purge_started_at` | Time. From then on the merge or deletion is final |
 | `ItemName` | `id`, `household`, `owner`, `name`, `plural`, `use`, `normalized` | UUID; FK to `Household`; FK to `Item`; the rest as in the catalog |
-| | `shipped_name`, `removed_at` | FK to a catalog name that the household changed or hides; time it was hidden |
-| | `replaces`, `deleted_at` | FK to `ShippedItem`, nullable, used after a merge (see Purging); soft delete |
+| | `catalog_name`, `removed_at` | FK to a catalog name that the household changed or hides; time it was hidden |
+| | `replaces`, `deleted_at` | FK to `CatalogItem`, nullable, used after a merge (see Purging); soft delete |
 
 - **The `_set` flag** separates "not set" (`false`, inherit) from "deliberately none" (`true` with a null value). A check constraint keeps the value null while the flag is false.
 - **All foreign keys between items are `RESTRICT`.** Check constraints stop a row from being its own parent or merge target.
-- **Ingredients, plan entries and the rows of the shopping list reference `Item`,** never `ShippedItem`. The household's row is created the first time it uses, changes or removes a catalog item. A row created by use alone is a draft.
+- **Ingredients, plan entries and the rows of the shopping list reference `Item`,** never `CatalogItem`. The household's row is created the first time it uses, changes or removes a catalog item. A row created by use alone is a draft.
 - **A partial index on `household`** covers rows where `parent_set` is true, or `removed_at`, `merged_into` or `deleted_at` is not null. These are the rows `Tree` loads.
+
+What else belongs to an item:
+
+| What | Defined in |
+| --- | --- |
+| Aliases | The names tables above |
+| Forms, such as frozen or canned, and the default form | Ingredient lines. Each item has its own list |
+| The size of a unit, such as milliliters in a cup | Belongs to the unit, not to the item (Ingredient lines) |
+| Volume to weight, such as ounces in a cup of flour | Ingredient lines, after the first release |
+| Substitutes | Substitutes, after the first release; their storage is designed now |
 
 ### Example
 The catalog:
 
-| ShippedItem | Name | `parent` | `shopping_category` |
+| CatalogItem | Name | `parent` | `shopping_category` |
 | --- | --- | --- | --- |
 | s1 | cheese | | Dairy |
 | s2 | cheddar | s1 | |
@@ -63,7 +73,7 @@ The catalog:
 
 One household moved cream cheese to spreads, added pimento cheese, put cheese in Deli counter, and merged whipping cream into heavy cream:
 
-| Item | `shipped` | `parent` | `parent_set` | `shopping_category` | `merged_into` | Why the row exists |
+| Item | `catalog_row` | `parent` | `parent_set` | `shopping_category` | `merged_into` | Why the row exists |
 | --- | --- | --- | --- | --- | --- | --- |
 | i1 | s3 cream cheese | i2 | true | | | Moved |
 | i2 | s4 spreads | | false | | | Target of the move |
@@ -89,12 +99,12 @@ Tags, units, forms, shopping categories and meal types have the same four tables
 ## How it works
 
 ### Item keys and names
-Code and the API identify an item by its **key**: the `ShippedItem` ID, or the `Item` ID for an item the household added. Creating the household's row doesn't change the key. A change queued on a phone can arrive after its item was merged, so every key from a request goes through `current(tree, key)`, which follows merges. Only the item to be merged, unmerged or removed is found with `named(tree, key)`, which doesn't.
+Code and the API identify an item by its **key**: the `CatalogItem` ID, or the `Item` ID for an item the household added. Creating the household's row doesn't change the key. A change queued on a phone can arrive after its item was merged, so every key from a request goes through `current(tree, key)`, which follows merges. Only the item to be merged, unmerged or removed is found with `named(tree, key)`, which doesn't.
 
 A text, such as the name in a new ingredient line, is looked up by `normalized` in the main names members gave, then in their aliases, the catalog's main names and its aliases, and the first of these that has it decides (main names before aliases is assumed). A `short` name counts as an alias. Names that a member changed, hid or deleted don't count, nor do those of deleted items; those of removed items do (assumed). If the text leads to no item, or after merges still to several (assumed), the line gets the household's one draft item of that name.
 
 ### Reading the hierarchy
-1. `shipped()` loads the catalog's parent links once per process and caches them for all households.
+1. `catalog_parents()` loads the catalog's parent links once per process and caches them for all households.
 2. `Tree(household)` runs two queries: the rows covered by the partial index, and the names with `replaces` set. It overlays them on the cached links. Each request builds it once and discards it.
 3. Callers ask `Tree` for item keys and pass the matching rows to the next query. A CI test fails if `parent` or `merged_into` is used outside `recipes/lists`.
 
@@ -129,11 +139,12 @@ The pick list holds the items of one type, at first ingredients, and leaves out 
 
 ### Writing
 Editors and household admins can change items (the `change_lists` right). The request's body names the household. Each write is one transaction that starts with `SELECT … FOR NO KEY UPDATE` on the `Household` row, so changes within a household are serialized. A wait of more than two seconds returns 503. `Tree` is built after the lock. Every item the write names becomes `confirmed`.
+
 Edits use an optimistic concurrency check: the request carries what the household had set on the item when the member saw it. If the value is already what the request asks for, there is nothing to do. If it has otherwise changed since, the server returns 409 and saves nothing, and the member chooses again. Changes to different items, or to different values of one item, are all kept. A request without the seen value is saved as sent (see Saving changes).
 
 - **Move.** If the new parent is the item itself or one of its descendants, the move is rejected with 400 `parent_below_item`. Otherwise `parent` and `parent_set` are saved. Moving to the top level sets `parent` to null and `parent_set` to true.
 - **Reset.** The value becomes null and its `_set` flag false. For `parent`, the check of a move applies.
-- **Rename.** Changing or hiding a catalog name saves an `ItemName` with `shipped_name`. If a new alias is the main name of another item, a draft item included, the client offers to merge the two.
+- **Rename.** Changing or hiding a catalog name saves an `ItemName` with `catalog_name`. If a new alias is the main name of another item, a draft item included, the client offers to merge the two.
 - **Remove.** A catalog item gets `removed_at` and can be restored at any time. An item the household added is soft-deleted. While a recipe uses the item, or one merged into it (assumed), the answer is 409 `item_in_use` with those recipes; the member changes them or merges the item into another. Deleted recipes, the meal plan and the shopping list don't block (assumed). Saving or restoring a recipe brings back the removed or deleted items its ingredients lead to, merges followed (assumed). The item's children keep their `parent` value, but are shown under, and inherit from, the next ancestor that isn't removed, or else at the top level (assumed).
 - **Add.** An item needs only a name. Without a parent it starts at the top level with no category. Nothing is inferred from its name, but items with similar names are suggested, also for a draft item. A quiet question that can be ignored may ask for its parent or, where items of its kind often come in several forms, for its form.
 - **A name that is taken.** The member is shown the item that has it, and takes that item or adds a second one (assumed). A removed item returns with what the household had set on it (assumed); a draft item is confirmed.
@@ -215,4 +226,4 @@ Updating every ingredient at merge time blocks the household's other writes: 1.3
 ## Open questions
 None.
 
-Decisions: D6, D8, D21, D23, D47, D61, D62, D68, D71, D84, D92, D93, D95, D98, D100, D102, D153, D158, D164, D166, D175, D178, D179, D180, D181, D182. Assumed: D152.
+Decisions: D6, D8, D21, D23, D47, D61, D62, D68, D71, D84, D92, D93, D95, D98, D100, D102, D153, D158, D164, D166, D175, D178, D179, D180, D181, D182, D183. Assumed: D152.
