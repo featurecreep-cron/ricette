@@ -1,5 +1,7 @@
-# 3. Scope
-> The product and every neighbour it deals with, person or system, with what passes between them: the line between what the product decides and what it has to live with. For anyone deciding whether something is the product's job. (req42 3, Scope)
+# Scope
+> The product and every neighbour it deals with, person or system, with what passes between them: the line between what the product decides and what it has to live with. For anyone deciding whether something is the product's job.
+
+Status: draft
 
 ## The first release
 It is for the United States only: American words and items, and the units American recipes use, grams and millilitres among them.

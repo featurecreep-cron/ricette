@@ -1,5 +1,7 @@
-# 1. Business goals
-> What the product is to achieve: a few short goals everyone involved can agree on, each with its advantage and the metric that shows it is reached. For the owner, and anyone deciding whether something belongs in the product. (req42 1, Business Goals)
+# Goals
+> What the product is to achieve: a few short goals everyone involved can agree on, each with its advantage and the metric that shows it is reached. For the owner, and anyone deciding whether something belongs in the product.
+
+Status: draft
 
 The goals decide what is worked on next; the principles decide how it is done. Work is chosen in this order:
 1. A fault that loses a household's data, or shows it to another household, comes before every goal.

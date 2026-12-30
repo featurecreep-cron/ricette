@@ -1,5 +1,7 @@
-# 8. Domain terminology
-> The product's own words, each with one agreed definition, in alphabetical order. Screens, documents and code use these words, and no other word for the same thing. For everyone who writes anything. (req42 8, Domain Terminology; arc42 12 points here)
+# Terms
+> The product's own words, each with one agreed definition, in alphabetical order. Screens, documents and code use these words, and no other word for the same thing. For everyone who writes anything.
+
+Status: draft
 
 The last column lists words not to write for the term. A definition that ends "Not the ..." names a neighbour the term is easily confused with. A term marked "for documents and code" is not shown on a screen; its row says what a screen shows.
 

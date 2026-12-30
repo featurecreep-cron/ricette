@@ -1,5 +1,7 @@
 # Principles
-> What this product is, and how a choice is made when nothing else decides it. For anyone about to make a choice no document covers. Seven at most. Only the owner changes them. (Neither req42 nor arc42 has this.)
+> What this product is, and how a choice is made when nothing else decides it. For anyone about to make a choice no document covers. Seven at most. Only the owner changes them.
+
+Status: accepted
 
 **A recipe app that works the way each of you does.**
 

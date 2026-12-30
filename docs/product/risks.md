@@ -1,5 +1,7 @@
-# 12. Risks and assumptions
-> The risks that could stop or change the plan, worst first, and what has been taken as true without proof as the basis for a decision. For the owner, to decide what to test or settle first. (req42 12, Risks & Assumptions)
+# Risks and assumptions
+> The risks that could stop or change the plan, worst first, and what has been taken as true without proof as the basis for a decision. For the owner, to decide what to test or settle first.
+
+Status: draft
 
 No single result on this page ends the project by itself; each reopens a decision. Two can change what the project is built around: households keep recipes in ricette and go back to making their shopping lists elsewhere (A9), or an assistant's shopping lists prove as good as ricette's (R12). A third, another app adding up lines nobody has confirmed first (R13), reopens the decision to build a separate app.
 

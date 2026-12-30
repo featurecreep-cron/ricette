@@ -1,5 +1,7 @@
-# 7. Constraints
-> What is given and not open to design, organisational or technical. Constraints are requirements too, and hold for many or all features. For whoever designs, to know where they are not free. (req42 7, Constraints; arc42 2 points here)
+# Constraints
+> What is given and not open to design, organisational or technical. Constraints are requirements too, and hold for many or all features. For whoever designs, to know where they are not free.
+
+Status: draft
 
 ## Organisational constraints
 - C1: One person maintains ricette and answers for all of it, whoever wrote it, which rules out anything that needs a second person to keep it working; the project's size fixes it.
